@@ -1,0 +1,48 @@
+site_name: Python from Beginner to Advanced
+site_description: A documented learning path through Python, one concept at a time.
+# TODO: set these once the GitHub repo exists
+# site_url: https://<user>.github.io/python-course/
+# repo_url: https://github.com/<user>/python-course
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.footer
+    - content.code.copy
+    - search.highlight
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: amber
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: amber
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+
+markdown_extensions:
+  - toc:
+      permalink: true
+  - tables
+  - md_in_html
+  - attr_list
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - pymdownx.inlinehilite
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+nav:
+  - Home: index.md
+  - How to use this course: how-to-use.md
+  - "Stage 1 · Beginner": 01-beginner/index.md
+  - "Stage 2 · Intermediate": 02-intermediate/index.md
+  - "Stage 3 · Advanced": 03-advanced/index.md
+  - Projects: projects/index.md

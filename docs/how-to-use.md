@@ -1,0 +1,72 @@
+# How to use this course
+
+## 1. Install Python
+
+You need **Python 3.12 or newer**. Check what you have:
+
+```text
+python3 --version
+```
+
+If it's older (or missing), download it from
+[python.org/downloads](https://www.python.org/downloads/).
+
+## 2. Get the code
+
+```text
+git clone https://github.com/<user>/python-course.git
+cd python-course
+```
+
+This project uses [uv](https://docs.astral.sh/uv/) to manage Python and tools.
+Install it, then set everything up with one command:
+
+```text
+uv sync
+```
+
+## 3. Run an example
+
+Every code block in these lessons is real, runnable Python. Copy it into a
+file, or paste it into the interactive shell (`python3`), and run it:
+
+```python
+print("Hello, Python!")  # -> Hello, Python!
+```
+
+The `# -> ...` comment shows what the line prints, so you can check your
+result without running anything.
+
+## 4. How each lesson is laid out
+
+Every lesson has the same eight sections, so you always know where to look:
+
+| Section | What's in it |
+|---|---|
+| **What & why** | The idea in plain words, with an everyday analogy |
+| **Syntax** | The smallest example that shows the shape of the code |
+| **Worked examples** | Runnable examples, each commented with its output |
+| **Common mistakes** | The bugs people actually hit, and how to spot them |
+| **Exercises** | Practice, from easy to harder, with hidden solutions |
+| **My notes** | The author's own takeaways from learning this |
+| **Recap** | A short cheat sheet for revision |
+| **Next** | Where to go next |
+
+Exercise files you can edit live in `lessons/`, next to their solutions.
+
+## 5. Check your work
+
+The repo tests itself: every example in the docs is run, and every
+solution is checked.
+
+```text
+uv run pytest
+```
+
+## 6. Read it as a website
+
+```text
+uv run mkdocs serve
+```
+
+Then open <http://127.0.0.1:8000> in your browser.
