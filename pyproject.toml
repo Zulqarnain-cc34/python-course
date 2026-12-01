@@ -19,6 +19,7 @@ package = false
 
 [tool.pytest.ini_options]
 testpaths = ["tests", "docs", "lessons", "projects"]
+pythonpath = ["tests"]
 addopts = "--markdown-docs --ignore=tests/fixtures"
 
 [tool.ruff]
@@ -27,3 +28,6 @@ line-length = 88
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "UP", "B"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["page_structure"]
