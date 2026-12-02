@@ -28,8 +28,15 @@ Entry format:
 - **Studied:** Assignment as an instruction that runs right to left, names as
   labels on values rather than boxes holding them, rebinding, and the four
   types you meet first: `int`, `float`, `str`, `bool`.
-- **Clicked:** *(to be written)*
-- **Confusing:** *(to be written)*
+- **Clicked:** The left side of `=` has to be something you can point at a
+  value. `5 = x` is what got me there: five is five, you cannot make it
+  anything else, so there is nothing on the left to change. `"Ada" = name`
+  is the same thing with letters instead of a number.
+- **Confusing:** Why it will not work the other way round, for a while. I
+  was reading `=` the algebra way, so `name = "Ada"` and `"Ada" = name`
+  looked like they should both be fine. `a = a + 5` as well, which looks
+  impossible until you see the right side is worked out and finished before
+  the name moves.
 - **Next:** Lesson 02 · Numbers & operators.
 
 ## 2026-12-02 · Search visibility and analytics
