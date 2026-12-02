@@ -2,9 +2,9 @@
  * Run every Python example in the browser.
  *
  * Pyodide is CPython compiled to WebAssembly, so the code runs on the
- * reader's machine with no server and no account. It is a large download
- * (~10 MB), so it is fetched only when someone actually presses Run, and
- * then reused for every block on the page.
+ * reader's machine with no server and no account. It is ~5.7 MB over the
+ * wire (brotli), so it is fetched only when someone actually presses Run,
+ * then reused for every block on the page and cached for a year.
  *
  * Deliberately applied to the broken examples too: pressing Run in a Common
  * mistakes section and watching the real IndentationError appear is the
@@ -60,7 +60,7 @@ def __pc_run(src):
 
   function startPython(report) {
     if (!runtime) {
-      report("Starting Python — about 10 MB, downloaded once…");
+      report("Starting Python — about 6 MB, cached by your browser after this…");
       runtime = loadScript(`${PYODIDE_URL}pyodide.js`)
         .then(() => window.loadPyodide({ indexURL: PYODIDE_URL }))
         .then(async (python) => {
