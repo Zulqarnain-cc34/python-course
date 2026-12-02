@@ -204,3 +204,24 @@ def test_the_painted_layer_sits_exactly_over_the_editor(lesson):
     paint = editor.locator(".pc-code__paint").bounding_box()
     assert abs(paint["x"] - area["x"]) < 1
     assert abs(paint["y"] - area["y"]) < 1
+
+
+def test_a_long_line_scrolls_with_the_editor(lesson):
+    """The painted copy has to be able to overflow, or it cannot follow.
+
+    Material makes code inside a pre its own scroll container, which clipped
+    the painted line instead: the editor scrolled, the colours did not, and
+    the text you were typing stayed out of sight.
+    """
+    editor = lesson.locator(".pc-try").first
+    area = editor.locator("textarea")
+    area.fill('print("a line long enough to run well past the right edge", 1234567890)')
+    paint = editor.locator(".pc-code__paint")
+
+    assert paint.evaluate("el => el.scrollWidth - el.clientWidth") > 50
+
+    scroll = "el => { el.scrollLeft = 1e4; el.dispatchEvent(new Event('scroll')); }"
+    area.evaluate(scroll)
+    moved = area.evaluate("el => el.scrollLeft")
+    assert moved > 0, "the editor itself did not scroll"
+    assert abs(paint.evaluate("el => el.scrollLeft") - moved) < 2

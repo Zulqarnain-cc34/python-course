@@ -486,7 +486,12 @@ button:focus-visible,
   overflow: hidden;
 }
 
+/* Material makes code inside a pre its own scroll container, which left the
+   painted layer unable to scroll: a long line was clipped rather than
+   overflowing, so following the editor sideways moved nothing. */
 .pc-code .pc-code__paint code {
+  display: inline;
+  overflow: visible;
   font: inherit;
   padding: 0;
   background: none;
