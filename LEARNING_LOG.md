@@ -14,6 +14,19 @@ Entry format:
 - **Next:**
 -->
 
+## 2026-12-02 · Site and tooling
+
+- **Studied:** How Material for MkDocs is themed (custom colour schemes,
+  grids, fonts), and how PyMdown Superfences parses fence info strings.
+- **Clicked:** `​```python notest` is accepted by pytest-markdown-docs but
+  rejected by Superfences, which then swallows the rest of the page into a
+  code block. `​```{.python notest}` works in both. A screenshot caught it —
+  the *Common mistakes* headings were missing from the lesson's contents.
+- **Confusing:** CSS specificity in Material: `:root` overrides lose to the
+  theme's own `[data-md-color-scheme=...]` rules, so the palette has to be
+  declared at the same specificity.
+- **Next:** Lesson 01 · Variables & types.
+
 ## 2026-12-02 · Lesson 00 · Setup & running Python
 
 - **Studied:** How Python actually runs code: the interpreter reading a file

@@ -1,26 +1,92 @@
 # Python from Beginner to Advanced
 
-This is a complete, hands-on path through Python, from your very first
-`print()` to decorators, async code, and packaging. Every concept gets its
-own lesson, explained in plain words with runnable examples, common
-mistakes, and exercises.
+Thirty-three lessons from your first line of Python to decorators, async code,
+and packaging — in plain words, one concept at a time, with every example
+runnable.
 
-It started as one learner's revision notes, written so that their future
-self (or anyone else) could re-learn any idea in a few minutes.
+<div class="repl" markdown>
 
-## Who it's for
+```python
+print("Hello, world!")  # -> Hello, world!
+```
 
-- **Complete beginners** who want a clear, ordered path.
-- **People revising**, who need a quick refresher on one concept.
-- **Anyone** who learns better from examples than from reference docs.
+</div>
 
-## The path
+That is lesson 00, and the rest of the course keeps the same rhythm: read a
+short explanation, run the code yourself, then read the mistakes the lesson
+warns you about before you make them.
 
-| Stage | What you'll learn |
+[Start with lesson 00](01-beginner/00-setup.md) ·
+[How to use this course](how-to-use.md)
+
+## The three stages
+
+<div class="grid cards stages" markdown>
+
+-   **Stage 1 · Beginner**
+
+    ---
+
+    Core Python, from `print()` to your own functions.
+
+    Write a program that asks a question and reacts to the answer.
+
+    1 of 12 lessons written.
+
+    [Open Stage 1](01-beginner/index.md)
+
+-   **Stage 2 · Intermediate**
+
+    ---
+
+    Files, errors, modules, and classes.
+
+    Split a program across files and keep its data on disk.
+
+    0 of 11 lessons written.
+
+    [Open Stage 2](02-intermediate/index.md)
+
+-   **Stage 3 · Advanced**
+
+    ---
+
+    Generators, decorators, async, tests, packaging.
+
+    Read fluent Python, and ship a package others can install.
+
+    0 of 10 lessons written.
+
+    [Open Stage 3](03-advanced/index.md)
+
+</div>
+
+Each stage ends with a [project](projects/index.md) that uses everything in it.
+
+## What makes this different from a tutorial list
+
+**The code on the page is the code that runs.** Every `python` block in these
+lessons is executed by the test suite on each commit, and the `# ->` comments
+are checked against what the code actually prints. If an example drifts out of
+date, the build fails before you read it.
+
+**Mistakes are part of the material.** Each lesson has a *Common mistakes*
+section with the real error messages — `IndentationError`,
+`NameError: name 'hello' is not defined` — and what to do about them, because
+reading an error is half of learning to program.
+
+**It is written while it is being learned.** Lessons appear one at a time, each
+with a *My notes* section and an entry in the
+[learning log](https://github.com/Zulqarnain-cc34/python-course/blob/main/LEARNING_LOG.md),
+so you can see which parts were genuinely confusing rather than a polished
+account that pretends nothing was.
+
+## Finding your way around
+
+| If you want to | Go to |
 |---|---|
-| [Stage 1 · Beginner](01-beginner/index.md) | Variables, strings, conditionals, loops, collections, functions |
-| [Stage 2 · Intermediate](02-intermediate/index.md) | Modules, files, exceptions, comprehensions, object-oriented programming |
-| [Stage 3 · Advanced](03-advanced/index.md) | Generators, decorators, type hints, testing, async, packaging |
-| [Projects](projects/index.md) | One project at the end of each stage that ties it together |
-
-New here? Start with [How to use this course](how-to-use.md).
+| Follow the course in order | [Stage 1 · Beginner](01-beginner/index.md) |
+| Look one concept up | the search box, or the [glossary](glossary.md) |
+| Set your machine up | [How to use this course](how-to-use.md) |
+| Practise instead of read | the exercises at the end of every lesson |
+| Read the code offline | [the repository](https://github.com/Zulqarnain-cc34/python-course) |

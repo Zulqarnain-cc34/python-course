@@ -1,0 +1,226 @@
+/* Palette tokens. Material's own rules are attribute-scoped, so the overrides
+   have to match that specificity to win. */
+
+:root {
+  --pc-stage-1: #0f8a6b;
+  --pc-stage-2: #2563c9;
+  --pc-stage-3: #7a3fbf;
+}
+
+[data-md-color-scheme="default"] {
+  --pc-ink: #16202e;
+  --pc-ink-soft: #4a5767;
+  --pc-paper: #f6f7f9;
+  --pc-surface: #ffffff;
+  --pc-rule: #dfe3e9;
+  --pc-accent: #0e7c6b;
+
+  --md-default-bg-color: var(--pc-paper);
+  --md-default-fg-color: var(--pc-ink);
+  --md-default-fg-color--light: var(--pc-ink-soft);
+  --md-typeset-color: var(--pc-ink);
+  --md-typeset-a-color: var(--pc-accent);
+  --md-code-bg-color: #eef1f5;
+  --md-footer-bg-color: #111a26;
+  --md-footer-bg-color--dark: #0b121b;
+}
+
+[data-md-color-scheme="slate"] {
+  --pc-ink: #e7ebf1;
+  --pc-ink-soft: #a3aebd;
+  --pc-paper: #0f1621;
+  --pc-surface: #16202e;
+  --pc-rule: #27323f;
+  --pc-accent: #3fd1b0;
+  --pc-stage-1: #44c79c;
+  --pc-stage-2: #6c9bf5;
+  --pc-stage-3: #b388f0;
+
+  --md-default-bg-color: var(--pc-paper);
+  --md-default-fg-color: var(--pc-ink);
+  --md-default-fg-color--light: var(--pc-ink-soft);
+  --md-typeset-color: var(--pc-ink);
+  --md-typeset-a-color: var(--pc-accent);
+  --md-code-bg-color: #141d2a;
+  --md-footer-bg-color: #0b121b;
+  --md-footer-bg-color--dark: #080e15;
+}
+
+[data-md-color-primary="custom"] {
+  --md-primary-fg-color: #16202e;
+  --md-primary-fg-color--light: #243447;
+  --md-primary-fg-color--dark: #0b121b;
+  --md-primary-bg-color: #ffffff;
+  --md-primary-bg-color--light: rgba(255, 255, 255, 0.72);
+}
+
+[data-md-color-accent="custom"] {
+  --md-accent-fg-color: #0a5d50;
+  --md-accent-fg-color--transparent: rgba(14, 124, 107, 0.1);
+  --md-accent-bg-color: #ffffff;
+  --md-accent-bg-color--light: rgba(255, 255, 255, 0.72);
+}
+
+[data-md-color-scheme="slate"][data-md-color-accent="custom"] {
+  --md-accent-fg-color: #63dcc0;
+}
+
+/* --- Typography -------------------------------------------------------- */
+
+.md-typeset {
+  font-size: 0.85rem;
+  line-height: 1.68;
+}
+
+.md-typeset h1 {
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: var(--pc-ink);
+  line-height: 1.15;
+}
+
+.md-typeset h2 {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-top: 2.2em;
+  padding-top: 0.6em;
+  border-top: 1px solid var(--pc-rule);
+}
+
+.md-typeset h3 {
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+/* Keep prose to a comfortable measure; tables and code may run wider. */
+.md-typeset > p,
+.md-typeset > ul,
+.md-typeset > ol,
+.md-typeset > blockquote {
+  max-width: 72ch;
+}
+
+.md-typeset code {
+  font-size: 0.92em;
+  border-radius: 3px;
+}
+
+/* --- Blockquote notes (GitHub-compatible `> **Note:**`) ---------------- */
+
+.md-typeset blockquote {
+  border-left: 3px solid var(--pc-accent);
+  color: var(--pc-ink);
+  background: color-mix(in srgb, var(--pc-accent) 6%, transparent);
+  padding: 0.6rem 0.9rem;
+  border-radius: 0 4px 4px 0;
+}
+
+/* --- The REPL frame: the one bold element on the site ----------------- */
+
+.repl {
+  margin: 1.4em 0;
+  border: 1px solid var(--pc-rule);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--pc-surface);
+}
+
+.repl::before {
+  content: ">>>";
+  display: block;
+  font-family: var(--md-code-font-family, monospace);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--pc-accent);
+  background: color-mix(in srgb, var(--pc-accent) 8%, var(--pc-surface));
+  border-bottom: 1px solid var(--pc-rule);
+  padding: 0.45rem 0.9rem;
+}
+
+.repl .highlight,
+.repl pre,
+.repl .md-typeset pre > code {
+  margin: 0;
+  border-radius: 0;
+}
+
+.repl > .highlight > pre > code {
+  padding: 0.9rem;
+}
+
+/* --- Stage cards ------------------------------------------------------- */
+
+.md-typeset .grid.cards > ul > li {
+  border: 1px solid var(--pc-rule);
+  border-top: 3px solid var(--pc-rule);
+  border-radius: 6px;
+  box-shadow: none;
+  transition: border-color 125ms, transform 125ms;
+}
+
+.md-typeset .grid.cards > ul > li:hover {
+  box-shadow: none;
+  border-color: color-mix(in srgb, var(--pc-accent) 45%, var(--pc-rule));
+}
+
+.md-typeset .grid.cards.stages > ul > li:nth-child(1) {
+  border-top-color: var(--pc-stage-1);
+}
+
+.md-typeset .grid.cards.stages > ul > li:nth-child(2) {
+  border-top-color: var(--pc-stage-2);
+}
+
+.md-typeset .grid.cards.stages > ul > li:nth-child(3) {
+  border-top-color: var(--pc-stage-3);
+}
+
+.md-typeset .grid.cards > ul > li > hr {
+  margin: 0.6em 0;
+  border-color: var(--pc-rule);
+}
+
+/* --- Lesson tables: status column reads at a glance ------------------- */
+
+.md-typeset table:not([class]) {
+  border: 1px solid var(--pc-rule);
+  border-radius: 6px;
+  font-size: 0.78rem;
+}
+
+.md-typeset table:not([class]) th {
+  background: color-mix(in srgb, var(--pc-ink) 4%, var(--pc-surface));
+  font-weight: 600;
+}
+
+.md-typeset table:not([class]) td {
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Accessibility floor ---------------------------------------------- */
+
+a:focus-visible,
+button:focus-visible,
+.md-nav__link:focus-visible,
+.md-typeset .grid.cards > ul > li:focus-within {
+  outline: 2px solid var(--pc-accent);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media screen and (min-width: 60em) {
+  .md-typeset .grid.cards.stages {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

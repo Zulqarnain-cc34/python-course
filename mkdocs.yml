@@ -1,50 +1,101 @@
 site_name: Python from Beginner to Advanced
 site_description: A documented learning path through Python, one concept at a time.
+site_author: Zulqarnain-cc34
 site_url: https://zulqarnain-cc34.github.io/python-course/
 repo_url: https://github.com/Zulqarnain-cc34/python-course
 repo_name: Zulqarnain-cc34/python-course
+edit_uri: edit/main/docs/
+copyright: >
+  Code under the MIT Licence · lesson text under
+  <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
 
 theme:
   name: material
+  language: en
+  logo: assets/logo.svg
+  favicon: assets/favicon.svg
+  font:
+    text: IBM Plex Sans
+    code: IBM Plex Mono
+  icon:
+    repo: fontawesome/brands/github
   features:
+    - navigation.tabs
+    - navigation.tabs.sticky
     - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.tracking
     - navigation.footer
-    - content.code.copy
+    - toc.follow
     - search.highlight
+    - search.suggest
+    - search.share
+    - content.code.copy
+    - content.code.annotate
+    - content.action.edit
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
-      primary: indigo
-      accent: amber
+      primary: custom
+      accent: custom
       toggle:
         icon: material/weather-night
         name: Switch to dark mode
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
-      primary: indigo
-      accent: amber
+      primary: custom
+      accent: custom
       toggle:
         icon: material/weather-sunny
         name: Switch to light mode
 
+extra_css:
+  - stylesheets/extra.css
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/Zulqarnain-cc34/python-course
+      name: The course on GitHub
+    - icon: fontawesome/brands/python
+      link: https://www.python.org/
+      name: python.org
+
 markdown_extensions:
   - toc:
       permalink: true
+      permalink_title: Link to this section
   - tables
   - md_in_html
   - attr_list
-  - pymdownx.highlight
+  - footnotes
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
   - pymdownx.superfences
   - pymdownx.inlinehilite
+  - pymdownx.smartsymbols
   - pymdownx.tasklist:
       custom_checkbox: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+plugins:
+  - search
 
 nav:
   - Home: index.md
   - How to use this course: how-to-use.md
   - "Stage 1 · Beginner":
-      - Overview: 01-beginner/index.md
+      - 01-beginner/index.md
       - "00 · Setup & running Python": 01-beginner/00-setup.md
-  - "Stage 2 · Intermediate": 02-intermediate/index.md
-  - "Stage 3 · Advanced": 03-advanced/index.md
-  - Projects: projects/index.md
+  - "Stage 2 · Intermediate":
+      - 02-intermediate/index.md
+  - "Stage 3 · Advanced":
+      - 03-advanced/index.md
+  - Projects:
+      - projects/index.md
+  - Glossary: glossary.md

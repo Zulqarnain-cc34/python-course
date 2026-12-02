@@ -1,25 +1,34 @@
 # Stage 1 · Beginner
 
 **Goal:** write small programs that take input, make decisions, repeat work,
-and organise data, using nothing but core Python.
+and organise data, using nothing but core Python — no libraries, no frameworks.
 
-## Lessons
+Start at lesson 00 even if you have Python installed: it sets up the
+write–run–read-the-error loop that every later lesson assumes.
 
-Lessons become links as they are written.
-
-- [00 · Setup & running Python](00-setup.md)
-- 01 · Variables & types
-- 02 · Numbers & operators
-- 03 · Strings
-- 04 · Input & output
-- 05 · Booleans & conditionals
-- 06 · Loops
-- 07 · Lists
-- 08 · Tuples
-- 09 · Dictionaries
-- 10 · Sets
-- 11 · Functions
+| # | Lesson | What you can do after it | Status |
+|---|---|---|---|
+| 00 | [Setup & running Python](00-setup.md) | Run code in the shell and from a `.py` file | Written |
+| 01 | Variables & types | Store a value and know what kind it is | Planned |
+| 02 | Numbers & operators | Do arithmetic, and control rounding and division | Planned |
+| 03 | Strings | Build, slice, and format text | Planned |
+| 04 | Input & output | Ask a question and print a clear answer | Planned |
+| 05 | Booleans & conditionals | Make a program choose between paths | Planned |
+| 06 | Loops | Repeat work without repeating yourself | Planned |
+| 07 | Lists | Keep many values in order and change them | Planned |
+| 08 | Tuples | Group values that travel together | Planned |
+| 09 | Dictionaries | Look a value up by name instead of position | Planned |
+| 10 | Sets | Keep only what is unique, and compare groups | Planned |
+| 11 | Functions | Name a piece of work and reuse it | Planned |
 
 ## Stage project
 
-**CLI to-do list / number-guessing game**: see [Projects](../projects/index.md).
+**A CLI to-do list, or a number-guessing game** — the first program that is
+yours rather than an exercise. It uses input, conditionals, loops, and lists
+together. See [Projects](../projects/index.md).
+
+## Before you move on
+
+You are ready for Stage 2 when you can write, without looking anything up: a
+loop over a list, an `if`/`else` that compares two values, and a function that
+takes an argument and returns a result.

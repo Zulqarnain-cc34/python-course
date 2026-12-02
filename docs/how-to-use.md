@@ -56,12 +56,21 @@ Exercise files you can edit live in `lessons/`, next to their solutions.
 
 ## 5. Check your work
 
-The repo tests itself: every example in the docs is run, and every
-solution is checked.
+The repo tests itself:
 
 ```text
 uv run pytest
 ```
+
+That one command does four things:
+
+1. runs every `python` block on every page,
+2. compares each `# -> value` comment with what the code actually prints,
+3. runs each lesson's `solutions.py`,
+4. checks that every lesson page still has all eight sections, in order.
+
+Blocks that are meant to fail — the deliberate errors in *Common mistakes* —
+are fenced as `{.python notest}` and skipped.
 
 ## 6. Read it as a website
 

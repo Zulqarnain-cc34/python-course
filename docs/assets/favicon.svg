@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Python course prompt mark">
+  <rect width="32" height="32" rx="7" fill="#16202e"/>
+  <path d="M9 9.5 15.5 16 9 22.5" fill="none" stroke="#ffffff" stroke-width="2.8"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="17.4" y="19.6" width="7.4" height="2.8" rx="1.4" fill="#3fd1b0"/>
+</svg>

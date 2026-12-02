@@ -1,24 +1,29 @@
 # Stage 2 · Intermediate
 
-**Goal:** structure real programs: split code into modules, work with files,
-handle errors gracefully, and model things with classes.
+**Goal:** stop writing one long file. Split a program into modules, let it read
+and write files, handle its own errors, and model the problem with classes.
 
-## Lessons
-
-Lessons become links as they are written.
-
-- 12 · Scope
-- 13 · Modules & packages
-- 14 · Files & paths
-- 15 · Exceptions
-- 16 · Comprehensions
-- 17 · `*args` / `**kwargs`
-- 18 · Lambdas & built-ins (`map`, `filter`, `sorted`, `zip`, `enumerate`)
-- 19 · OOP: classes & objects
-- 20 · Inheritance & polymorphism
-- 21 · Dunder methods
-- 22 · Virtual environments & pip
+| # | Lesson | What you can do after it | Status |
+|---|---|---|---|
+| 12 | Scope | Know which names a line of code can see | Planned |
+| 13 | Modules & packages | Split code across files and import it back | Planned |
+| 14 | Files & paths | Read and write files without breaking on Windows | Planned |
+| 15 | Exceptions | Fail deliberately, and recover where it makes sense | Planned |
+| 16 | Comprehensions | Build a list or dict in one readable line | Planned |
+| 17 | `*args` / `**kwargs` | Write functions that take any number of arguments | Planned |
+| 18 | Lambdas & built-ins | Use `map`, `filter`, `sorted`, `zip`, `enumerate` | Planned |
+| 19 | OOP: classes & objects | Bundle data together with the behaviour that uses it | Planned |
+| 20 | Inheritance & polymorphism | Share behaviour between related classes | Planned |
+| 21 | Dunder methods | Make your own objects work with `len()`, `+`, and `print()` | Planned |
+| 22 | Virtual environments & pip | Install packages without breaking other projects | Planned |
 
 ## Stage project
 
-**Contact book with JSON persistence**: see [Projects](../projects/index.md).
+**A contact book that keeps its data in JSON** — classes for the records, files
+for the storage, exceptions for the bad input. See
+[Projects](../projects/index.md).
+
+## Before you move on
+
+You are ready for Stage 3 when you can explain what `self` is for, why a bare
+`except:` is a bad idea, and what a virtual environment actually isolates.

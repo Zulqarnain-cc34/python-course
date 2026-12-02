@@ -1,12 +1,19 @@
 # Python from Beginner to Advanced
 
+[![Tests](https://github.com/Zulqarnain-cc34/python-course/actions/workflows/test.yml/badge.svg)](https://github.com/Zulqarnain-cc34/python-course/actions/workflows/test.yml)
+[![Docs](https://github.com/Zulqarnain-cc34/python-course/actions/workflows/docs.yml/badge.svg)](https://github.com/Zulqarnain-cc34/python-course/actions/workflows/docs.yml)
+[![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-1f6feb)](https://www.python.org/downloads/)
+[![Licence: MIT](https://img.shields.io/badge/code-MIT-0e7c6b)](LICENSE)
+
 A complete, hands-on path through Python, from your first `print()` to
 decorators, async code, and packaging, written one concept at a time as I
 learn (and re-learn) it.
 
 Every lesson explains the idea in plain words, shows runnable examples, lists
 the mistakes people actually make, and ends with exercises and a cheat sheet.
-Every code example in the docs is tested automatically, so it really works.
+Every code example is executed by CI, and the `# ->` comments beside each
+`print` are compared with what the code really prints — so the page cannot
+quietly go out of date.
 
 📖 **Read it as a website:** <https://zulqarnain-cc34.github.io/python-course/>
 
