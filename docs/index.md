@@ -4,9 +4,9 @@ beginners really hit. -->
 
 # Python from Beginner to Advanced
 
-Thirty-three lessons, from your first line of Python to decorators, async
-code and packaging. Plain words, one concept at a time, and every example
-runs.
+A free Python course you can follow without installing anything. It starts at
+`print("Hello, world!")` and ends with you publishing a package other people
+can install.
 
 <div class="repl" markdown>
 
@@ -16,13 +16,12 @@ print("Hello, world!")  # -> Hello, world!
 
 </div>
 
-Press **Run** on that block. A real Python interpreter starts up in your
-browser and prints the output underneath. Nothing to install, no account.
-Every example here works like that, the broken ones included, because seeing
-the error for yourself is how you learn to read one.
+Press **Run**. Every example on the site works like that, so you can read a
+lesson and try it in the same breath. Press **Edit** first if you want to
+change something before it runs.
 
-That's lesson 00. The rest of the course keeps the same rhythm: a short
-explanation, code you run yourself, then the mistakes people make with it.
+Thirty-three lessons, one concept each. The broken examples run too, which is
+how you learn to read an error rather than fear it.
 
 [Start with lesson 00](01-beginner/00-setup.md) ·
 [How to use this course](how-to-use.md)
