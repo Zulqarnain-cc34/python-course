@@ -150,8 +150,18 @@ space where nothing is expected is an error, not a style choice:
 ### Mistake 4: naming your file after something Python owns
 
 If you save a file as `random.py` and then write `import random`, Python finds
-*your* file first and the real toolbox disappears — usually with a confusing
-`AttributeError` about a function that obviously exists.
+*your* file first and the real toolbox disappears, with an `AttributeError`
+about a function that obviously exists:
+
+```text
+AttributeError: module 'random' has no attribute 'randint' (consider renaming
+'/home/you/random.py' since it has the same name as the standard library
+module named 'random' and prevents importing that standard library module)
+```
+
+Python 3.12 and later add that parenthetical hint naming the guilty file. On
+older versions you get the first line only, which is where this mistake earned
+its reputation.
 
 > **Fix:** name files after what they do (`guessing_game.py`), not after
 > modules you intend to import.
