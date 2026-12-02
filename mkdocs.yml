@@ -63,6 +63,8 @@ extra:
   # For GA4 instead, delete this and use Material's analytics block:
   #   analytics: { provider: google, property: G-XXXXXXXXXX }
   goatcounter: ""
+  # true once the GoatCounter dashboard is set to public: adds a footer link.
+  stats_public: false
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/Zulqarnain-cc34/python-course

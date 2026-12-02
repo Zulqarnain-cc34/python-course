@@ -224,3 +224,16 @@ button:focus-visible,
     grid-template-columns: repeat(3, 1fr);
   }
 }
+
+/* Footer link to the public stats dashboard, shown only when one exists. */
+.pc-stats {
+  padding: 0 0.8rem 1rem;
+  text-align: center;
+  font-size: 0.64rem;
+  color: var(--pc-ink-soft);
+  background: var(--md-footer-bg-color--dark);
+}
+
+.pc-stats a {
+  color: var(--pc-accent);
+}

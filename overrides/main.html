@@ -15,3 +15,13 @@
             async src="https://gc.zgo.at/count.js"></script>
   {% endif %}
 {% endblock %}
+
+{% block footer %}
+  {{ super() }}
+  {% if config.extra.goatcounter and config.extra.stats_public %}
+    <div class="pc-stats">
+      <a href="https://{{ config.extra.goatcounter }}.goatcounter.com/"
+         rel="nofollow noopener">Site stats</a> are public.
+    </div>
+  {% endif %}
+{% endblock %}

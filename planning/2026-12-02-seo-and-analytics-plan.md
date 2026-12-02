@@ -84,7 +84,7 @@ Everything that needs no external account:
 | Google Search Console | The only source of real query, impression, click and position data | `github.io` is a public suffix, so add a **URL-prefix** property for `https://zulqarnain-cc34.github.io/python-course/` and verify with the **HTML tag** method — DNS is not available to us. Paste the token into `mkdocs.yml` under `extra.google_site_verification`. |
 | Submit the sitemap | Gets all 9 pages crawled now rather than eventually | `sitemap.xml` in Search Console |
 | Bing Webmaster Tools | Bing feeds ChatGPT search; it can import the GSC property in one click | Same verification token support |
-| Analytics | Page views, referrers, countries, popular pages | Choose one: **GoatCounter** (free, cookieless, no consent banner, public dashboard option) or **GA4** (richer, needs a cookie notice). Both are one config value away. |
+| Analytics — **GoatCounter chosen** | Page views, referrers, countries, popular pages | Sign up at goatcounter.com, pick a site code, put it in `extra.goatcounter`. Cookieless, so no consent banner. Set `extra.stats_public: true` to add a footer link once the dashboard is made public. |
 
 ## Phase 4 · Later, if it earns its place
 
