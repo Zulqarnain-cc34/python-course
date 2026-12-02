@@ -10,10 +10,10 @@ The detailed record lives in the git commit messages — see `git log` when you 
 
 - Made the basic design of the site and did a seo on the website
 - Deployed on github pages and tracking is done by goat counter.
-- Added a bulit-in code interpreter. to run the code blocks yourself on the website.
+- Added a built-in code interpreter, to run the code blocks yourself on the website.
 - Started my run on the course as i make it i also relearn the concepts.
 
 ## Notes
 
-- **Day-to-day tweaks** (colors, plugins, keybinds): use `git log` — no need to log every commit here.
-- **Log here when:** setup/install flow changes, secrets policy changes, breaking sxhkd/README behavior
+- **Day-to-day tweaks** (wording, styling, a single test): use `git log` — no need to log every commit here.
+- **Log here when:** a lesson or project ships, the site or its tooling changes shape, or the way the course is written changes.
