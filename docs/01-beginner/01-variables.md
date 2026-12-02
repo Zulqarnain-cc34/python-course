@@ -399,20 +399,9 @@ this, `a, b = b, a`, which makes sense once tuples turn up in lesson 08.
 Yours to write. What clicked, what didn't, what you'd tell yourself.
 -->
 
-- The `=` sign held me up longer than anything else on this page. I was
-  reading it as the algebra kind, where both sides are just claimed to be
-  equal, so writing it the other way round looked like it should be fine.
-- `5 = x` is what sorted it out. Five is five. You cannot make it into
-  something else, so there is nothing on the left for Python to change.
-  Once that made sense, `"Ada" = name` was obviously the same thing.
-- How I would say it to myself: the left side has to be something you can
-  point at a value. A name can be pointed somewhere. A value is already
-  itself.
-- `a = a + 5` looked wrong to me at first. It stops being strange once you
-  know the right side is finished before the name moves, so the `a` being
-  added to is the old one.
-- Labels and not boxes is worth taking seriously. Two names can sit on one
-  value, and `y = x` does not tie them together afterwards.
+- The way I would put it to myself: the left side of `=` has to be something
+  you can point at a value. A name can be pointed somewhere, a value is
+  already itself.
 
 ## Recap
 
