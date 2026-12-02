@@ -280,6 +280,8 @@ pence = total_pence % 100
 pounds = total_pence // 100
 ```
 
+<div class="pc-try" data-start="previous" data-caption="Your turn. Drag the lines into order here and run it.">Rearrange the lines on the website, where this box runs them.</div>
+
 <details markdown>
 <summary>Answer</summary>
 
@@ -298,6 +300,8 @@ print. `:02d` pads the pence to two digits, so 5p shows as `05`.
 **4. Write it.** A recipe serves 4 and needs 350 grams of flour. Work out and
 print the flour needed for 7 people, rounded to one decimal place.
 
+<div class="pc-try">Write your answer on the website, where this box runs it.</div>
+
 <details markdown>
 <summary>Solution</summary>
 
@@ -311,6 +315,8 @@ print(round(per_person * 7, 1))  # -> 612.5
 
 **5. Extend it.** Take a number of seconds and print it as hours, minutes and
 seconds. Check it with 3725, which is 1 hour 2 minutes 5 seconds.
+
+<div class="pc-try">Write your answer on the website, where this box runs it.</div>
 
 <details markdown>
 <summary>Solution</summary>

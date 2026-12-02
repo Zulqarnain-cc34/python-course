@@ -312,6 +312,8 @@ total = price_each * count
 count = 5
 ```
 
+<div class="pc-try" data-start="previous" data-caption="Your turn. Drag the lines into order here and run it.">Rearrange the lines on the website, where this box runs them.</div>
+
 <details markdown>
 <summary>Answer</summary>
 
@@ -330,6 +332,8 @@ first, then the calculation, then the print.
 **4. Write it.** Make three variables holding your name, your age in years,
 and your height in metres. Print a sentence using all three. Then print the
 type of each one.
+
+<div class="pc-try">Write your answer on the website, where this box runs it.</div>
 
 <details markdown>
 <summary>Solution</summary>
@@ -350,6 +354,8 @@ print(type(height))  # -> <class 'float'>
 
 **5. Extend it.** Swap the values of two variables, so that `a` ends up with
 what `b` had and the other way round. Print them before and after.
+
+<div class="pc-try">Write your answer on the website, where this box runs it.</div>
 
 <details markdown>
 <summary>Solution</summary>
