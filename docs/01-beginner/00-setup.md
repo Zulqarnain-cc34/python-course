@@ -286,7 +286,7 @@ nothing above it opened a block. Delete the space.
 
 **3. Put it in order.** These four lines print a greeting and the number of
 minutes in a week, in that order. They're scrambled. What order should they
-be in?
+be in? Press **Edit** on the block to rearrange them, then **Run** to check.
 
 ```{.python notest}
 print(minutes)
@@ -294,8 +294,6 @@ name = "Ada"
 minutes = 60 * 24 * 7
 print("Hello, " + name)
 ```
-
-<div class="pc-try" data-start="previous" data-caption="Your turn. Drag the lines into order here and run it.">Rearrange the lines on the website, where this box runs them.</div>
 
 <details markdown>
 <summary>Answer</summary>
