@@ -86,10 +86,28 @@ There's nothing about it that can change. `"Ada" = name` fails for exactly
 the same reason: `"Ada"` is those three letters and nothing else, and letters
 can't be pointed anywhere. Only a name can.
 
-**The right side is worked out first.** Python finds the value, then moves the
-name onto the result. That's what makes `a = a + 5` sensible rather than
-circular: it adds 5 to whatever `a` is at that moment, and only then does `a`
-point at the answer.
+**The right side is worked out first.** Python finds the value, then moves
+the name onto the result. That's what makes a line like this work at all:
+
+```python
+a = 10
+a = a + 5
+print(a)  # -> 15
+```
+
+As algebra, `a = a + 5` is impossible. No number is five more than itself. As
+an instruction it's ordinary, because the two sides happen at different
+moments:
+
+```text
+a = a + 5
+    └─ first: work out a + 5, using the 10 that a holds now, giving 15
+└──── then: move the name a onto 15
+```
+
+The `a` on the right is the old value, and the `a` on the left is where the
+name ends up. It's the same as adding five to a score: read what it is, add
+five, write the new one back.
 
 The third thing is types. Every value is of some type, and the type decides
 what the value can do. `"30" + 1` fails, because adding a number to text isn't
