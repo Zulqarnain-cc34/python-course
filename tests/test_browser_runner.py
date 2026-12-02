@@ -68,3 +68,28 @@ def test_examples_that_read_input_get_a_panel():
     assert "READS_INPUT" in source
     assert "pc-run__stdin" in source
     assert ".pc-run__stdin" in STYLES.read_text()
+
+
+def test_the_console_is_wired_up():
+    source = SCRIPT.read_text()
+    assert "div.pc-console" in source, "nothing turns the marker into a console"
+    for cls in ("pc-console__log", "pc-console__input", "pc-console__prompt"):
+        assert f".{cls}" in STYLES.read_text(), f"no styling for .{cls}"
+
+
+def test_the_console_uses_single_mode():
+    """Compiling in single mode is what makes the shell echo values.
+
+    That difference between the shell and a file is the whole of lesson 00's
+    third example, so the console has to behave like the real thing.
+    """
+    source = SCRIPT.read_text()
+    assert '"single"' in source
+    assert "codeop" in source, "incomplete blocks need codeop to detect them"
+
+
+def test_the_console_marker_says_something_without_javascript():
+    """On GitHub no script runs, so the marker should not be an empty hole."""
+    page = (ROOT / "docs/01-beginner/00-setup.md").read_text()
+    assert '<div class="pc-console"></div>' not in page
+    assert '<div class="pc-console">' in page

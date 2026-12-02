@@ -30,6 +30,43 @@
   const BOOTSTRAP = `
 import linecache, sys, traceback
 
+class __PcRepl:
+    """The shell, with the one habit that makes it the shell.
+
+    Compiling in "single" mode makes Python echo the value of an expression
+    through sys.displayhook, which is exactly what a file does not do.
+    codeop tells us when a block is unfinished, so "if x:" waits for a body.
+    """
+
+    def __init__(self):
+        import codeop
+
+        self.compile = codeop.CommandCompiler()
+        self.buffer = []
+        self.namespace = {"__name__": "__console__"}
+
+    def push(self, line):
+        self.buffer.append(line)
+        source = "\\n".join(self.buffer)
+        try:
+            code = self.compile(source, "<console>", "single")
+        except (SyntaxError, OverflowError, ValueError):
+            self.buffer.clear()
+            sys.stderr.write("".join(traceback.format_exception_only(*sys.exc_info()[:2])))
+            return "done"
+        if code is None:
+            return "more"
+        self.buffer.clear()
+        try:
+            exec(code, self.namespace)
+        except SystemExit:
+            pass
+        except BaseException:
+            etype, value, tb = sys.exc_info()
+            sys.stderr.write("".join(traceback.format_exception(etype, value, tb.tb_next)))
+        return "done"
+
+
 def __pc_run(src):
     # Let tracebacks show the offending line and its carets, the way they
     # do for a real file.
@@ -65,6 +102,7 @@ def __pc_run(src):
         .then(() => window.loadPyodide({ indexURL: PYODIDE_URL }))
         .then(async (python) => {
           await python.runPythonAsync(BOOTSTRAP);
+          await python.runPythonAsync("__pc_repl = __PcRepl()");
           return python;
         })
         .catch((error) => {
@@ -223,10 +261,106 @@ def __pc_run(src):
     block.append(bar, output);
   }
 
+  async function consoleSubmit(line, write) {
+    const python = await startPython((text) => write(text, "status"));
+    const printed = [];
+    python.setStdout({ batched: (out) => printed.push(out) });
+    python.setStderr({ batched: (out) => printed.push(out) });
+    python.setStdin({ stdin: () => undefined });
+    let state;
+    try {
+      python.globals.set("__pc_line", line);
+      state = await python.runPythonAsync("__pc_repl.push(__pc_line)");
+    } finally {
+      python.globals.delete("__pc_line");
+      python.setStdout({});
+      python.setStderr({});
+      python.setStdin({ error: true });
+    }
+    if (printed.length) write(printed.join("\n"), "out");
+    return state;
+  }
+
+  function buildConsole(host) {
+    if (host.dataset.pcConsole) return;
+    host.dataset.pcConsole = "on";
+    // The div carries a line of text for GitHub, where no script runs.
+    host.textContent = "";
+
+    const log = document.createElement("pre");
+    log.className = "pc-console__log";
+    log.setAttribute("aria-live", "polite");
+    log.textContent = ">>> ";
+
+    const row = document.createElement("div");
+    row.className = "pc-console__row";
+    const prompt = document.createElement("span");
+    prompt.className = "pc-console__prompt";
+    prompt.textContent = ">>>";
+    const input = document.createElement("input");
+    input.type = "text";
+    input.className = "pc-console__input";
+    input.spellcheck = false;
+    input.autocapitalize = "off";
+    input.autocomplete = "off";
+    input.setAttribute("aria-label", "Python shell input");
+    input.placeholder = "2 + 3";
+
+    log.textContent = "";
+    const history = [];
+    let position = 0;
+    let continued = false;
+
+    const write = (text, kind) => {
+      const line = document.createElement("span");
+      line.className = `pc-console__${kind}`;
+      line.textContent = `${text}\n`;
+      log.append(line);
+      log.scrollTop = log.scrollHeight;
+    };
+
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowUp" || event.key === "ArrowDown") {
+        if (!history.length) return;
+        event.preventDefault();
+        position += event.key === "ArrowUp" ? -1 : 1;
+        position = Math.max(0, Math.min(history.length, position));
+        input.value = history[position] || "";
+        return;
+      }
+      if (event.key !== "Enter") return;
+      const line = input.value;
+      input.value = "";
+      if (line.trim()) {
+        history.push(line);
+        position = history.length;
+      }
+      write(`${continued ? "..." : ">>>"} ${line}`, "echo");
+      input.disabled = true;
+      queue = queue.then(async () => {
+        try {
+          const state = await consoleSubmit(line, write);
+          continued = state === "more";
+        } catch (error) {
+          write(String(error.message).trimEnd(), "err");
+          continued = false;
+        } finally {
+          prompt.textContent = continued ? "..." : ">>>";
+          input.disabled = false;
+          input.focus();
+        }
+      });
+    });
+
+    row.append(prompt, input);
+    host.append(log, row);
+  }
+
   function enhanceAll() {
     document
       .querySelectorAll("div.language-python.highlight")
       .forEach(enhance);
+    document.querySelectorAll("div.pc-console").forEach(buildConsole);
   }
 
   if (document.readyState === "loading") {

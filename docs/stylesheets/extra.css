@@ -347,3 +347,79 @@ button:focus-visible,
   color: #ff8a80;
   border-left-color: #ff8a80;
 }
+
+/* --- The shell, in the page ------------------------------------------- */
+
+.pc-console {
+  margin: 1.4em 0;
+  border: 1px solid var(--pc-rule);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--md-code-bg-color);
+  font-family: var(--md-code-font-family, monospace);
+  font-size: 0.75rem;
+}
+
+.pc-console__log {
+  margin: 0;
+  padding: 0.7rem 0.9rem 0.3rem;
+  min-height: 3.2rem;
+  max-height: 18rem;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.55;
+}
+
+.pc-console__echo {
+  color: var(--pc-ink-soft);
+}
+
+.pc-console__status {
+  color: var(--pc-ink-soft);
+  font-style: italic;
+}
+
+.pc-console__err {
+  color: #b3261e;
+}
+
+[data-md-color-scheme="slate"] .pc-console__err {
+  color: #ff8a80;
+}
+
+.pc-console__row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.9rem;
+  border-top: 1px solid var(--pc-rule);
+  background: color-mix(in srgb, var(--pc-accent) 5%, var(--md-code-bg-color));
+}
+
+.pc-console__prompt {
+  color: var(--pc-accent);
+  font-weight: 600;
+}
+
+.pc-console__input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  color: var(--pc-ink);
+  background: transparent;
+  border: 0;
+  padding: 0.15rem 0;
+}
+
+.pc-console__input:focus {
+  outline: none;
+}
+
+.pc-console__row:focus-within {
+  box-shadow: inset 0 0 0 2px var(--pc-accent);
+}
+
+.pc-console__input:disabled {
+  opacity: 0.6;
+}
