@@ -443,10 +443,9 @@ button:focus-visible,
   border-bottom: 1px dashed var(--pc-rule);
 }
 
-.pc-try .pc-run__editor {
+.pc-try .pc-code .pc-run__editor {
   border-left: 0;
   min-height: 0;
-  overflow-y: hidden;
 }
 
 /* A block whose lines were copied into an editor below it. */
@@ -457,4 +456,112 @@ button:focus-visible,
 .pc-try .pc-run__editor::placeholder {
   color: var(--pc-ink-soft);
   opacity: 0.7;
+}
+
+/* --- Highlighted editing surface -------------------------------------- */
+
+.pc-code {
+  position: relative;
+}
+
+/* Two classes each, to beat Material's own `.md-typeset pre` rules: without
+   that the painted layer keeps its margin and stays in the flow, landing
+   above the editor instead of behind it. */
+.pc-code .pc-code__paint,
+.pc-code .pc-run__editor {
+  display: block;
+  margin: 0;
+  padding: 0.75rem;
+  border: 0;
+  font-family: var(--md-code-font-family, monospace);
+  font-size: 0.78rem;
+  line-height: 1.6;
+  letter-spacing: normal;
+  tab-size: 4;
+  white-space: pre;
+  overflow: auto;
+}
+
+.pc-code .pc-code__paint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: transparent;
+  overflow: hidden;
+}
+
+.pc-code .pc-code__paint code {
+  font: inherit;
+  padding: 0;
+  background: none;
+  white-space: pre;
+}
+
+.pc-code .pc-run__editor {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  display: block;
+  resize: none;
+  background: transparent;
+}
+
+/* Until the highlighter has loaded, the typed text is the visible text. */
+.pc-code--painted .pc-run__editor {
+  color: transparent;
+  caret-color: var(--pc-ink);
+}
+
+.pc-code--painted .pc-run__editor::selection {
+  color: transparent;
+  background: color-mix(in srgb, var(--pc-accent) 30%, transparent);
+}
+
+/* Prism's tokens, in the colours Material already uses for code blocks, so
+   an editor and a static block look like the same thing. */
+.pc-code .pc-code__paint .token.comment,
+.pc-code .pc-code__paint .token.prolog,
+.pc-code .pc-code__paint .token.doctype,
+.pc-code .pc-code__paint .token.cdata {
+  color: var(--md-code-hl-comment-color);
+}
+
+.pc-code .pc-code__paint .token.keyword {
+  color: var(--md-code-hl-keyword-color);
+}
+
+.pc-code .pc-code__paint .token.string,
+.pc-code .pc-code__paint .token.char,
+.pc-code .pc-code__paint .token.triple-quoted-string {
+  color: var(--md-code-hl-string-color);
+}
+
+.pc-code .pc-code__paint .token.number {
+  color: var(--md-code-hl-number-color);
+}
+
+.pc-code .pc-code__paint .token.function {
+  color: var(--md-code-hl-function-color);
+}
+
+.pc-code .pc-code__paint .token.operator {
+  color: var(--md-code-hl-operator-color);
+}
+
+.pc-code .pc-code__paint .token.punctuation {
+  color: var(--md-code-hl-punctuation-color);
+}
+
+.pc-code .pc-code__paint .token.builtin,
+.pc-code .pc-code__paint .token.class-name {
+  color: var(--md-code-hl-name-color);
+}
+
+.pc-code .pc-code__paint .token.boolean,
+.pc-code .pc-code__paint .token.constant {
+  color: var(--md-code-hl-constant-color);
+}
+
+.pc-code .pc-code__paint .token.decorator {
+  color: var(--md-code-hl-special-color);
 }

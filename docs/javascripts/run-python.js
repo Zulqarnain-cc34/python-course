@@ -15,6 +15,8 @@
 
   const PYODIDE_VERSION = "314.0.8";
   const PYODIDE_URL = `https://cdn.jsdelivr.net/pyodide/v${PYODIDE_VERSION}/full/`;
+  const PRISM_VERSION = "1.30.0";
+  const PRISM_URL = `https://cdnjs.cloudflare.com/ajax/libs/prism/${PRISM_VERSION}/components/`;
 
   let runtime = null;
   // Runs are serialised: Pyodide has one interpreter, so two blocks running at
@@ -199,6 +201,7 @@ def __pc_run(src):
     editor.rows = editor.value.split("\n").length;
     pre.hidden = true;
     pre.after(editor);
+    paint(editor);
     editor.focus();
     editButton.textContent = "Reset";
     editButton.dataset.mode = "reset";
@@ -356,6 +359,59 @@ def __pc_run(src):
     host.append(log, row);
   }
 
+  let highlighter = null;
+
+  function loadHighlighter() {
+    if (!highlighter) {
+      // manual stops Prism touching the pages's own blocks, which Pygments
+      // has already highlighted at build time.
+      window.Prism = window.Prism || {};
+      window.Prism.manual = true;
+      highlighter = loadScript(`${PRISM_URL}prism-core.min.js`)
+        .then(() => loadScript(`${PRISM_URL}prism-python.min.js`))
+        .then(() => window.Prism)
+        .catch(() => null);
+    }
+    return highlighter;
+  }
+
+  /* A textarea cannot hold colour, so the highlighted copy is painted in a
+     pre behind it and the textarea's own text is made transparent. Keeping
+     the textarea means typing, selection, undo and placeholder all stay
+     native, and sourceOf still reads .value. */
+  function paint(editor) {
+    const frame = document.createElement("div");
+    frame.className = "pc-code";
+    const layer = document.createElement("pre");
+    layer.className = "pc-code__paint";
+    layer.setAttribute("aria-hidden", "true");
+    const code = document.createElement("code");
+    code.className = "language-python";
+    layer.append(code);
+
+    editor.wrap = "off";
+    editor.replaceWith(frame);
+    frame.append(layer, editor);
+
+    const sync = () => {
+      layer.scrollTop = editor.scrollTop;
+      layer.scrollLeft = editor.scrollLeft;
+    };
+    const repaint = (prism) => {
+      code.textContent = `${editor.value}\n`;
+      prism.highlightElement(code);
+      sync();
+    };
+
+    loadHighlighter().then((prism) => {
+      if (!prism) return;
+      frame.classList.add("pc-code--painted");
+      repaint(prism);
+      editor.addEventListener("input", () => repaint(prism));
+      editor.addEventListener("scroll", sync);
+    });
+  }
+
   function sourceBlock(host) {
     if (host.dataset.start !== "previous") return null;
     let sibling = host.previousElementSibling;
@@ -428,6 +484,8 @@ def __pc_run(src):
 
     bar.append(runButton, clearButton);
     host.append(caption, editor, bar, output);
+    // After it is in the document: paint() replaces the editor with a frame.
+    paint(editor);
   }
 
   function enhanceAll() {
