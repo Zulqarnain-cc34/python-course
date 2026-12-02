@@ -79,6 +79,13 @@ Type "help", "copyright", "credits" or "license" for more information.
 Notice that `2 + 3` printed `5` without being asked. The shell shows you the
 value of whatever you type. `Ctrl-D` gets you out, or type `exit()`.
 
+**Here is one, on this page.** Type a line and press Enter. Try `2 + 3`, then
+`name = "Ada"`, then `name` on its own. It is the same Python as the one in
+your terminal, running in your browser, and it remembers what you typed
+earlier.
+
+<div class="pc-console">The shell runs here on the website.</div>
+
 > **Note:** On Windows the command is usually `py` or `python`. On macOS and
 > Linux it's `python3`. If you've set this repo up with `uv`, then
 > `uv run python` always picks the right version.
@@ -100,7 +107,11 @@ Hello, world!
 This file ran top to bottom.
 ```
 
-Call the file whatever you like. The `.py` on the end is the part that matters.
+Call the file whatever you like. The `.py` on the end is the part that
+matters.
+
+No terminal to hand? Press **Run** above. The button behaves like a file: it
+runs the lines top to bottom and shows you only what you printed.
 
 ### Example 3: the shell shows values, a file doesn't
 
@@ -298,7 +309,8 @@ assignment comes above its `print`.
 </details>
 
 **4. Write it.** Write a script that prints three lines: your name, your
-favourite language, and the number `7` doubled. Run it from the terminal.
+favourite language, and the number `7` doubled. Run it from the terminal, or
+press **Edit** on the solution below and write it there.
 
 <details markdown>
 <summary>Solution</summary>
