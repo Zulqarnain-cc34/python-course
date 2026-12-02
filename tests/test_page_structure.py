@@ -1,5 +1,6 @@
 """Every lesson and project page must follow its template's sections, in order."""
 
+import re
 from pathlib import Path
 
 import pytest
@@ -58,3 +59,17 @@ def test_lesson_pages_follow_structure(page):
 def test_project_pages_follow_structure(page):
     problems = check_headings(page.read_text(), PROJECT_HEADINGS)
     assert not problems, f"{page.relative_to(ROOT)}: " + "; ".join(problems)
+
+
+EXERCISE = re.compile(r"^\*\*(\d+)\. ", re.M)
+
+
+@pytest.mark.parametrize("page", LESSON_PAGES, ids=lambda p: str(p.relative_to(DOCS)))
+def test_exercises_are_numbered_in_sequence(page: Path):
+    """A rewrite once left two exercises numbered 5, which nobody noticed."""
+    text = page.read_text()
+    section = text[text.index("## Exercises") : text.index("## My notes")]
+    numbers = [int(n) for n in EXERCISE.findall(section)]
+    assert numbers == list(range(1, len(numbers) + 1)), (
+        f"{page.relative_to(ROOT)}: exercises are numbered {numbers}"
+    )
