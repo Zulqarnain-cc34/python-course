@@ -229,24 +229,7 @@ right, always. Python even guesses what you were reaching for.
 
 > **Fix:** `x = 2`.
 
-### Mistake 2: `=` where you meant `==`
-
-```{.python notest}
-x = 5
-if x = 5:
-    print("yes")
-```
-
-```text
-SyntaxError: invalid syntax. Maybe you meant '==' or ':=' instead of '='?
-```
-
-One `=` assigns. Two `==` ask a question. Conditionals get their own lesson,
-but the mix-up starts here.
-
-> **Fix:** `if x == 5:`.
-
-### Mistake 3: using a name before it has a value
+### Mistake 2: using a name before it has a value
 
 ```{.python notest}
 print(total)
@@ -262,7 +245,7 @@ Python runs top to bottom, so at line 1 the name doesn't exist yet. See
 
 > **Fix:** assign before you use.
 
-### Mistake 4: case matters
+### Mistake 3: case matters
 
 ```{.python notest}
 name = "Ada"
@@ -277,21 +260,21 @@ NameError: name 'Name' is not defined. Did you mean: 'name'?
 
 > **Fix:** match the spelling exactly. Python's suggestion is right this time.
 
-### Mistake 5: naming a variable after something Python owns
+### Mistake 4: naming a variable after something Python owns
 
 ```{.python notest}
-list = [1, 2]
-print(list("abc"))
+print = "hello"
+print("anything")
 ```
 
 ```text
-TypeError: 'list' object is not callable
+TypeError: 'str' object is not callable
 ```
 
-`list` was a built-in function until line 1 took the name. Now it's your list,
-and your list can't be called. The same trap as naming a file `random.py`, one
-level down. Watch out for `list`, `str`, `dict`, `set`, `type`, `id`, `sum`,
-`max`, `min` and `input`.
+`print` was a function until line 1 took the name for a piece of text. Text
+can't be called, so the thing you've used on every page so far stops working.
+The same trap as naming a file `random.py`, one level down. Watch out for
+`print`, `str`, `int`, `list`, `type`, `id`, `sum`, `max`, `min` and `input`.
 
 > **Fix:** name it `items`, `numbers`, whatever it holds.
 
@@ -428,7 +411,8 @@ Yours to write. What clicked, what didn't, what you'd tell yourself.
   `type(value)` tells you which.
 - Names are case-sensitive, use `lower_case_with_underscores`, and shouldn't
   borrow a built-in's name.
-- One `=` assigns, two `==` compare.
+- One `=` assigns. Comparing two values is a different thing, written `==`,
+  and lesson 05 covers it.
 
 ## Next
 
