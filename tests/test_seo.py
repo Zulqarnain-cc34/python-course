@@ -104,8 +104,18 @@ def test_breadcrumbs_are_positioned_in_order():
 # --- the real pages -------------------------------------------------------
 
 
+def test_descriptions_never_contain_a_raw_double_quote():
+    """A raw `"` closes content="..." early, because Jinja does not autoescape."""
+    assert describe('# T\n\nHe said "hello" to the room, which was a large one.\n') == (
+        "He said \u201chello\u201d to the room, which was a large one."
+    )
+
+
 @pytest.mark.parametrize("page", PAGES, ids=lambda p: str(p.relative_to(DOCS)))
 def test_every_page_gets_a_usable_description(page: Path):
+    assert '"' not in describe(page.read_text()), (
+        f"{page.relative_to(ROOT)}: description contains a raw double quote"
+    )
     description = describe(page.read_text())
     assert 50 <= len(description) <= MAX_DESCRIPTION, (
         f"{page.relative_to(ROOT)}: description is {len(description)} chars: "

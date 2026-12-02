@@ -1,3 +1,6 @@
+<!-- description: Set up Python and uv, run the course examples, check your
+answers against the test suite, and read the lessons offline or as a site. -->
+
 # How to use this course
 
 ## 1. Install Python

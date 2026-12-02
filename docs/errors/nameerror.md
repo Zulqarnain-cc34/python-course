@@ -26,9 +26,14 @@ name = "Ada"
 print(nmae)
 ```
 
-The name was created, then misspelled. Python 3.12 and later often guess the
-intended name — `Did you mean: 'name'?` — which makes this the quickest one to
-spot.
+```text
+NameError: name 'nmae' is not defined
+```
+
+The name was created, then misspelled. Note what Python did *not* do here:
+it offered no suggestion, even though `name` is sitting right there on the
+line above. The suggestion only appears when the misspelling is close enough
+by Python's own measure, and a two-letter transposition is not.
 
 **Fix:** correct the spelling. Python is case-sensitive too, so `Name` and
 `name` are different names.
@@ -44,8 +49,13 @@ NameError: name 'hello' is not defined. Did you mean: 'help'?
 ```
 
 Without quotes, `hello` is not the word "hello" — it is a *name*, and Python
-goes looking for a variable called `hello`. The suggestion here is actively
-misleading: `help` is a real built-in function, but it is not what you meant.
+goes looking for a variable called `hello`.
+
+This shows what the suggestions are really doing: Python looked for an
+existing name that resembles the missing one and found `help`, a built-in
+function. It is a real name, and it is not remotely what you meant. **Treat
+"Did you mean" as a hint, never as an answer** — it proposes names that
+exist, not the name you intended.
 
 **Fix:** `print("hello")`. If you want text, it needs quotes.
 
@@ -73,6 +83,13 @@ def setup():
 setup()
 print(count)
 ```
+
+```text
+NameError: name 'count' is not defined. Did you mean: 'round'?
+```
+
+Another unhelpful suggestion: `round` is a built-in, and nothing to do with
+the problem. The name `count` existed, but only while `setup()` was running.
 
 **Fix:** `return` the value and catch it (`count = setup()`). Scope gets a
 lesson of its own later in the course.

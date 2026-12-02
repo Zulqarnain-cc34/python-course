@@ -37,10 +37,25 @@ of it to be out of date too.
 |---|---|---|
 | `print "hi"` | `print("hi")` | this error |
 | `raw_input()` | `input()` | `NameError: name 'raw_input' is not defined` |
-| `except Exception, e:` | `except Exception as e:` | `SyntaxError: invalid syntax` |
+| `except Exception, e:` | `except Exception as e:` | depends on your version — see below |
 | `10 / 3` gives `3` | `10 / 3` gives `3.3333`, `10 // 3` gives `3` | no error, a wrong answer |
 
 The last row is the dangerous one: no error, just quietly different arithmetic.
+
+### The `except` row needs a warning
+
+What `except Exception, e:` does now depends on the version you run:
+
+- **Python 3.12 and 3.13:** `SyntaxError: multiple exception types must be
+  parenthesized` — clear enough, if not obviously about Python 2.
+- **Python 3.14 and later:** *no error at all.* Python 3.14 allows multiple
+  exception types without brackets, so that line now means "catch `Exception`
+  or `e`". It parses, it runs, and it only fails if something is actually
+  raised — then you get `NameError: name 'e' is not defined`, pointing at the
+  `except` line rather than at the Python 2 code that caused it.
+
+So on a current Python, old `except` syntax can pass silently until the day
+something goes wrong. Write `except Exception as e:`.
 
 ## A note on the caret
 

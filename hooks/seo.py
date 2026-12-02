@@ -30,12 +30,29 @@ H1 = re.compile(r"^#\s+(?P<text>.+?)\s*$", re.M)
 _titles: dict[str, str] = {}
 
 
+def _safe_quotes(text: str) -> str:
+    """Replace straight double quotes with typographic ones.
+
+    MkDocs renders templates without Jinja autoescaping, so a raw `"` in a
+    description ends the content="..." attribute early and search engines see
+    a truncated snippet. Curly quotes read better in a result anyway.
+    """
+    out, opening = [], True
+    for char in text:
+        if char == '"':
+            out.append("\u201c" if opening else "\u201d")
+            opening = not opening
+        else:
+            out.append(char)
+    return "".join(out)
+
+
 def _strip_markdown(text: str) -> str:
     text = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", text)
     text = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", text)
     text = re.sub(r"[`*_]", "", text)
     text = re.sub(r"<[^>]+>", "", text)
-    return re.sub(r"\s+", " ", text).strip()
+    return _safe_quotes(re.sub(r"\s+", " ", text).strip())
 
 
 def _first_paragraph(markdown: str) -> str:
