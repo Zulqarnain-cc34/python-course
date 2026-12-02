@@ -49,6 +49,10 @@ fastest way to learn: break an example on purpose and see what Python says.
 Pressing Run on the examples in *Common mistakes* is worth doing. They are
 meant to fail, and seeing the real error appear is the point.
 
+When an example calls `input()`, a box appears for what you would have typed
+— one line per `input()`. Leave it empty and Python raises `EOFError`, which
+is exactly what happens to a real program with nothing to read.
+
 ## 4. How each lesson is laid out
 
 Every lesson has the same eight sections, so you always know where to look:

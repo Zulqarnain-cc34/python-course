@@ -47,3 +47,17 @@ def test_the_styles_exist_for_what_the_script_builds():
     styles = STYLES.read_text()
     for cls in ("pc-run", "pc-run__button", "pc-run__output", "pc-run__editor"):
         assert f".{cls}" in styles, f"no styling for .{cls}"
+
+
+def test_stdin_never_falls_back_to_a_blocking_prompt():
+    """The browser default for stdin is prompt(), which freezes the page."""
+    source = SCRIPT.read_text()
+    assert "setStdin" in source
+    assert "prompt(" not in source
+
+
+def test_examples_that_read_input_get_a_panel():
+    source = SCRIPT.read_text()
+    assert "READS_INPUT" in source
+    assert "pc-run__stdin" in source
+    assert ".pc-run__stdin" in STYLES.read_text()

@@ -75,6 +75,8 @@ def __pc_run(src):
     return runtime;
   }
 
+  const READS_INPUT = /\binput\s*\(/;
+
   function sourceOf(block) {
     const editor = block.querySelector(".pc-run__editor");
     if (editor) return editor.value;
@@ -85,9 +87,17 @@ def __pc_run(src):
     return block.querySelector("code").textContent;
   }
 
-  async function execute(python, source, printed) {
+  async function execute(python, source, printed, typed) {
     python.setStdout({ batched: (line) => printed.push(line) });
     python.setStderr({ batched: (line) => printed.push(line) });
+    // Never fall back to the browser's prompt(): it blocks the page, and a
+    // modal per input() is miserable. Unfed reads raise EOFError, which is
+    // the honest answer and a teachable one.
+    const lines = typed.length ? typed.split("\n") : [];
+    let next = 0;
+    python.setStdin({
+      stdin: () => (next < lines.length ? `${lines[next++]}\n` : undefined),
+    });
     try {
       python.globals.set("__pc_src", source);
       await python.runPythonAsync("__pc_run(__pc_src)");
@@ -95,6 +105,7 @@ def __pc_run(src):
       python.globals.delete("__pc_src");
       python.setStdout({});
       python.setStderr({});
+      python.setStdin({ error: true });
     }
   }
 
@@ -122,7 +133,8 @@ def __pc_run(src):
       report("Running…");
       const printed = [];
       try {
-        await execute(python, sourceOf(block), printed);
+        const stdinBox = block.querySelector(".pc-run__stdin");
+        await execute(python, sourceOf(block), printed, stdinBox ? stdinBox.value : "");
         const text = printed.join("\n");
         output.dataset.state = /^(Traceback|  File "<example>")/m.test(text)
           ? "error"
@@ -182,6 +194,19 @@ def __pc_run(src):
     editButton.textContent = "Edit";
     editButton.dataset.mode = "edit";
     editButton.title = "Change the code, then run it";
+
+    let stdinBox = null;
+    if (READS_INPUT.test(sourceOf(block))) {
+      const label = document.createElement("label");
+      label.className = "pc-run__stdin-label";
+      label.textContent = "What you would type, one line per input():";
+      stdinBox = document.createElement("textarea");
+      stdinBox.className = "pc-run__stdin";
+      stdinBox.rows = 2;
+      stdinBox.spellcheck = false;
+      label.append(stdinBox);
+      block.append(label);
+    }
 
     const output = document.createElement("pre");
     output.className = "pc-run__output";
