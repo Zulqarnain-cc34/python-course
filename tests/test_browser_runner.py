@@ -49,11 +49,18 @@ def test_the_styles_exist_for_what_the_script_builds():
         assert f".{cls}" in styles, f"no styling for .{cls}"
 
 
+def _without_comments(source: str) -> str:
+    source = re.sub(r"/\*.*?\*/", "", source, flags=re.S)
+    return re.sub(r"^\s*//.*$", "", source, flags=re.M)
+
+
 def test_stdin_never_falls_back_to_a_blocking_prompt():
     """The browser default for stdin is prompt(), which freezes the page."""
     source = SCRIPT.read_text()
     assert "setStdin" in source
-    assert "prompt(" not in source
+    assert "prompt(" not in _without_comments(source), (
+        "the runner calls prompt(), which blocks the page"
+    )
 
 
 def test_examples_that_read_input_get_a_panel():
