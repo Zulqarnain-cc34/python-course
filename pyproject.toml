@@ -8,7 +8,8 @@ dependencies = []
 
 [dependency-groups]
 dev = [
-    "mkdocs-material",
+    "mkdocs-material[imaging]",
+    "mkdocs-git-revision-date-localized-plugin",
     "pytest",
     "pytest-markdown-docs",
     "ruff",
@@ -19,7 +20,7 @@ package = false
 
 [tool.pytest.ini_options]
 testpaths = ["tests", "docs", "lessons", "projects"]
-pythonpath = ["tests"]
+pythonpath = ["tests", "."]
 addopts = "--markdown-docs --markdown-docs-syntax=superfences --ignore=tests/fixtures"
 
 [tool.ruff]

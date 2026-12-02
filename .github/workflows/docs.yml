@@ -19,8 +19,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
       - uses: astral-sh/setup-uv@v7
+      - name: Install image libraries for social cards
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends \
+            libcairo2-dev libfreetype6-dev libffi-dev libjpeg-dev libpng-dev libz-dev
       - run: uv sync --locked
+      - name: Cache social card renders
+        uses: actions/cache@v4
+        with:
+          key: mkdocs-social-${{ hashFiles('mkdocs.yml', 'uv.lock') }}
+          restore-keys: mkdocs-social-
+          path: .cache
       - run: uv run mkdocs build --strict
       - uses: actions/upload-pages-artifact@v4
         with:

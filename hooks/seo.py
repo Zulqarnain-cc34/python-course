@@ -1,0 +1,211 @@
+"""Build-time SEO: a real description for every page, and JSON-LD for search engines.
+
+Material falls back to one site-wide description on every page, which wastes
+the search snippet and looks like duplicate content. Rather than putting YAML
+front matter in the Markdown (which GitHub renders as a stray table), the
+description is derived here from the page's own opening words.
+
+Structured data is built in Python, not Jinja, so it can be unit-tested.
+"""
+
+import json
+import re
+
+MAX_DESCRIPTION = 160
+LESSON_URL = re.compile(r"^0[1-3]-[a-z]+/\d\d-[a-z0-9-]+/$")
+# An HTML comment is invisible on GitHub and in the rendered page, so a page
+# can carry a purpose-written search snippet without YAML front matter.
+DESCRIPTION_COMMENT = re.compile(r"<!--\s*description:\s*(?P<text>.+?)\s*-->", re.S)
+IN_ONE_SENTENCE = re.compile(
+    r"^>\s*\*\*In one sentence:\*\*\s*(?P<text>.+?)(?=\n\s*\n|\n[^>])",
+    re.M | re.S,
+)
+LICENCE = "https://creativecommons.org/licenses/by/4.0/"
+
+_titles: dict[str, str] = {}
+
+
+def _strip_markdown(text: str) -> str:
+    text = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", text)
+    text = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", text)
+    text = re.sub(r"[`*_]", "", text)
+    text = re.sub(r"<[^>]+>", "", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def _first_paragraph(markdown: str) -> str:
+    """The first real sentence of prose, skipping headings, code, tables and HTML."""
+    skip_prefixes = ("#", ">", "|", "-", "*", "<", "!", "    ")
+    paragraph: list[str] = []
+    in_fence = False
+    for raw in markdown.splitlines():
+        line = raw.rstrip()
+        if line.startswith("```"):
+            in_fence = not in_fence
+            continue
+        if in_fence:
+            continue
+        if not line.strip():
+            if paragraph:
+                break
+            continue
+        if line.startswith(skip_prefixes):
+            continue
+        paragraph.append(line.strip())
+    return _strip_markdown(" ".join(paragraph))
+
+
+def _shorten(text: str, limit: int = MAX_DESCRIPTION) -> str:
+    if len(text) <= limit:
+        return text
+    cut = text[: limit - 1]
+    if " " in cut:
+        cut = cut[: cut.rfind(" ")]
+    return cut.rstrip(" ,;:—-") + "…"
+
+
+def describe(markdown: str) -> str:
+    """A page's description: an explicit one, else its summary, else its prose."""
+    explicit = DESCRIPTION_COMMENT.search(markdown)
+    if explicit:
+        return _shorten(_strip_markdown(" ".join(explicit.group("text").split())))
+
+    summary = IN_ONE_SENTENCE.search(markdown)
+    if summary:
+        quoted = summary.group("text")
+        unquoted = " ".join(line.lstrip("> ").strip() for line in quoted.splitlines())
+        text = _strip_markdown(unquoted)
+    else:
+        text = _first_paragraph(markdown)
+    return _shorten(text)
+
+
+def _absolute(config, url: str) -> str:
+    return config.site_url.rstrip("/") + "/" + url.lstrip("/")
+
+
+def breadcrumbs(page, config) -> list[dict]:
+    """Home → stage → page, built from the URL so it cannot disagree with the nav."""
+    trail = [("Home", config.site_url)]
+    parts = [p for p in page.url.split("/") if p]
+    if len(parts) > 1:
+        section = parts[0] + "/"
+        title = _titles.get(section, section.strip("/"))
+        trail.append((title, _absolute(config, section)))
+    if page.url:
+        trail.append((page.title, _absolute(config, page.url)))
+    return [
+        {
+            "@type": "ListItem",
+            "position": position,
+            "name": name,
+            "item": url,
+        }
+        for position, (name, url) in enumerate(trail, start=1)
+    ]
+
+
+def structured_data(page, config) -> dict:
+    """A @graph of breadcrumbs plus the right type for this page.
+
+    Deliberately not schema.org/Course: Google's Course rich result is for
+    instructor-led courses with a roster of students, which this is not.
+    """
+    author = {"@type": "Person", "name": config.site_author or "Unknown"}
+    description = page.meta.get("description", config.site_description)
+    url = _absolute(config, page.url)
+
+    if not page.url:
+        main = {
+            "@type": "WebSite",
+            "name": config.site_name,
+            "url": config.site_url,
+            "description": description,
+            "author": author,
+            "inLanguage": "en",
+            "license": LICENCE,
+        }
+    elif LESSON_URL.match(page.url):
+        main = {
+            "@type": "LearningResource",
+            "name": page.title,
+            "description": description,
+            "url": url,
+            "author": author,
+            "inLanguage": "en",
+            "isAccessibleForFree": True,
+            "learningResourceType": "lesson",
+            "educationalLevel": "Beginner",
+            "teaches": page.title,
+            "license": LICENCE,
+            "isPartOf": {
+                "@type": "WebSite",
+                "name": config.site_name,
+                "url": config.site_url,
+            },
+        }
+    else:
+        main = {
+            "@type": "WebPage",
+            "name": page.title,
+            "description": description,
+            "url": url,
+            "author": author,
+            "inLanguage": "en",
+        }
+
+    return {
+        "@context": "https://schema.org",
+        "@graph": [
+            main,
+            {"@type": "BreadcrumbList", "itemListElement": breadcrumbs(page, config)},
+        ],
+    }
+
+
+# --- MkDocs hooks ---------------------------------------------------------
+
+
+def _index_url(section) -> str | None:
+    """The URL a nav section points at: its index page, else its first page."""
+    for child in getattr(section, "children", []):
+        if getattr(child, "is_page", False) and getattr(child, "is_index", False):
+            return child.url
+    for child in getattr(section, "children", []):
+        if getattr(child, "is_page", False):
+            return child.url
+    return None
+
+
+def on_nav(nav, config, files):
+    """Map each section's URL to its nav title, so breadcrumbs read properly.
+
+    Page titles are not known at this point (they come from the first heading
+    during rendering), but section titles come from mkdocs.yml, which is what
+    breadcrumbs need.
+    """
+
+    def walk(items):
+        for item in items:
+            if getattr(item, "is_section", False):
+                url = _index_url(item)
+                if url and item.title:
+                    _titles[url] = item.title
+                walk(item.children)
+
+    walk(nav.items)
+    return nav
+
+
+def on_page_markdown(markdown, page, config, files):
+    if not page.meta.get("description"):
+        page.meta["description"] = describe(markdown)
+    # The snippet has been read; don't ship the comment to the rendered page.
+    return DESCRIPTION_COMMENT.sub("", markdown).lstrip("\n")
+
+
+def on_page_context(context, page, config, nav):
+    page.meta["structured_data"] = json.dumps(
+        structured_data(page, config), ensure_ascii=False, separators=(",", ":")
+    )
+    return context

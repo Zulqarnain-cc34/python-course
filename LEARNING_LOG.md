@@ -14,6 +14,20 @@ Entry format:
 - **Next:**
 -->
 
+## 2026-12-02 · Search visibility and analytics
+
+- **Studied:** How search engines see a docs site: canonical URLs, per-page
+  descriptions, structured data, sitemaps, and what Google's Course rich
+  result actually requires.
+- **Clicked:** The winnable queries are error messages. A search for
+  `IndentationError: unexpected indent` returns content farms, not
+  authorities — and this course already documents the exact error text.
+  That became the strategy, and the new error reference page.
+- **Confusing:** `github.io` is on the Public Suffix List, so the subdomain
+  is its own site in Search Console and inherits no authority from GitHub.
+  It also rules out a Domain property, so verification must use the HTML tag.
+- **Next:** Lesson 01 · Variables & types.
+
 ## 2026-12-02 · Site and tooling
 
 - **Studied:** How Material for MkDocs is themed (custom colour schemes,

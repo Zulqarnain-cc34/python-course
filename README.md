@@ -92,6 +92,8 @@ Follow my progress, day by day, in the [learning log](LEARNING_LOG.md).
 
 ```text
 docs/        the lessons: what you read (also the website)
+hooks/       build-time extras (per-page SEO metadata)
+overrides/   theme overrides (structured data, analytics tag)
 lessons/     exercise and solution files for each lesson
 projects/    code for the stage projects
 templates/   the lesson and project templates every page follows

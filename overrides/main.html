@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block extrahead %}
+  {% if config.extra.google_site_verification %}
+    <meta name="google-site-verification" content="{{ config.extra.google_site_verification }}">
+  {% endif %}
+  {% if config.extra.bing_site_verification %}
+    <meta name="msvalidate.01" content="{{ config.extra.bing_site_verification }}">
+  {% endif %}
+  {% if page and page.meta and page.meta.structured_data %}
+    <script type="application/ld+json">{{ page.meta.structured_data | safe }}</script>
+  {% endif %}
+  {% if config.extra.goatcounter %}
+    <script data-goatcounter="https://{{ config.extra.goatcounter }}.goatcounter.com/count"
+            async src="https://gc.zgo.at/count.js"></script>
+  {% endif %}
+{% endblock %}

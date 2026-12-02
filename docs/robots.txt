@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zulqarnain-cc34.github.io/python-course/sitemap.xml

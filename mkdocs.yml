@@ -11,6 +11,7 @@ copyright: >
 
 theme:
   name: material
+  custom_dir: overrides
   language: en
   logo: assets/logo.svg
   favicon: assets/favicon.svg
@@ -54,6 +55,14 @@ extra_css:
   - stylesheets/extra.css
 
 extra:
+  # Paste the tokens here once the properties are verified (see
+  # planning/2026-12-02-seo-and-analytics-plan.md, phase 3). Empty = tag omitted.
+  google_site_verification: ""
+  bing_site_verification: ""
+  # GoatCounter site code, e.g. "python-course" for python-course.goatcounter.com.
+  # For GA4 instead, delete this and use Material's analytics block:
+  #   analytics: { provider: google, property: G-XXXXXXXXXX }
+  goatcounter: ""
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/Zulqarnain-cc34/python-course
@@ -85,6 +94,19 @@ markdown_extensions:
 
 plugins:
   - search
+  # Generates the og:image card for every page. Needs mkdocs-material[imaging]
+  # and, on Ubuntu, libcairo2-dev and friends (see .github/workflows).
+  - social:
+      cards_layout_options:
+        background_color: "#16202e"
+        color: "#ffffff"
+  - git-revision-date-localized:
+      type: date
+      fallback_to_build_date: true
+      enable_creation_date: false
+      # A page that is not committed yet has no git log; fall back quietly
+      # instead of failing --strict while it is being written.
+      strict: false
 
 nav:
   - Home: index.md
@@ -98,4 +120,8 @@ nav:
       - 03-advanced/index.md
   - Projects:
       - projects/index.md
+  - Error messages: errors/index.md
   - Glossary: glossary.md
+
+hooks:
+  - hooks/seo.py

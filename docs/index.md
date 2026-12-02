@@ -1,3 +1,7 @@
+<!-- description: A free Python course from your first print() to async and
+packaging. Every example is tested, and every lesson lists the errors
+beginners really hit. -->
+
 # Python from Beginner to Advanced
 
 Thirty-three lessons from your first line of Python to decorators, async code,
@@ -88,6 +92,7 @@ account that pretends nothing was.
 |---|---|
 | Follow the course in order | [Stage 1 · Beginner](01-beginner/index.md) |
 | Look one concept up | the search box, or the [glossary](glossary.md) |
+| Understand an error message | [Python error messages, explained](errors/index.md) |
 | Set your machine up | [How to use this course](how-to-use.md) |
 | Practise instead of read | the exercises at the end of every lesson |
 | Read the code offline | [the repository](https://github.com/Zulqarnain-cc34/python-course) |
