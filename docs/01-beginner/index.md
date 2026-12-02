@@ -7,7 +7,7 @@ and organise data, using nothing but core Python.
 
 Lessons become links as they are written.
 
-- 00 · Setup & running Python
+- [00 · Setup & running Python](00-setup.md)
 - 01 · Variables & types
 - 02 · Numbers & operators
 - 03 · Strings

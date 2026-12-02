@@ -1,0 +1,25 @@
+"""Every lesson's solutions.py must run cleanly and show something."""
+
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).parent.parent
+SOLUTIONS = sorted((ROOT / "lessons").glob("*/*/solutions.py"))
+
+
+@pytest.mark.parametrize(
+    "script", SOLUTIONS, ids=lambda p: str(p.relative_to(ROOT / "lessons"))
+)
+def test_solutions_run(script):
+    result = subprocess.run(
+        [sys.executable, str(script)],
+        capture_output=True,
+        text=True,
+        timeout=60,
+        check=False,
+    )
+    assert result.returncode == 0, f"{script.name} failed:\n{result.stderr}"
+    assert result.stdout.strip(), f"{script.name} printed nothing"

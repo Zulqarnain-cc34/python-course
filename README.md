@@ -35,7 +35,7 @@ Common mistakes → Exercises → My notes → Recap → Next.**
 
 ### Stage 1 · Beginner
 
-- [ ] 00 · Setup & running Python
+- [x] 00 · Setup & running Python
 - [ ] 01 · Variables & types
 - [ ] 02 · Numbers & operators
 - [ ] 03 · Strings

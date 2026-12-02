@@ -14,6 +14,19 @@ Entry format:
 - **Next:**
 -->
 
+## 2026-12-02 · Lesson 00 · Setup & running Python
+
+- **Studied:** How Python actually runs code: the interpreter reading a file
+  top to bottom, the REPL versus a script, and the handful of errors that
+  come up before you have written any real code.
+- **Clicked:** The REPL shows every value, a script shows only what you
+  `print`. That one sentence explains most "why didn't anything happen?"
+  moments.
+- **Confusing:** Which command is "the" Python (`python`, `python3`, `py`,
+  `uv run python`). Settled it for this repo: `uv run python`, pinned by
+  `.python-version`.
+- **Next:** Lesson 01 · Variables & types.
+
 ## 2026-12-01 · Getting started
 
 - **Studied:** Planned the whole course (33 lessons in three stages, plus
