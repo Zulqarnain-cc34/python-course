@@ -145,3 +145,15 @@ def test_the_painted_layer_outranks_material_own_pre_rules():
     styles = STYLES.read_text()
     assert ".pc-code .pc-code__paint {" in styles
     assert "\n.pc-code__paint {" not in styles
+
+
+def test_the_console_shows_nothing_until_it_is_used():
+    """An empty log left a blank panel that read as a broken code block."""
+    assert ".pc-console__log:empty" in STYLES.read_text()
+
+
+def test_the_console_placeholder_reads_as_a_hint():
+    """It sat next to >>> looking like output that was already there."""
+    source = SCRIPT.read_text()
+    assert 'placeholder = "type a line' in source
+    assert ".pc-console__input::placeholder" in STYLES.read_text()
