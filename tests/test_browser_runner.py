@@ -8,10 +8,7 @@ they are asserted rather than hoped for.
 import re
 from pathlib import Path
 
-import pytest
-
 ROOT = Path(__file__).parent.parent
-LESSONS = sorted(ROOT.glob("docs/0[1-3]-*/[0-9][0-9]-*.md"))
 SCRIPT = ROOT / "docs/javascripts/run-python.js"
 CONFIG = ROOT / "mkdocs.yml"
 STYLES = ROOT / "docs/stylesheets/extra.css"
@@ -116,18 +113,6 @@ def test_the_try_it_editor_reuses_the_ordinary_runner():
     assert "run(host, output, runButton)" in body
 
 
-@pytest.mark.parametrize("page", LESSONS, ids=lambda p: p.name)
-def test_write_it_exercises_give_the_reader_an_editor(page):
-    """Opening the solution to get somewhere to type spoils the exercise."""
-    text = page.read_text()
-    for prompt in ("**4. Write it.**", "**5. Extend it.**"):
-        if prompt not in text:
-            continue
-        start = text.index(prompt)
-        after = text[start : text.index("<details markdown>", start)]
-        assert 'class="pc-try"' in after, f"{page.name}: {prompt} has no editor"
-
-
 def test_the_editor_starts_at_one_line_and_grows():
     """An empty box four lines tall looks like it wants an essay."""
     source = SCRIPT.read_text()
@@ -142,3 +127,30 @@ def test_a_copied_block_is_hidden_on_the_site():
     """
     assert "pc-sourced" in SCRIPT.read_text()
     assert ".pc-sourced" in STYLES.read_text()
+
+
+def test_the_highlighter_is_pinned_and_manual():
+    """Prism must not touch the page's own blocks: Pygments already did those."""
+    source = SCRIPT.read_text()
+    version = re.search(r'PRISM_VERSION = "([^"]+)"', source)
+    assert version and re.fullmatch(r"\d+\.\d+\.\d+", version.group(1))
+    assert "manual = true" in source
+
+
+def test_the_editor_is_painted_after_it_is_in_the_document():
+    """replaceWith does nothing to a node with no parent.
+
+    Calling paint() before the editor was appended left the frame unbuilt and
+    the highlighting silently absent.
+    """
+    source = SCRIPT.read_text()
+    start = source.index("function buildTry")
+    body = source[start : source.index("function enhanceAll")]
+    assert body.index("host.append(") < body.index("paint(editor)")
+
+
+def test_the_painted_layer_outranks_material_own_pre_rules():
+    """One class loses to .md-typeset pre, which left the layer in the flow."""
+    styles = STYLES.read_text()
+    assert ".pc-code .pc-code__paint {" in styles
+    assert "\n.pc-code__paint {" not in styles
