@@ -30,7 +30,7 @@ browser. Nothing to install, no account.
 
 ## Progress
 
-**1 of 33 lessons written.**
+**2 of 33 lessons written.**
 
 <details>
 <summary>The full roadmap</summary>
@@ -38,7 +38,7 @@ browser. Nothing to install, no account.
 ### Stage 1 · Beginner
 
 - [x] 00 · Setup & running Python
-- [ ] 01 · Variables & types
+- [x] 01 · Variables & types
 - [ ] 02 · Numbers & operators
 - [ ] 03 · Strings
 - [ ] 04 · Input & output

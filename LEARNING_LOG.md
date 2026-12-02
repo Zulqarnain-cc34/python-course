@@ -14,6 +14,15 @@ Entry format:
 - **Next:**
 -->
 
+## 2026-12-02 · Lesson 01 · Variables & types
+
+- **Studied:** Assignment as an instruction that runs right to left, names as
+  labels on values rather than boxes holding them, rebinding, and the four
+  types you meet first: `int`, `float`, `str`, `bool`.
+- **Clicked:** *(to be written)*
+- **Confusing:** *(to be written)*
+- **Next:** Lesson 02 · Numbers & operators.
+
 ## 2026-12-02 · Search visibility and analytics
 
 - **Studied:** How search engines see a docs site: canonical URLs, per-page
