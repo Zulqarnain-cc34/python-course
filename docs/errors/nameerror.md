@@ -1,5 +1,5 @@
 <!-- description: NameError: name 'x' is not defined in Python. The four things
-that actually cause it, how to read the traceback, and how to fix each one. -->
+that actually cause it, how to read the traceback, and the fix for each one. -->
 
 # NameError: name 'x' is not defined
 
@@ -11,13 +11,14 @@ Traceback (most recent call last):
 NameError: name 'nmae' is not defined
 ```
 
-**What it means.** You used a name that Python has never been given a value
-for. Not "the variable is empty" — the name does not exist at all. Python only
-knows a name after a line that creates it has *run*.
+**What it means.** You used a name Python has never been given a value for.
+The name doesn't exist at all, which is different from a variable that exists
+and happens to be empty. Python only knows a name once the line that creates
+it has actually run.
 
-There are four causes, and the traceback tells you which one you have if you
-read it from the bottom up: the last line names the missing name, and the
-`^^^^` marks exactly where it was used.
+Four things cause this. The traceback tells you which one you've got if you
+read it from the bottom: the last line names the missing name, and the `^^^^`
+shows where you used it.
 
 ## Cause 1: a typo
 
@@ -30,13 +31,13 @@ print(nmae)
 NameError: name 'nmae' is not defined
 ```
 
-The name was created, then misspelled. Note what Python did *not* do here:
-it offered no suggestion, even though `name` is sitting right there on the
-line above. The suggestion only appears when the misspelling is close enough
-by Python's own measure, and a two-letter transposition is not.
+You created the name, then misspelled it. Notice Python offered no suggestion
+here, even with `name` sitting on the line above. Suggestions only turn up
+when the misspelling is close enough by Python's own measure, and swapping two
+letters isn't close enough.
 
 **Fix:** correct the spelling. Python is case-sensitive too, so `Name` and
-`name` are different names.
+`name` are two different names.
 
 ## Cause 2: missing quotes around text
 
@@ -48,16 +49,15 @@ print(hello)
 NameError: name 'hello' is not defined. Did you mean: 'help'?
 ```
 
-Without quotes, `hello` is not the word "hello" — it is a *name*, and Python
-goes looking for a variable called `hello`.
+Without quotes, `hello` isn't the word hello. It's a name, so Python goes
+looking for a variable called `hello` and finds nothing.
 
-This shows what the suggestions are really doing: Python looked for an
-existing name that resembles the missing one and found `help`, a built-in
-function. It is a real name, and it is not remotely what you meant. **Treat
-"Did you mean" as a hint, never as an answer** — it proposes names that
-exist, not the name you intended.
+This one also shows what the suggestions are doing. Python hunted for an
+existing name that looks similar and came back with `help`, a built-in
+function that has nothing to do with anything you wrote. The suggestion is a
+hint, not an answer. It proposes names that exist, not the name you meant.
 
-**Fix:** `print("hello")`. If you want text, it needs quotes.
+**Fix:** `print("hello")`. Text needs quotes.
 
 ## Cause 3: using a name before the line that creates it
 
@@ -66,15 +66,15 @@ print(total)
 total = 5
 ```
 
-Python runs top to bottom. At line 1 the name does not exist yet, even though
-line 2 is right there — a file is a sequence of steps, not a description that
-Python reads as a whole.
+Python runs top to bottom. When it reaches line 1 the name doesn't exist yet,
+even though line 2 is right there in front of you. A file is a list of steps
+Python carries out in order, so it hasn't read line 2 yet.
 
-**Fix:** move the assignment above the use.
+**Fix:** move the assignment above the line that uses it.
 
 ## Cause 4: the name exists, but not *here*
 
-A name created inside a function is not visible outside it:
+A name created inside a function isn't visible outside it:
 
 ```{.python notest}
 def setup():
@@ -88,10 +88,11 @@ print(count)
 NameError: name 'count' is not defined. Did you mean: 'round'?
 ```
 
-Another unhelpful suggestion: `round` is a built-in, and nothing to do with
-the problem. The name `count` existed, but only while `setup()` was running.
+Another unhelpful guess. `round` is a built-in with nothing to do with your
+code. `count` did exist, but only while `setup()` was running, and it went
+away when the function finished.
 
-**Fix:** `return` the value and catch it (`count = setup()`). Scope gets a
+**Fix:** `return` the value and catch it, so `count = setup()`. Scope gets a
 lesson of its own later in the course.
 
 ## How to read the traceback
@@ -104,13 +105,13 @@ Traceback (most recent call last):          ← start of the report
 NameError: name 'nmae' is not defined       ← what went wrong
 ```
 
-Always read the **last line first**. Everything above it is the path Python
-took to get there, which matters once functions call functions.
+Read the last line first. Everything above it is the route Python took to get
+there, which starts mattering once your functions call other functions.
 
 ## Related
 
-- [`AttributeError: module 'x' has no attribute 'y'`](attributeerror-module.md)
-  — the name exists, but not inside that module.
+- [`AttributeError: module 'x' has no attribute 'y'`](attributeerror-module.md),
+  where the name exists but not inside that module.
 - [`IndentationError`](indentationerror.md)
 - All of them: [Python error messages, explained](index.md)
 
