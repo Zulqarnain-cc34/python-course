@@ -61,6 +61,14 @@ These are standing rules for this repo, set by the user across sessions — the 
   page title, the nav label and the structured data.
 - **Every `# ->` comment is compared with real output by the test suite**, so a
   claim about what code prints has to be true, not approximately true.
+- **A lesson may not lean on anything a later lesson teaches**, and a test
+  enforces it. Lesson 01 explained `=` against `==` with an `if` statement,
+  four lessons before conditionals, so the example meant to clear up the
+  confusion could not be read by anyone following the course in order. Pick an
+  example from what the reader already has: the shadowing mistake uses `print`,
+  which they have used on every page, rather than a list. A deliberate
+  exception goes in `ALLOWED` in `tests/test_sequencing.py` with its reason,
+  and a second test fails if the allowance outlives the example.
 - **Anything about the Run buttons, the shell or the exercise editors is
   checked in a real browser** by `uv run pytest -m browser`. A test that only
   greps the JavaScript proves nothing: every bug those files have had was
