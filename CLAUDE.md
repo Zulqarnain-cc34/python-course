@@ -61,6 +61,10 @@ These are standing rules for this repo, set by the user across sessions — the 
   page title, the nav label and the structured data.
 - **Every `# ->` comment is compared with real output by the test suite**, so a
   claim about what code prints has to be true, not approximately true.
+- **Anything about the Run buttons, the shell or the exercise editors is
+  checked in a real browser** by `uv run pytest -m browser`, which CI runs as
+  its own job. A test that only greps the JavaScript proves nothing: every
+  bug those files have had was invisible until the page was loaded.
 - **Lessons are written one at a time, as the owner studies them** — never
   generated ahead. Reference material (the error pages, the glossary) may cover
   ground the lessons have reached.
