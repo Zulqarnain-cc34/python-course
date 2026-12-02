@@ -237,3 +237,89 @@ button:focus-visible,
 .pc-stats a {
   color: var(--pc-accent);
 }
+
+/* --- Run this example (Pyodide) ---------------------------------------- */
+
+.pc-run {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  padding: 0.35rem 0.5rem;
+  border-top: 1px solid var(--pc-rule);
+  background: color-mix(in srgb, var(--pc-accent) 5%, var(--md-code-bg-color));
+}
+
+.pc-run__button {
+  font: inherit;
+  font-size: 0.66rem;
+  font-weight: 600;
+  line-height: 1;
+  padding: 0.34rem 0.7rem;
+  border: 1px solid var(--pc-accent);
+  border-radius: 4px;
+  background: var(--pc-accent);
+  color: var(--md-default-bg-color);
+  cursor: pointer;
+}
+
+.pc-run__button:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.pc-run__button:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+
+.pc-run__button--quiet {
+  background: transparent;
+  color: var(--pc-accent);
+}
+
+.pc-run__editor {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+  font-family: var(--md-code-font-family, monospace);
+  font-size: 0.78rem;
+  line-height: 1.6;
+  padding: 0.75rem;
+  border: 0;
+  border-left: 3px solid var(--pc-accent);
+  background: var(--md-code-bg-color);
+  color: var(--pc-ink);
+}
+
+/* Material styles `pre` with a selector that beats the hidden attribute. */
+.pc-run__output[hidden] {
+  display: none;
+}
+
+.pc-run__output {
+  margin: 0;
+  padding: 0.7rem 0.9rem;
+  font-family: var(--md-code-font-family, monospace);
+  font-size: 0.75rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+  border-top: 1px dashed var(--pc-rule);
+  background: var(--md-code-bg-color);
+  color: var(--pc-ink);
+}
+
+.pc-run__output[data-state="status"] {
+  color: var(--pc-ink-soft);
+  font-style: italic;
+}
+
+.pc-run__output[data-state="error"] {
+  color: #b3261e;
+  border-left: 3px solid #b3261e;
+}
+
+[data-md-color-scheme="slate"] .pc-run__output[data-state="error"] {
+  color: #ff8a80;
+  border-left-color: #ff8a80;
+}

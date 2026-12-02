@@ -30,6 +30,11 @@ a documented learning path, not a finished textbook dropped in at once.
 
 - Not a reference manual: no exhaustive coverage of the standard library.
 - No video, interactive notebooks, or an online code runner (for now).
+  **Superseded 2026-12-02:** every example now runs in the browser via
+  Pyodide (CPython compiled to WebAssembly). It needs no server, so it
+  costs nothing to host; the ~10 MB runtime is fetched only when a reader
+  presses Run. The deciding argument was that the deliberately broken
+  examples in *Common mistakes* become something you can watch fail.
 - No third-party frameworks (Django, pandas, etc.) in the core track. They may
   come later as optional "beyond" lessons.
 

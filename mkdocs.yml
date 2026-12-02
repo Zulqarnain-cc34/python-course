@@ -54,6 +54,10 @@ theme:
 extra_css:
   - stylesheets/extra.css
 
+extra_javascript:
+  # Adds a Run button to every Python example; loads Pyodide on demand.
+  - javascripts/run-python.js
+
 extra:
   # Paste the tokens here once the properties are verified (see
   # planning/2026-12-02-seo-and-analytics-plan.md, phase 3). Empty = tag omitted.

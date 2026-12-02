@@ -40,6 +40,15 @@ print("Hello, Python!")  # -> Hello, Python!
 The `# -> ...` comment shows what the line prints, so you can check your
 result without running anything.
 
+You can also just press **Run** under any example. That starts a real Python
+interpreter inside your browser — no account, no install, nothing sent to a
+server. The first Run downloads about 10 MB and takes a few seconds; after
+that it is instant. **Edit** lets you change the code first, which is the
+fastest way to learn: break an example on purpose and see what Python says.
+
+Pressing Run on the examples in *Common mistakes* is worth doing. They are
+meant to fail, and seeing the real error appear is the point.
+
 ## 4. How each lesson is laid out
 
 Every lesson has the same eight sections, so you always know where to look:

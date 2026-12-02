@@ -16,6 +16,11 @@ print("Hello, world!")  # -> Hello, world!
 
 </div>
 
+Press **Run** on that block. A real Python interpreter starts in your
+browser, runs it, and shows the output — no install, no account. Every
+example on the site works that way, including the broken ones, where the
+point is to see the error for yourself.
+
 That is lesson 00, and the rest of the course keeps the same rhythm: read a
 short explanation, run the code yourself, then read the mistakes the lesson
 warns you about before you make them.
