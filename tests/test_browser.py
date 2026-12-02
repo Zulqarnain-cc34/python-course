@@ -90,9 +90,8 @@ def block_under(page, heading_id: str):
     Several blocks hold `print("Hello, world!")`, and matching on text
     normalises away the leading space that one of them is entirely about.
     """
-    return page.locator(
-        f"css=#{heading_id} >> xpath=following::div[contains(@class,'language-python')][1]"
-    )
+    following = "xpath=following::div[contains(@class,'language-python')][1]"
+    return page.locator(f"css=#{heading_id} >> {following}")
 
 
 def run_and_read(block, timeout: int = READY) -> str:
