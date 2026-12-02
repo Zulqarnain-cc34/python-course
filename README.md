@@ -30,7 +30,7 @@ browser. Nothing to install, no account.
 
 ## Progress
 
-**2 of 33 lessons written.**
+**3 of 33 lessons written.**
 
 <details>
 <summary>The full roadmap</summary>
@@ -39,7 +39,7 @@ browser. Nothing to install, no account.
 
 - [x] 00 · Setup & running Python
 - [x] 01 · Variables & types
-- [ ] 02 · Numbers & operators
+- [x] 02 · Numbers & operators
 - [ ] 03 · Strings
 - [ ] 04 · Input & output
 - [ ] 05 · Booleans & conditionals

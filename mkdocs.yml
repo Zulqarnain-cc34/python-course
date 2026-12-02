@@ -121,6 +121,7 @@ nav:
       - 01-beginner/index.md
       - "00 · Setup & running Python": 01-beginner/00-setup.md
       - "01 · Variables & types": 01-beginner/01-variables.md
+      - "02 · Numbers & operators": 01-beginner/02-numbers.md
   - "Stage 2 · Intermediate":
       - 02-intermediate/index.md
   - "Stage 3 · Advanced":
