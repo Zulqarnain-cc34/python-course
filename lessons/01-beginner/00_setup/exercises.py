@@ -1,27 +1,23 @@
-"""Lesson 00 · Setup & running Python — exercises.
+"""Lesson 00 - Setup & running Python: exercises.
 
-Run this file to check your work:
+Run it:
 
     uv run python lessons/01-beginner/00_setup/exercises.py
 
-Replace each TODO with real code. Solutions are in solutions.py next door.
+Exercises 1 to 3 on the page are read-and-answer ones, so they are not here.
+These are the two that ask you to write code. Replace each TODO, then compare
+with solutions.py next door.
 """
 
-# 1. Say hello: print a greeting with your own name in it.
+import sys
+
+# 4. Write it: print three lines, your name, your favourite language, and the
+#    number 7 doubled.
 # TODO
 
-# 2. Use Python as a calculator: print how many minutes there are in a week,
-#    without typing 10080 yourself.
+# 5. Extend it: print a sentence with your Python version in it, so it reads
+#    like "Running Python 3.14.10". sys.version.split()[0] gives you the
+#    number on its own.
 # TODO
 
-# 3. Three lines, one file: print your name, your favourite language,
-#    and the number 7 doubled.
-# TODO
-
-# 4. Check your version: print your Python version, then print whether it is
-#    at least 3.12. (Hint: import sys.)
-# TODO
-
-# 5. Read a traceback: uncomment the next line, run the file, and read the
-#    error from the bottom up. Then comment it out again.
-# print(hello)
+print("Nothing above yet? Replace the TODOs. Python here is", sys.version.split()[0])

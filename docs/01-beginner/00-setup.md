@@ -3,6 +3,16 @@
 > **In one sentence:** Get Python onto your machine, then run code a line at a
 > time in the shell or all at once from a file.
 
+## Warm-up
+
+Nothing to recall yet, this is the first lesson. What you need:
+
+- A computer you can install software on. Or just this page, if you only want
+  to read for now: the **Run** buttons need nothing installed.
+- A terminal. Terminal on macOS, PowerShell or the Python launcher on
+  Windows, whatever your desktop gives you on Linux.
+- About twenty minutes.
+
 ## What & why
 
 Python is a language, and it's also a program. You write the words, the
@@ -97,10 +107,27 @@ Call the file whatever you like. The `.py` on the end is the part that matters.
 Here's the one real difference between the shell and a file. The shell prints
 every value it sees. A script says nothing unless you tell it to.
 
+Before you press Run on this one, decide what you think it prints. Two lines?
+One? Which?
+
 ```python
-2 + 3  # in a script: calculated, then thrown away. Nothing appears.
-print(2 + 3)  # -> 5
+2 + 3
+print(2 + 3)
+print("done")
 ```
+
+<details markdown>
+<summary>What it prints</summary>
+
+```text
+5
+done
+```
+
+The first line is calculated and thrown away. In the shell it would have
+shown you `5`; in a file, nobody asked for it, so nothing appears.
+
+</details>
 
 ### Example 4: asking Python about itself
 
@@ -180,34 +207,69 @@ one earned its reputation.
 The same exercises live in `lessons/01-beginner/00_setup/` if you'd rather work
 in an editor.
 
-**1. Say hello.** Write a script that prints a greeting with your own name in
-it, and run it from the terminal.
-
-<details markdown>
-<summary>Solution</summary>
+**1. Predict.** Without running it, what does this print, and how many lines?
 
 ```python
-print("Hello, Ada!")  # -> Hello, Ada!
+print("one")
+2 + 2
+print("two")
 ```
+
+<details markdown>
+<summary>Answer</summary>
+
+```text
+one
+two
+```
+
+Two lines. `2 + 2` is worked out and dropped, because nothing printed it.
 
 </details>
 
-**2. Use the shell as a calculator.** Open the REPL and work out how many
-minutes there are in a week, without typing the answer yourself.
+**2. Fix it.** This script has one mistake from this lesson in it. What does
+Python say, and what's the fix?
 
-<details markdown>
-<summary>Solution</summary>
-
-```python
-print(60 * 24 * 7)  # -> 10080
+```{.python notest}
+ print("Hello, world!")
 ```
 
-In the REPL you can drop the `print` and just type `60 * 24 * 7`.
+<details markdown>
+<summary>Answer</summary>
+
+`IndentationError: unexpected indent`. The line starts with a space, and
+nothing above it opened a block. Delete the space.
 
 </details>
 
-**3. Three lines, one file.** Write a script that prints three lines: your
-name, your favourite language, and the number `7` doubled.
+**3. Put it in order.** These four lines print a greeting and the number of
+minutes in a week, in that order. They're scrambled. What order should they
+be in?
+
+```{.python notest}
+print(minutes)
+name = "Ada"
+minutes = 60 * 24 * 7
+print("Hello, " + name)
+```
+
+<details markdown>
+<summary>Answer</summary>
+
+```python
+name = "Ada"
+print("Hello, " + name)  # -> Hello, Ada
+minutes = 60 * 24 * 7
+print(minutes)  # -> 10080
+```
+
+A name has to be given a value before any line that uses it, so each
+assignment comes above its `print`.
+
+</details>
+
+**4. Write it.** Write a script that prints three lines: your name, your
+favourite language, and the number `7` doubled. Run it from the terminal.
 
 <details markdown>
 <summary>Solution</summary>
@@ -220,8 +282,8 @@ print(7 * 2)  # -> 14
 
 </details>
 
-**4. Check your version from code.** Print your Python version, then print
-`True` or `False` for whether it's at least 3.12.
+**5. Extend it.** Take the version check from Example 4 and make it print a
+sentence rather than `True`, so it reads like `Running Python 3.14.10`.
 
 <details markdown>
 <summary>Solution</summary>
@@ -229,8 +291,7 @@ print(7 * 2)  # -> 14
 ```python
 import sys
 
-print(sys.version.split()[0])  # -> e.g. 3.14.10
-print(sys.version_info >= (3, 12))  # -> True
+print("Running Python " + sys.version.split()[0])  # -> e.g. Running Python 3.14.10
 ```
 
 </details>

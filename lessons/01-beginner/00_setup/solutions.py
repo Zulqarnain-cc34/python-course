@@ -1,4 +1,4 @@
-"""Lesson 00 · Setup & running Python — solutions.
+"""Lesson 00 - Setup & running Python: solutions.
 
 Run it:
 
@@ -7,24 +7,16 @@ Run it:
 
 import sys
 
-# 1. Say hello.
-print("Hello, Ada!")
-
-# 2. Minutes in a week.
-print(60 * 24 * 7)  # -> 10080
-
-# 3. Three lines, one file.
+# 4. Write it.
 print("Ada")
 print("Python")
 print(7 * 2)  # -> 14
 
-# 4. Which Python is this?
-print(sys.version.split()[0])  # -> e.g. 3.14.10
-print(sys.version_info >= (3, 12))  # -> True
+# 5. Extend it.
+print("Running Python " + sys.version.split()[0])  # -> e.g. Running Python 3.14.10
 
-# 5. Reading a traceback: `print(hello)` raises NameError, because `hello`
-#    without quotes is a name Python has never been given a value for.
-try:
-    print(hello)  # noqa: F821
-except NameError as error:
-    print(f"NameError: {error}")  # -> NameError: name 'hello' is not defined
+# The read-and-answer exercises, for reference.
+#
+# 1. Predict: "one" then "two". The bare 2 + 2 prints nothing.
+# 2. Fix: the leading space gives IndentationError: unexpected indent.
+# 3. Order: a name has to be assigned before the line that prints it.
