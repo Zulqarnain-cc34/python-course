@@ -64,11 +64,17 @@ Everything that needs no external account:
 
 ## Phase 2 · Content (the part that actually ranks)
 
-1. **The error reference** (`docs/errors/`). One page listing every error the
-   course explains, with the exact message, the cause in one line, the fix, and
-   a link to the lesson. Started with the four errors lesson 00 covers. As
-   lessons land, this page grows; once an entry has enough substance it can be
-   split into its own page targeting that error alone.
+1. **The error reference** (`docs/errors/`) — **done for the first five.**
+   One page per error message, because a page targeting one query beats a
+   section anchor inside a list. Each covers the exact text Python prints
+   (verified by running it), every cause that produces it, the fix for each,
+   and a link to the lesson. The index is a hub that routes from the message
+   to the page. Five pages: IndentationError (all three messages), NameError,
+   SyntaxError on `print`, AttributeError on a module, and
+   `command not found: python`. This grows as the lessons do.
+
+   Note: this is *reference* material derived from errors the course already
+   covers, not lessons written ahead of the owner's learning.
 2. **Write lessons.** 1 of 33 exists. Nothing in SEO substitutes for pages.
    Each lesson is a page targeting its concept, with the error text its readers
    will search for.

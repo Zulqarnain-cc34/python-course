@@ -122,7 +122,13 @@ nav:
       - 03-advanced/index.md
   - Projects:
       - projects/index.md
-  - Error messages: errors/index.md
+  - Error messages:
+      - errors/index.md
+      - errors/indentationerror.md
+      - errors/nameerror.md
+      - errors/syntaxerror-print.md
+      - errors/attributeerror-module.md
+      - errors/command-not-found-python.md
   - Glossary: glossary.md
 
 hooks:

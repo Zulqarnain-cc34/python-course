@@ -130,3 +130,21 @@ def test_robots_txt_points_at_the_sitemap():
     sitemap = "https://zulqarnain-cc34.github.io/python-course/sitemap.xml"
     assert f"Sitemap: {sitemap}" in robots
     assert "Disallow: /\n" not in robots
+
+
+@pytest.mark.parametrize("page", PAGES, ids=lambda p: str(p.relative_to(DOCS)))
+def test_h1_is_plain_text(page: Path):
+    """Inline code in an H1 silently corrupts the page title.
+
+    MkDocs takes page.title from the rendered heading, and the highlighter
+    wraps a quoted string inside `backticks` in a span that the table-of-
+    contents extension then drops: `name 'x' is not defined` becomes
+    "name is not defined" in the nav, the <title>, og:title and the JSON-LD.
+    """
+    for line in page.read_text().splitlines():
+        if line.startswith("# "):
+            assert "`" not in line, (
+                f"{page.relative_to(ROOT)}: H1 contains inline code, which "
+                f"corrupts the page title: {line}"
+            )
+            break

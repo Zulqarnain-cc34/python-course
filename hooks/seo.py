@@ -21,6 +21,11 @@ IN_ONE_SENTENCE = re.compile(
     re.M | re.S,
 )
 LICENCE = "https://creativecommons.org/licenses/by/4.0/"
+# Google shows roughly 60 characters of a title before cutting it.
+MAX_TITLE = 60
+LESSON_NUMBER = re.compile(r"^\d\d\s*·\s*")
+MODIFIED_META = "git_revision_date_localized_raw_iso_datetime"
+H1 = re.compile(r"^#\s+(?P<text>.+?)\s*$", re.M)
 
 _titles: dict[str, str] = {}
 
@@ -78,6 +83,26 @@ def describe(markdown: str) -> str:
     else:
         text = _first_paragraph(markdown)
     return _shorten(text)
+
+
+def seo_title(page, config) -> str:
+    """The <title> tag: the lesson number helps nobody in a search result.
+
+    The site name is appended only while the whole thing still fits in what
+    Google displays; a truncated title loses its most specific words.
+    """
+    heading = page.meta.get("h1") or page.title or config.site_name
+    title = LESSON_NUMBER.sub("", heading).strip()
+    if not page.url:
+        return config.site_name
+    with_site = f"{title} - {config.site_name}"
+    return with_site if len(with_site) <= MAX_TITLE else title
+
+
+def _modified(page) -> str | None:
+    """The page's last git commit date, as ISO 8601 for schema.org."""
+    stamp = page.meta.get(MODIFIED_META)
+    return stamp.replace(" ", "T") if stamp else None
 
 
 def _absolute(config, url: str) -> str:
@@ -154,6 +179,10 @@ def structured_data(page, config) -> dict:
             "inLanguage": "en",
         }
 
+    modified = _modified(page)
+    if modified:
+        main["dateModified"] = modified
+
     return {
         "@context": "https://schema.org",
         "@graph": [
@@ -198,6 +227,9 @@ def on_nav(nav, config, files):
 
 
 def on_page_markdown(markdown, page, config, files):
+    heading = H1.search(markdown)
+    if heading:
+        page.meta["h1"] = _strip_markdown(heading.group("text"))
     if not page.meta.get("description"):
         page.meta["description"] = describe(markdown)
     # The snippet has been read; don't ship the comment to the rendered page.
@@ -205,6 +237,7 @@ def on_page_markdown(markdown, page, config, files):
 
 
 def on_page_context(context, page, config, nav):
+    page.meta["seo_title"] = seo_title(page, config)
     page.meta["structured_data"] = json.dumps(
         structured_data(page, config), ensure_ascii=False, separators=(",", ":")
     )
