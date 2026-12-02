@@ -113,15 +113,14 @@ thing at lower cognitive load, and fixing broken code teaches reading.
 4. Write. From scratch.
 5. Extend. Take a worked example somewhere new.
 
-Give the ordering, writing and extending ones an editor of their own, so the
-reader can try before opening the answer. Put it between the prompt and the
-<details>:
+The writing and extending ones have no code block of their own, so give them
+an editor to work in, between the prompt and the <details>:
 
 <div class="pc-try">Write your answer on the website, where this box runs it.</div>
 
-The ordering one starts from the scrambled block above it:
-
-<div class="pc-try" data-start="previous" data-caption="Your turn. Drag the lines into order here and run it.">Rearrange the lines on the website, where this box runs them.</div>
+The ones built on a code block (predict, fix, order) need no editor: that
+block already carries Run and Edit, and Edit turns it into a highlighted
+editable copy. A second box beside it would only show the same code twice.
 
 The text inside the div is what GitHub shows, since no script runs there.
 
