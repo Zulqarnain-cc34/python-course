@@ -102,7 +102,7 @@ uv run pytest -m browser
 
 That one presses Run on the examples, types into the shell and the exercise
 boxes, and compares what comes back. It needs a browser
-(`uv run playwright install chromium`) and about ninety seconds.
+(`uv run playwright install chromium`) and about fifteen seconds.
 
 Blocks that are meant to fail, like the deliberate errors in *Common
 mistakes*, are fenced as `{.python notest}` and skipped.

@@ -70,14 +70,25 @@ def browser():
         engine.close()
 
 
-@pytest.fixture
-def lesson(browser, base_url):
-    """One page per test, sharing a context so Pyodide is downloaded once."""
+@pytest.fixture(scope="session")
+def _context(browser):
     context = browser.new_context()
-    page = context.new_page()
+    yield context
+    context.close()
+
+
+@pytest.fixture(scope="session")
+def lesson(_context, base_url):
+    """One page for the whole suite.
+
+    Pyodide is 6 MB and takes a few seconds to start. A page per test meant
+    paying that eleven times over, which is most of why this used to take two
+    minutes. The tests below each set up what they need, so sharing is safe.
+    """
+    page = _context.new_page()
     page.goto(base_url + LESSON)
     yield page
-    context.close()
+    page.close()
 
 
 def block_with(page, snippet: str):
@@ -140,6 +151,15 @@ def test_two_blocks_do_not_mix_their_output(lesson):
     assert "Hello, world!" not in second.locator(".pc-run__output").inner_text()
 
 
+def test_the_shell_is_a_single_prompt_until_it_is_used(lesson):
+    """An empty log left a blank panel that read as a broken code block.
+
+    First of the shell tests on purpose: the log stops being empty after
+    anything is typed.
+    """
+    playwright_api.expect(lesson.locator(".pc-console__log")).to_be_hidden()
+
+
 def test_the_shell_echoes_values_without_print(lesson):
     """The whole of example 3: a shell shows values, a file does not."""
     shell = lesson.locator(".pc-console__input")
@@ -154,11 +174,6 @@ def test_the_shell_echoes_values_without_print(lesson):
     playwright_api.expect(log).to_contain_text("'Ada'", timeout=READY)
 
 
-def test_the_shell_is_a_single_prompt_until_it_is_used(lesson):
-    """An empty log left a blank panel that read as a broken code block."""
-    playwright_api.expect(lesson.locator(".pc-console__log")).to_be_hidden()
-
-
 def test_an_exercise_editor_runs_what_you_type(lesson):
     editor = lesson.locator(".pc-try").first
     editor.locator("textarea").fill('print("Ada")\nprint(7 * 2)')
@@ -166,7 +181,8 @@ def test_an_exercise_editor_runs_what_you_type(lesson):
 
 
 def test_the_editor_starts_one_line_tall_and_grows(lesson):
-    area = lesson.locator(".pc-try").first.locator("textarea")
+    # The second one, because the test above types into the first.
+    area = lesson.locator(".pc-try").nth(1).locator("textarea")
     assert area.get_attribute("rows") == "1"
     area.fill("a = 1\nb = 2\nc = 3")
     assert area.get_attribute("rows") == "3"
