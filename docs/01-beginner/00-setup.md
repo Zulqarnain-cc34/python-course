@@ -268,13 +268,12 @@ Two lines. `2 + 2` is worked out and dropped, because nothing printed it.
 </details>
 
 **2. Fix it.** This script has one mistake from this lesson in it. What does
-Python say, and what's the fix?
+Python say, and what's the fix? Press **Run** to see the error, then **Edit**
+to fix it.
 
 ```{.python notest}
  print("Hello, world!")
 ```
-
-<div class="pc-try" data-start="previous" data-caption="Your turn. Fix it here and run it.">Fix it on the website, where this box runs it.</div>
 
 <details markdown>
 <summary>Answer</summary>
@@ -343,15 +342,13 @@ print("Running Python " + sys.version.split()[0])  # -> e.g. Running Python 3.14
 
 </details>
 
-**6. Read a traceback on purpose.** Run this, with no quotes around `hello`.
-Read the error from the bottom up: what does the last line tell you, and
-which line number does it blame?
+**6. Read a traceback on purpose.** Press **Run** on this, with no quotes
+around `hello`. Read the error from the bottom up: what does the last line
+tell you, and which line number does it blame?
 
 ```{.python notest}
 print(hello)
 ```
-
-<div class="pc-try" data-start="previous" data-caption="Your turn. Run it and read what comes back.">Run it on the website, where this box shows the traceback.</div>
 
 <details markdown>
 <summary>Solution</summary>

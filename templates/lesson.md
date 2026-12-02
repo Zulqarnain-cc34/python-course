@@ -114,7 +114,8 @@ thing at lower cognitive load, and fixing broken code teaches reading.
 5. Extend. Take a worked example somewhere new.
 
 The writing and extending ones have no code block of their own, so give them
-an editor to work in, between the prompt and the <details>:
+an editor to work in, between the prompt and the <details>. It is framed like
+a code block, because that is what it is:
 
 <div class="pc-try">Write your answer on the website, where this box runs it.</div>
 

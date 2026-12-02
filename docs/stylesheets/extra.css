@@ -426,31 +426,17 @@ button:focus-visible,
 
 /* --- Your turn: an empty editor beside each exercise ------------------ */
 
+/* Framed like a code block, since that is what it is: one you can type in. */
 .pc-try {
   margin: 1em 0 1.4em;
-  border: 1px solid var(--pc-rule);
-  border-left: 3px solid var(--pc-accent);
-  border-radius: 0 6px 6px 0;
+  border-radius: 4px;
   overflow: hidden;
   background: var(--md-code-bg-color);
-}
-
-.pc-try__caption {
-  margin: 0;
-  padding: 0.5rem 0.9rem;
-  font-size: 0.68rem;
-  color: var(--pc-ink-soft);
-  border-bottom: 1px dashed var(--pc-rule);
 }
 
 .pc-try .pc-code .pc-run__editor {
   border-left: 0;
   min-height: 0;
-}
-
-/* A block whose lines were copied into an editor below it. */
-.pc-sourced {
-  display: none;
 }
 
 .pc-try .pc-run__editor::placeholder {
