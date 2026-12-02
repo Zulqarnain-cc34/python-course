@@ -1,6 +1,7 @@
 """The required sections of lesson and project pages, and a checker for them."""
 
 LESSON_HEADINGS = (
+    "## Warm-up",
     "## What & why",
     "## Syntax",
     "## Worked examples",

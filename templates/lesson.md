@@ -13,11 +13,33 @@ must not run (pseudo-code, deliberate errors) as ```{.python notest} or ```text.
 
 > **In one sentence:** <!-- the whole idea, as simply as possible -->
 
+## Warm-up
+
+<!--
+Two or three one-line questions from EARLIER lessons, not this one. Answers
+hidden, so the reader has to try before checking. Bringing old material back
+is what makes it stick, and it costs three lines to write.
+-->
+
+**1.** <!-- question -->
+
+<details markdown>
+<summary>Answer</summary>
+
+<!-- answer -->
+
+</details>
+
 ## What & why
 
 <!--
 The concept in plain words, for someone who has never seen it.
 Then an everyday analogy, then why it matters: what problem it solves.
+
+Where the hard part is what the computer is holding in memory (variables,
+lists, mutability, functions, scope), link the example on Python Tutor so the
+reader can watch it run:
+https://pythontutor.com/visualize.html#code=<url-encoded code>&py=3
 -->
 
 ## Syntax
@@ -31,8 +53,30 @@ Then an everyday analogy, then why it matters: what problem it solves.
 ## Worked examples
 
 <!--
-2–4 runnable examples, from simple to realistic. Each gets a short heading
+2-4 runnable examples, from simple to realistic. Each gets a short heading
 (###), one line saying what it shows, and `# -> output` comments.
+
+Make at least one of them predict-first: drop the `# ->` comments, ask the
+reader what it prints, and hide the answer in a <details> block holding a
+fenced `text` block. The test suite checks that hidden answer the same way
+it checks a comment, so it cannot drift. Example:
+
+### Example 2: predict this one
+
+Before you press Run, decide what you think it prints.
+
+```python
+print(2 + 3)
+```
+
+<details markdown>
+<summary>What it prints</summary>
+
+```text
+5
+```
+
+</details>
 -->
 
 ### Example 1: a short descriptive title
@@ -59,8 +103,18 @@ and the fix. Code that crashes on purpose must be fenced as `{.python notest}`.
 ## Exercises
 
 <!--
-3–5 exercises, easy → harder. The same exercises live in
-lessons/0X-stage/NN_slug/exercises.py so readers can run them.
+Five exercises, one of each shape. Writing from scratch is the hardest shape
+and should not be the only one: ordering scrambled lines teaches the same
+thing at lower cognitive load, and fixing broken code teaches reading.
+
+1. Predict. What does this print? No typing.
+2. Fix. Code with one of this lesson's mistakes in it.
+3. Order. Correct lines, scrambled, to arrange. Answer hidden.
+4. Write. From scratch.
+5. Extend. Take a worked example somewhere new.
+
+The write-from-scratch ones also live in
+lessons/0X-stage/NN_slug/exercises.py so readers can run them in an editor.
 -->
 
 **1. Exercise title.** What to do.

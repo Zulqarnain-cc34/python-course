@@ -40,6 +40,11 @@ print("Hello, Python!")  # -> Hello, Python!
 The `# -> ...` comment shows what that line prints, so you can check your
 own result without running anything.
 
+Some examples hide their output instead. Those ask you to work out what they
+print before you press Run, with the answer folded away underneath. Guessing
+first and being wrong teaches more than reading the answer, so it's worth the
+few seconds.
+
 Or just press **Run** under any example. That starts a real Python
 interpreter inside your browser. No account, no install, and nothing you type
 is sent anywhere. The first Run pulls down about 6 MB and takes a few
@@ -56,10 +61,11 @@ is what a real program gets when there's nothing to read.
 
 ## 4. How each lesson is laid out
 
-Every lesson has the same eight sections, so you always know where to look.
+Every lesson has the same nine sections, so you always know where to look.
 
 | Section | What's in it |
 |---|---|
+| **Warm-up** | A few questions on earlier lessons, to bring them back |
 | **What & why** | The idea in plain words, with an everyday analogy |
 | **Syntax** | The smallest example that shows the shape of the code |
 | **Worked examples** | Runnable examples, each commented with its output |
@@ -84,7 +90,7 @@ That one command does five things:
 1. runs every `python` block on every page,
 2. compares each `# -> value` comment with what the code actually prints,
 3. runs each lesson's `solutions.py`,
-4. checks that every lesson page still has all eight sections, in order,
+4. checks that every lesson page still has all nine sections, in order,
 5. checks that every code fence uses syntax both the site and the test
    runner understand.
 

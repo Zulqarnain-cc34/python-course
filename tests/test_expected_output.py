@@ -21,6 +21,11 @@ import pytest
 ROOT = Path(__file__).parent.parent
 DOCS = ROOT / "docs"
 
+HIDDEN_OUTPUT = re.compile(
+    r"\A\s*<details[^>]*>\s*<summary>[^<]*</summary>\s*"
+    r"```text\n(?P<output>.*?)^```",
+    re.S | re.M,
+)
 FENCE = re.compile(
     r"^(?P<indent>[ \t]*)```(?P<info>[^\n]*)\n(?P<code>.*?)^[ \t]*```",
     re.MULTILINE | re.DOTALL,
@@ -36,6 +41,7 @@ class Example:
     path: Path
     line: int
     code: str
+    hidden_output: str | None = None
 
     @property
     def expectations(self) -> list[str]:
@@ -65,7 +71,15 @@ def collect_examples() -> list[Example]:
                     line.removeprefix(indent) for line in code.splitlines()
                 )
             line = text[: match.start()].count("\n") + 1
-            examples.append(Example(path=page, line=line, code=code))
+            following = HIDDEN_OUTPUT.match(text[match.end() :])
+            examples.append(
+                Example(
+                    path=page,
+                    line=line,
+                    code=code,
+                    hidden_output=following.group("output") if following else None,
+                )
+            )
     return examples
 
 
@@ -88,6 +102,23 @@ def run(code: str) -> list[str]:
 
 def test_examples_were_found():
     assert EXAMPLES, "no python examples found in docs/ — is the fence regex right?"
+
+
+@pytest.mark.parametrize(
+    "example",
+    [e for e in EXAMPLES if e.hidden_output is not None],
+    ids=str,
+)
+def test_hidden_answers_are_true(example: Example):
+    """A predict-first example hides its output, so that output needs checking.
+
+    The reader is asked to guess before pressing Run, which means the answer
+    they are shown afterwards has to be exactly what the code prints.
+    """
+    printed = "\n".join(run(example.code))
+    assert printed == example.hidden_output.rstrip("\n"), (
+        f"{example}: the hidden answer does not match what the code prints"
+    )
 
 
 @pytest.mark.parametrize("example", EXAMPLES, ids=str)
