@@ -55,9 +55,9 @@ That sounds like hair-splitting now. It stops being hair-splitting at lesson
 07, when two names can point at the same list and changing one appears to
 change the other.
 
-The second thing to get straight is which way assignment runs. `name = "Ada"`
-is not a statement of fact, like `x = 2` in algebra. It's an instruction, and
-it runs right to left:
+The second thing to get straight is what the two sides of `=` are for.
+`name = "Ada"` is not a statement of fact, like `x = 2` in algebra. It's an
+instruction:
 
 ```text
 name    =    "Ada"
@@ -65,9 +65,31 @@ name    =    "Ada"
  the label    the value it goes on
 ```
 
-Work out the value on the right, then stick the name on the left onto it.
-This is why `"Ada" = name` is not a thing you can write, and why Python tells
-you off for trying.
+Two separate rules come out of that, and they're worth keeping apart.
+
+**The left side has to be a name.** That slot is the only place you say what
+to call something, so Python allows only things that can be pointed somewhere
+new: a name here, and later on things like `scores[0]` or `person.age`. What
+it will not take is a value written out directly, which Python calls a
+*literal*. Try it the other way round and the line doesn't even get to run:
+
+```{.python notest}
+5 = x
+```
+
+```text
+SyntaxError: cannot assign to literal here. Maybe you meant '==' instead of '='?
+```
+
+That line asks Python to make 5 be something other than 5. Five is five.
+There's nothing about it that can change. `"Ada" = name` fails for exactly
+the same reason: `"Ada"` is those three letters and nothing else, and letters
+can't be pointed anywhere. Only a name can.
+
+**The right side is worked out first.** Python finds the value, then moves the
+name onto the result. That's what makes `a = a + 5` sensible rather than
+circular: it adds 5 to whatever `a` is at that moment, and only then does `a`
+point at the answer.
 
 The third thing is types. Every value is of some type, and the type decides
 what the value can do. `"30" + 1` fails, because adding a number to text isn't
