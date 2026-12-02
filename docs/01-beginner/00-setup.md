@@ -102,32 +102,61 @@ This file ran top to bottom.
 
 Call the file whatever you like. The `.py` on the end is the part that matters.
 
-### Example 3: a script only shows what you print
+### Example 3: the shell shows values, a file doesn't
 
-Here's the one real difference between the shell and a file. The shell prints
-every value it sees. A script says nothing unless you tell it to.
+This is the one difference that catches everybody, so here are the same four
+lines both ways.
 
-Before you press Run on this one, decide what you think it prints. Two lines?
-One? Which?
+First in the shell. Notice there's no `print` anywhere, and three answers
+still appear:
+
+```text
+>>> 2 + 3
+5
+>>> "hello".upper()
+'HELLO'
+>>> name = "Ada"
+>>> name
+'Ada'
+```
+
+Now the same four lines, saved as `same.py`. Before you run it: how many of
+those three answers do you think you'll see?
 
 ```python
 2 + 3
-print(2 + 3)
-print("done")
+"hello".upper()
+name = "Ada"
+name
 ```
 
 <details markdown>
-<summary>What it prints</summary>
+<summary>What appears</summary>
 
-```text
-5
-done
-```
+Nothing at all. Not an error, not a blank line. All four lines ran, and the
+file said nothing.
 
-The first line is calculated and thrown away. In the shell it would have
-shown you `5`; in a file, nobody asked for it, so nothing appears.
+The shell has one habit a file doesn't: after running your line, it shows you
+the value, because you're sitting there waiting for it. A file is a list of
+instructions for later. Python works out `2 + 3`, gets `5`, nobody asked to be
+shown it, so the answer is thrown away and line 2 begins.
 
 </details>
+
+`print()` is how you ask to be told:
+
+```python
+print(2 + 3)  # -> 5
+print("hello".upper())  # -> HELLO
+name = "Ada"
+print(name)  # -> Ada
+```
+
+Same four lines of work, now visible.
+
+The shell is like texting: you send one line and get a reply. A file is like
+a letter. You write the whole thing, post it, and nothing comes back unless
+you asked a question in it.
 
 ### Example 4: asking Python about itself
 
