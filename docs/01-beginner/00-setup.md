@@ -293,6 +293,8 @@ minutes = 60 * 24 * 7
 print("Hello, " + name)
 ```
 
+<div class="pc-try" data-start="previous" data-caption="Your turn. Drag the lines into order here and run it.">Rearrange the lines on the website, where this box runs them.</div>
+
 <details markdown>
 <summary>Answer</summary>
 
@@ -309,8 +311,10 @@ assignment comes above its `print`.
 </details>
 
 **4. Write it.** Write a script that prints three lines: your name, your
-favourite language, and the number `7` doubled. Run it from the terminal, or
-press **Edit** on the solution below and write it there.
+favourite language, and the number `7` doubled. Write it in the box and press
+Run, or do it in a file and run that.
+
+<div class="pc-try">Write your answer on the website, where this box runs it.</div>
 
 <details markdown>
 <summary>Solution</summary>
@@ -325,6 +329,8 @@ print(7 * 2)  # -> 14
 
 **5. Extend it.** Take the version check from Example 4 and make it print a
 sentence rather than `True`, so it reads like `Running Python 3.14.10`.
+
+<div class="pc-try">Write your answer on the website, where this box runs it.</div>
 
 <details markdown>
 <summary>Solution</summary>
