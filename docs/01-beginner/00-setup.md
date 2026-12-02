@@ -15,12 +15,14 @@ end — or stops early and complains if a step makes no sense. It never reads
 ahead to check the whole recipe first, which is why a mistake halfway down a
 file only shows up once the program gets there.
 
-There are two ways to hand it your steps, and you will use both constantly:
+There are three ways to hand it your steps. You will use the first two
+constantly; the third is sitting on this page.
 
-| Way | Good for | Keeps your work? |
-|---|---|---|
-| **Interactive shell** (the REPL) | trying one idea, checking what something does | no |
-| **A script** (a `.py` file) | anything you want to keep, re-run, or share | yes |
+| Way | Good for | Needs an install? | Keeps your work? |
+|---|---|---|---|
+| **Interactive shell** (the REPL) | trying one idea, checking what something does | yes | no |
+| **A script** (a `.py` file) | anything you want to keep, re-run, or share | yes | yes |
+| **The Run button below any example here** | reading this course without stopping to set up | no | no |
 
 Why this lesson exists: you cannot learn a language you cannot run. Everything
 after this is "write a little, run it, look at what happened" — so the loop
@@ -36,6 +38,16 @@ print("Hello, world!")  # -> Hello, world!
 
 `print(...)` shows something on the screen. The round brackets hold what to
 show; the quotes mark where the text starts and ends.
+
+> **Try it now:** press **Run** under that block. A real Python interpreter
+> starts in your browser and prints `Hello, world!` below the code. Press
+> **Edit** first if you want to change the message. Nothing is installed and
+> nothing leaves your machine. Every example in this course works that way,
+> including the broken ones further down, where seeing the error is the point.
+
+That makes the rest of this lesson optional for *reading* the course, and
+still worth doing: a browser tab cannot keep your work, and you will want
+Python on your machine the moment you write something of your own.
 
 ## Worked examples
 
@@ -121,7 +133,8 @@ while `python3` is the real one.
 
 > **Fix:** use `python3 hello.py` (macOS/Linux) or `py hello.py` (Windows).
 > Inside this project, `uv run python hello.py` uses the version the course
-> was written for.
+> was written for. If you are stuck on this and want to keep learning in the
+> meantime, the **Run** button on every example needs no command at all.
 
 ### Mistake 2: writing `print` without brackets
 
