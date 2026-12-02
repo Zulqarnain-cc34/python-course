@@ -46,7 +46,7 @@ This is the REPL — read, evaluate, print, loop.
 
 ```text
 $ python3
-Python 3.14.10 (main, Nov  4 2026, 18:21:50) [GCC 16.2.1] on linux
+Python 3.14.10 (main, Nov  4 2026, 18:21:50) [GCC 16.2.1 20260810] on linux
 Type "help", "copyright", "credits" or "license" for more information.
 >>> 2 + 3
 5
@@ -130,7 +130,7 @@ print "Hello, world!"
 ```
 
 This is Python 2 syntax, dead since 2020. Python 3 answers with
-`SyntaxError: Missing parentheses in call to 'print'`.
+`SyntaxError: Missing parentheses in call to 'print'. Did you mean print(...)?`
 
 > **Fix:** `print("Hello, world!")` — `print` is a function, so it always takes
 > brackets.
@@ -228,12 +228,14 @@ Traceback (most recent call last):
   File "/home/you/oops.py", line 1, in <module>
     print(hello)
           ^^^^^
-NameError: name 'hello' is not defined
+NameError: name 'hello' is not defined. Did you mean: 'help'?
 ```
 
 The last line is the actual problem (`hello` is not a name Python knows,
-because the quotes are missing); the lines above it say where it happened.
-Always read a traceback from the bottom.
+because the quotes are missing); the lines above it say where it happened,
+and the `^^^^^` marks the exact part it choked on. Python even guesses at a
+name you might have meant — here `help`, which is a real built-in. Always
+read a traceback from the bottom.
 
 </details>
 

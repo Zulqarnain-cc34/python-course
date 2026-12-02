@@ -65,10 +65,11 @@ Each stage ends with a [project](projects/index.md) that uses everything in it.
 
 ## What makes this different from a tutorial list
 
-**The code on the page is the code that runs.** Every `python` block in these
-lessons is executed by the test suite on each commit, and the `# ->` comments
-are checked against what the code actually prints. If an example drifts out of
-date, the build fails before you read it.
+**The code on the page is the code that runs.** Every runnable `python` block
+in these lessons is executed by the test suite on each commit, and its `# ->`
+comments are compared with what the code actually prints. If an example drifts
+out of date, the build fails before you read it. The snippets that are meant
+to fail — the ones in *Common mistakes* — are marked as such and skipped.
 
 **Mistakes are part of the material.** Each lesson has a *Common mistakes*
 section with the real error messages — `IndentationError`,

@@ -62,12 +62,14 @@ The repo tests itself:
 uv run pytest
 ```
 
-That one command does four things:
+That one command does five things:
 
 1. runs every `python` block on every page,
 2. compares each `# -> value` comment with what the code actually prints,
 3. runs each lesson's `solutions.py`,
-4. checks that every lesson page still has all eight sections, in order.
+4. checks that every lesson page still has all eight sections, in order,
+5. checks that every code fence uses syntax both the site and the test
+   runner understand.
 
 Blocks that are meant to fail — the deliberate errors in *Common mistakes* —
 are fenced as `{.python notest}` and skipped.

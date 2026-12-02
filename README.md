@@ -11,9 +11,10 @@ learn (and re-learn) it.
 
 Every lesson explains the idea in plain words, shows runnable examples, lists
 the mistakes people actually make, and ends with exercises and a cheat sheet.
-Every code example is executed by CI, and the `# ->` comments beside each
-`print` are compared with what the code really prints — so the page cannot
-quietly go out of date.
+Every runnable code example is executed by CI, and its `# ->` comments are
+compared with what the code really prints, so a page cannot quietly go out
+of date. The deliberately broken snippets in *Common mistakes* are marked
+and skipped.
 
 📖 **Read it as a website:** <https://zulqarnain-cc34.github.io/python-course/>
 
