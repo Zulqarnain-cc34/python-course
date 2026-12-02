@@ -39,7 +39,7 @@ One of those prints something like `Python 3.14.10`. Use that command.
 - **The wrong Python runs.** `python --version` says 2.7. Leave it alone and
   use `python3`.
 
-## Stop guessing: let the project decide
+## Let the project pick the version
 
 Installing Python globally and then remembering which command is which gets
 old fast. A project manager pins a version per project, so the command stays

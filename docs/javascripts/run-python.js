@@ -60,7 +60,7 @@ def __pc_run(src):
 
   function startPython(report) {
     if (!runtime) {
-      report("Starting Python — about 6 MB, cached by your browser after this…");
+      report("Starting Python. About 6 MB, then your browser keeps it…");
       runtime = loadScript(`${PYODIDE_URL}pyodide.js`)
         .then(() => window.loadPyodide({ indexURL: PYODIDE_URL }))
         .then(async (python) => {

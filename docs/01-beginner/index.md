@@ -1,10 +1,10 @@
 # Stage 1 · Beginner
 
-**Goal:** write small programs that take input, make decisions, repeat work,
-and organise data, using nothing but core Python — no libraries, no frameworks.
+**Goal:** write small programs that take input, make decisions, repeat work
+and organise data, using nothing but core Python. No libraries, no frameworks.
 
-Start at lesson 00 even if you have Python installed: it sets up the
-write–run–read-the-error loop that every later lesson assumes.
+Start at lesson 00 even if Python is already installed. It sets up the write,
+run, read-the-error loop that every later lesson assumes.
 
 | # | Lesson | What you can do after it | Status |
 |---|---|---|---|
@@ -23,12 +23,12 @@ write–run–read-the-error loop that every later lesson assumes.
 
 ## Stage project
 
-**A CLI to-do list, or a number-guessing game** — the first program that is
-yours rather than an exercise. It uses input, conditionals, loops, and lists
+**A CLI to-do list, or a number-guessing game.** The first program that's
+yours rather than an exercise, pulling input, conditionals, loops and lists
 together. See [Projects](../projects/index.md).
 
 ## Before you move on
 
-You are ready for Stage 2 when you can write, without looking anything up: a
-loop over a list, an `if`/`else` that compares two values, and a function that
-takes an argument and returns a result.
+You're ready for Stage 2 when you can write these without looking anything
+up: a loop over a list, an `if`/`else` that compares two values, and a
+function that takes an argument and returns a result.

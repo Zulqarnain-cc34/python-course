@@ -1,7 +1,8 @@
 # Stage 2 · Intermediate
 
-**Goal:** stop writing one long file. Split a program into modules, let it read
-and write files, handle its own errors, and model the problem with classes.
+**Goal:** stop writing one long file. Split a program into modules, let it
+read and write files, handle its own errors, and model the problem with
+classes.
 
 | # | Lesson | What you can do after it | Status |
 |---|---|---|---|
@@ -19,11 +20,11 @@ and write files, handle its own errors, and model the problem with classes.
 
 ## Stage project
 
-**A contact book that keeps its data in JSON** — classes for the records, files
-for the storage, exceptions for the bad input. See
+**A contact book that keeps its data in JSON.** Classes for the records,
+files for the storage, exceptions for the bad input. See
 [Projects](../projects/index.md).
 
 ## Before you move on
 
-You are ready for Stage 3 when you can explain what `self` is for, why a bare
+You're ready for Stage 3 when you can explain what `self` is for, why a bare
 `except:` is a bad idea, and what a virtual environment actually isolates.

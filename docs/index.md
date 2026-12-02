@@ -4,9 +4,9 @@ beginners really hit. -->
 
 # Python from Beginner to Advanced
 
-Thirty-three lessons from your first line of Python to decorators, async code,
-and packaging — in plain words, one concept at a time, with every example
-runnable.
+Thirty-three lessons, from your first line of Python to decorators, async
+code and packaging. Plain words, one concept at a time, and every example
+runs.
 
 <div class="repl" markdown>
 
@@ -16,14 +16,13 @@ print("Hello, world!")  # -> Hello, world!
 
 </div>
 
-Press **Run** on that block. A real Python interpreter starts in your
-browser, runs it, and shows the output — no install, no account. Every
-example on the site works that way, including the broken ones, where the
-point is to see the error for yourself.
+Press **Run** on that block. A real Python interpreter starts up in your
+browser and prints the output underneath. Nothing to install, no account.
+Every example here works like that, the broken ones included, because seeing
+the error for yourself is how you learn to read one.
 
-That is lesson 00, and the rest of the course keeps the same rhythm: read a
-short explanation, run the code yourself, then read the mistakes the lesson
-warns you about before you make them.
+That's lesson 00. The rest of the course keeps the same rhythm: a short
+explanation, code you run yourself, then the mistakes people make with it.
 
 [Start with lesson 00](01-beginner/00-setup.md) ·
 [How to use this course](how-to-use.md)
@@ -72,24 +71,24 @@ warns you about before you make them.
 
 Each stage ends with a [project](projects/index.md) that uses everything in it.
 
-## What makes this different from a tutorial list
+## How this course works
 
 **The code on the page is the code that runs.** Every runnable `python` block
-in these lessons is executed by the test suite on each commit, and its `# ->`
-comments are compared with what the code actually prints. If an example drifts
-out of date, the build fails before you read it. The snippets that are meant
-to fail — the ones in *Common mistakes* — are marked as such and skipped.
+goes through the test suite on each commit, and the `# ->` comments beside
+them are compared against what the code really prints. An example that drifts
+out of date breaks the build before you ever read it. The snippets meant to
+fail are marked, so they're skipped rather than fixed.
 
-**Mistakes are part of the material.** Each lesson has a *Common mistakes*
-section with the real error messages — `IndentationError`,
-`NameError: name 'hello' is not defined` — and what to do about them, because
-reading an error is half of learning to program.
+**Mistakes get their own section.** Every lesson ends with the errors people
+actually hit, quoted exactly as Python prints them, down to the
+`Did you mean:` guesses that send you the wrong way. Reading an error is half
+of learning to program, so it may as well be taught.
 
-**It is written while it is being learned.** Lessons appear one at a time, each
+**It's written while it's being learned.** Lessons go up one at a time, each
 with a *My notes* section and an entry in the
-[learning log](https://github.com/Zulqarnain-cc34/python-course/blob/main/LEARNING_LOG.md),
-so you can see which parts were genuinely confusing rather than a polished
-account that pretends nothing was.
+[learning log](https://github.com/Zulqarnain-cc34/python-course/blob/main/LEARNING_LOG.md).
+You get to see which parts were confusing instead of a tidy account that
+pretends none of it was.
 
 ## Finding your way around
 

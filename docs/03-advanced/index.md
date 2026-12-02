@@ -1,8 +1,8 @@
 # Stage 3 · Advanced
 
-**Goal:** read and write the Python that experienced developers write —
-lazy iteration, decorators, type hints, tests, async — and package it so other
-people can install it.
+**Goal:** read and write the Python that experienced developers write. Lazy
+iteration, decorators, type hints, tests and async, then packaging it up so
+other people can install it.
 
 | # | Lesson | What you can do after it | Status |
 |---|---|---|---|
@@ -19,13 +19,13 @@ people can install it.
 
 ## Stage project
 
-**An async web scraper, or a CLI tool published as a package** — concurrency,
-type hints, tests, and packaging in one piece of work. See
+**An async web scraper, or a CLI tool published as a package.** Concurrency,
+type hints, tests and packaging in one piece of work. See
 [Projects](../projects/index.md).
 
 ## After this stage
 
-There is no stage 4. From here the useful next steps are a domain (web, data,
-automation) and reading other people's code — the
+There's no stage 4. From here, pick a domain (web, data, automation) and
+start reading other people's code. The
 [CPython standard library](https://github.com/python/cpython/tree/main/Lib) is
-written in readable Python and is the best free reading there is.
+written in readable Python and it's the best free reading there is.
