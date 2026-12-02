@@ -126,3 +126,19 @@ def test_write_it_exercises_give_the_reader_an_editor(page):
         start = text.index(prompt)
         after = text[start : text.index("<details markdown>", start)]
         assert 'class="pc-try"' in after, f"{page.name}: {prompt} has no editor"
+
+
+def test_the_editor_starts_at_one_line_and_grows():
+    """An empty box four lines tall looks like it wants an essay."""
+    source = SCRIPT.read_text()
+    assert "Math.max(1," in source, "the editor does not size down to one line"
+    assert 'addEventListener("input", fit)' in source, "it never grows as you type"
+
+
+def test_a_copied_block_is_hidden_on_the_site():
+    """Prefilling an editor from a block would otherwise show the code twice.
+
+    The block stays in the markdown for GitHub, where no script runs.
+    """
+    assert "pc-sourced" in SCRIPT.read_text()
+    assert ".pc-sourced" in STYLES.read_text()

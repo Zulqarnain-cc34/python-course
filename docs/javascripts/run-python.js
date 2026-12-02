@@ -356,13 +356,18 @@ def __pc_run(src):
     host.append(log, row);
   }
 
-  function startingCode(host) {
-    if (host.dataset.start !== "previous") return "";
+  function sourceBlock(host) {
+    if (host.dataset.start !== "previous") return null;
     let sibling = host.previousElementSibling;
     while (sibling && !sibling.classList.contains("highlight")) {
       sibling = sibling.previousElementSibling;
     }
-    return sibling ? sourceOf(sibling) : "";
+    return sibling;
+  }
+
+  function startingCode(host) {
+    const block = sourceBlock(host);
+    return block ? sourceOf(block) : "";
   }
 
   function buildTry(host) {
@@ -381,8 +386,20 @@ def __pc_run(src):
     editor.spellcheck = false;
     editor.setAttribute("aria-label", "Write your answer here");
     editor.value = startingCode(host);
-    editor.rows = Math.max(4, editor.value.split("\n").length + 1);
     editor.placeholder = editor.value ? "" : 'print("your answer here")';
+
+    // One line to start with, growing as the reader presses Enter.
+    const fit = () => {
+      editor.rows = Math.min(24, Math.max(1, editor.value.split("\n").length));
+    };
+    editor.addEventListener("input", fit);
+    fit();
+
+    // The lines now live in the editor, so the block they came from would
+    // only be the same code twice. It stays in the markdown for GitHub,
+    // where no script runs.
+    const copied = sourceBlock(host);
+    if (copied) copied.classList.add("pc-sourced");
 
     const bar = document.createElement("div");
     bar.className = "pc-run";
@@ -404,6 +421,7 @@ def __pc_run(src):
     runButton.addEventListener("click", () => run(host, output, runButton));
     clearButton.addEventListener("click", () => {
       editor.value = startingCode(host);
+      fit();
       output.hidden = true;
       editor.focus();
     });
