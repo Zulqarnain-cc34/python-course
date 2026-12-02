@@ -412,28 +412,10 @@ def __pc_run(src):
     });
   }
 
-  function sourceBlock(host) {
-    if (host.dataset.start !== "previous") return null;
-    let sibling = host.previousElementSibling;
-    while (sibling && !sibling.classList.contains("highlight")) {
-      sibling = sibling.previousElementSibling;
-    }
-    return sibling;
-  }
-
-  function startingCode(host) {
-    const block = sourceBlock(host);
-    return block ? sourceOf(block) : "";
-  }
-
   function buildTry(host) {
     if (host.dataset.pcTry) return;
     host.dataset.pcTry = "on";
     host.textContent = "";
-
-    const caption = document.createElement("p");
-    caption.className = "pc-try__caption";
-    caption.textContent = host.dataset.caption || "Your turn. Write it here and run it.";
 
     // sourceOf() reads .pc-run__editor first, so the editor alone is enough
     // to make the ordinary run() work on this widget.
@@ -441,8 +423,7 @@ def __pc_run(src):
     editor.className = "pc-run__editor";
     editor.spellcheck = false;
     editor.setAttribute("aria-label", "Write your answer here");
-    editor.value = startingCode(host);
-    editor.placeholder = editor.value ? "" : 'print("your answer here")';
+    editor.placeholder = 'print("your answer here")';
 
     // One line to start with, growing as the reader presses Enter.
     const fit = () => {
@@ -450,12 +431,6 @@ def __pc_run(src):
     };
     editor.addEventListener("input", fit);
     fit();
-
-    // The lines now live in the editor, so the block they came from would
-    // only be the same code twice. It stays in the markdown for GitHub,
-    // where no script runs.
-    const copied = sourceBlock(host);
-    if (copied) copied.classList.add("pc-sourced");
 
     const bar = document.createElement("div");
     bar.className = "pc-run";
@@ -476,14 +451,14 @@ def __pc_run(src):
 
     runButton.addEventListener("click", () => run(host, output, runButton));
     clearButton.addEventListener("click", () => {
-      editor.value = startingCode(host);
+      editor.value = "";
       fit();
       output.hidden = true;
       editor.focus();
     });
 
     bar.append(runButton, clearButton);
-    host.append(caption, editor, bar, output);
+    host.append(editor, bar, output);
     // After it is in the document: paint() replaces the editor with a frame.
     paint(editor);
   }

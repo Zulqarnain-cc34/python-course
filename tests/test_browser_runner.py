@@ -120,15 +120,6 @@ def test_the_editor_starts_at_one_line_and_grows():
     assert 'addEventListener("input", fit)' in source, "it never grows as you type"
 
 
-def test_a_copied_block_is_hidden_on_the_site():
-    """Prefilling an editor from a block would otherwise show the code twice.
-
-    The block stays in the markdown for GitHub, where no script runs.
-    """
-    assert "pc-sourced" in SCRIPT.read_text()
-    assert ".pc-sourced" in STYLES.read_text()
-
-
 def test_the_highlighter_is_pinned_and_manual():
     """Prism must not touch the page's own blocks: Pygments already did those."""
     source = SCRIPT.read_text()
