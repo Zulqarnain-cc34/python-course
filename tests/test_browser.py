@@ -1,0 +1,206 @@
+"""The parts of this site that only a browser can check.
+
+Everything else in tests/ reads files. These load the built site in a real
+browser, press the buttons and read what comes back, which is the only way to
+catch the things that went wrong while this was being built: Pyodide quietly
+dedenting an example whose point was a bad indent, two runs writing into each
+other's output, an editor built before it was in the document, a stylesheet
+rule losing to the theme's own.
+
+They need a browser (`uv run playwright install chromium`) and the network,
+since Pyodide comes from a CDN, so they are skipped when either is missing.
+Run just these with `uv run pytest -m browser`.
+"""
+
+import shutil
+import socket
+import subprocess
+import threading
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+import pytest
+
+playwright_api = pytest.importorskip("playwright.sync_api")
+
+ROOT = Path(__file__).parent.parent
+LESSON = "01-beginner/00-setup/"
+# Pyodide is ~6 MB and starts a Python interpreter, so these wait longer.
+READY = 90_000
+
+pytestmark = pytest.mark.browser
+
+
+@pytest.fixture(scope="session")
+def site(tmp_path_factory) -> Path:
+    out = tmp_path_factory.mktemp("site")
+    subprocess.run(
+        ["mkdocs", "build", "--strict", "--site-dir", str(out)],
+        cwd=ROOT,
+        check=True,
+        capture_output=True,
+    )
+    return out
+
+
+@pytest.fixture(scope="session")
+def base_url(site: Path) -> str:
+    with socket.socket() as probe:
+        probe.bind(("127.0.0.1", 0))
+        port = probe.getsockname()[1]
+    server = ThreadingHTTPServer(
+        ("127.0.0.1", port), partial(SimpleHTTPRequestHandler, directory=str(site))
+    )
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    yield f"http://127.0.0.1:{port}/"
+    server.shutdown()
+
+
+@pytest.fixture(scope="session")
+def browser():
+    if not shutil.which("python"):  # pragma: no cover - defensive
+        pytest.skip("no interpreter to launch from")
+    with playwright_api.sync_playwright() as play:
+        try:
+            engine = play.chromium.launch(args=["--no-sandbox"])
+        except Exception as error:  # pragma: no cover - environment dependent
+            pytest.skip(f"no browser available: {error}")
+        yield engine
+        engine.close()
+
+
+@pytest.fixture(scope="session")
+def _context(browser):
+    context = browser.new_context()
+    yield context
+    context.close()
+
+
+@pytest.fixture(scope="session")
+def lesson(_context, base_url):
+    """One page for the whole suite.
+
+    Pyodide is 6 MB and takes a few seconds to start. A page per test meant
+    paying that eleven times over, which is most of why this used to take two
+    minutes. The tests below each set up what they need, so sharing is safe.
+    """
+    page = _context.new_page()
+    page.goto(base_url + LESSON)
+    yield page
+    page.close()
+
+
+def block_with(page, snippet: str):
+    return page.locator("div.language-python.highlight").filter(has_text=snippet).first
+
+
+def block_under(page, heading_id: str):
+    """The first code block after a heading.
+
+    Several blocks hold `print("Hello, world!")`, and matching on text
+    normalises away the leading space that one of them is entirely about.
+    """
+    following = "xpath=following::div[contains(@class,'language-python')][1]"
+    return page.locator(f"css=#{heading_id} >> {following}")
+
+
+def run_and_read(block, timeout: int = READY) -> str:
+    block.get_by_role("button", name="Run", exact=True).click()
+    output = block.locator(".pc-run__output")
+    playwright_api.expect(output).not_to_have_attribute(
+        "data-state", "status", timeout=timeout
+    )
+    return output.inner_text()
+
+
+def test_a_run_button_prints_what_the_page_claims(lesson):
+    block = block_with(lesson, "This file ran top to bottom.")
+    assert run_and_read(block) == "Hello, world!\nThis file ran top to bottom."
+
+
+def test_an_example_that_prints_nothing_says_so(lesson):
+    """The silence is the lesson: a file shows only what you print."""
+    block = block_with(lesson, '"hello".upper()')
+    assert "printed nothing" in run_and_read(block)
+
+
+def test_a_bad_indent_still_fails_in_the_browser(lesson):
+    """Pyodide dedents what it runs, which would quietly repair this one."""
+    block = block_under(lesson, "mistake-3-a-stray-space-at-the-start-of-a-line")
+    assert "IndentationError: unexpected indent" in run_and_read(block)
+
+
+def test_a_python_2_print_fails_the_way_the_page_says(lesson):
+    block = block_under(lesson, "mistake-2-writing-print-without-brackets")
+    assert "Missing parentheses in call to 'print'" in run_and_read(block)
+
+
+def test_two_blocks_do_not_mix_their_output(lesson):
+    """One interpreter: unserialised runs wrote into each other's output."""
+    first = block_with(lesson, "This file ran top to bottom.")
+    second = block_with(lesson, "sys.version_info >= (3, 12)")
+    first.get_by_role("button", name="Run", exact=True).click()
+    second.get_by_role("button", name="Run", exact=True).click()
+    for block, expected in ((first, "Hello, world!"), (second, "True")):
+        output = block.locator(".pc-run__output")
+        playwright_api.expect(output).not_to_have_attribute(
+            "data-state", "status", timeout=READY
+        )
+        assert expected in output.inner_text()
+    assert "Hello, world!" not in second.locator(".pc-run__output").inner_text()
+
+
+def test_the_shell_is_a_single_prompt_until_it_is_used(lesson):
+    """An empty log left a blank panel that read as a broken code block.
+
+    First of the shell tests on purpose: the log stops being empty after
+    anything is typed.
+    """
+    playwright_api.expect(lesson.locator(".pc-console__log")).to_be_hidden()
+
+
+def test_the_shell_echoes_values_without_print(lesson):
+    """The whole of example 3: a shell shows values, a file does not."""
+    shell = lesson.locator(".pc-console__input")
+    log = lesson.locator(".pc-console__log")
+    shell.fill("2 + 3")
+    shell.press("Enter")
+    playwright_api.expect(log).to_contain_text("5", timeout=READY)
+    shell.fill('name = "Ada"')
+    shell.press("Enter")
+    shell.fill("name")
+    shell.press("Enter")
+    playwright_api.expect(log).to_contain_text("'Ada'", timeout=READY)
+
+
+def test_an_exercise_editor_runs_what_you_type(lesson):
+    editor = lesson.locator(".pc-try").first
+    editor.locator("textarea").fill('print("Ada")\nprint(7 * 2)')
+    assert run_and_read(editor) == "Ada\n14"
+
+
+def test_the_editor_starts_one_line_tall_and_grows(lesson):
+    # The second one, because the test above types into the first.
+    area = lesson.locator(".pc-try").nth(1).locator("textarea")
+    assert area.get_attribute("rows") == "1"
+    area.fill("a = 1\nb = 2\nc = 3")
+    assert area.get_attribute("rows") == "3"
+
+
+def test_what_you_type_is_syntax_highlighted(lesson):
+    editor = lesson.locator(".pc-try").first
+    editor.locator("textarea").fill('x = "text"  # note')
+    painted = editor.locator(".pc-code__paint")
+    playwright_api.expect(painted.locator(".token.string")).to_have_count(1)
+    playwright_api.expect(painted.locator(".token.comment")).to_have_count(1)
+
+
+def test_the_painted_layer_sits_exactly_over_the_editor(lesson):
+    """A single-class rule lost to the theme and left it 135px too high."""
+    editor = lesson.locator(".pc-try").first
+    editor.locator("textarea").fill("x = 1")
+    area = editor.locator("textarea").bounding_box()
+    paint = editor.locator(".pc-code__paint").bounding_box()
+    assert abs(paint["x"] - area["x"]) < 1
+    assert abs(paint["y"] - area["y"]) < 1

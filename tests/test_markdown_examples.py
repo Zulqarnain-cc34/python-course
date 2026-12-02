@@ -17,5 +17,9 @@ def test_sample_page_examples_run(pytester):
         "--markdown-docs-syntax=superfences",
         "-p",
         "no:cacheprovider",
+        # The browser plugin's soft assertions break a nested run, and this
+        # inner session is about markdown, not browsers.
+        "-p",
+        "no:playwright",
     )
     result.assert_outcomes(passed=2)

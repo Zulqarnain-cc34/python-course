@@ -363,12 +363,22 @@ button:focus-visible,
 .pc-console__log {
   margin: 0;
   padding: 0.7rem 0.9rem 0.3rem;
-  min-height: 3.2rem;
   max-height: 18rem;
   overflow-y: auto;
   white-space: pre-wrap;
   word-break: break-word;
   line-height: 1.55;
+}
+
+/* Nothing typed yet: no blank panel above the prompt, just the prompt. */
+.pc-console__log:empty {
+  display: none;
+}
+
+.pc-console__input::placeholder {
+  color: var(--pc-ink-soft);
+  font-style: italic;
+  opacity: 0.75;
 }
 
 .pc-console__echo {

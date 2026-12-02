@@ -13,6 +13,7 @@ dev = [
     "pytest",
     "pytest-markdown-docs",
     "ruff",
+    "pytest-playwright>=0.10.0",
 ]
 
 [tool.uv]
@@ -21,7 +22,10 @@ package = false
 [tool.pytest.ini_options]
 testpaths = ["tests", "docs", "lessons", "projects"]
 pythonpath = ["tests", "."]
-addopts = "--markdown-docs --markdown-docs-syntax=superfences --ignore=tests/fixtures"
+addopts = "--markdown-docs --markdown-docs-syntax=superfences --ignore=tests/fixtures -m 'not browser'"
+markers = [
+    "browser: needs a real browser and the network (uv run pytest -m browser)",
+]
 
 [tool.ruff]
 target-version = "py312"

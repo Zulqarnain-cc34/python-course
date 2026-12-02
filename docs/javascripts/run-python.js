@@ -293,7 +293,6 @@ def __pc_run(src):
     const log = document.createElement("pre");
     log.className = "pc-console__log";
     log.setAttribute("aria-live", "polite");
-    log.textContent = ">>> ";
 
     const row = document.createElement("div");
     row.className = "pc-console__row";
@@ -307,9 +306,8 @@ def __pc_run(src):
     input.autocapitalize = "off";
     input.autocomplete = "off";
     input.setAttribute("aria-label", "Python shell input");
-    input.placeholder = "2 + 3";
+    input.placeholder = "type a line, then press Enter";
 
-    log.textContent = "";
     const history = [];
     let position = 0;
     let continued = false;

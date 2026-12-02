@@ -61,6 +61,21 @@ These are standing rules for this repo, set by the user across sessions — the 
   page title, the nav label and the structured data.
 - **Every `# ->` comment is compared with real output by the test suite**, so a
   claim about what code prints has to be true, not approximately true.
+- **Anything about the Run buttons, the shell or the exercise editors is
+  checked in a real browser** by `uv run pytest -m browser`. A test that only
+  greps the JavaScript proves nothing: every bug those files have had was
+  invisible until the page was loaded.
+- **Three speeds of check, and the slow one runs rarely.** `uv run pytest` is
+  the default and stays under a second, because the browser tests are marked
+  and excluded. `uv run pytest -m browser` takes about fifteen seconds and is
+  worth running before pushing anything under `docs/javascripts/`,
+  `docs/stylesheets/`, `overrides/`, `hooks/` or `mkdocs.yml`. CI runs it in
+  its own workflow, triggered only by those paths plus lesson 00 (the page the
+  tests drive), on every push to `main`, and weekly, so a CDN or a dependency
+  moving under us still gets caught.
+- **The browser tests share one page.** Pyodide is 6 MB and slow to start, so
+  a page per test cost two minutes. Write a new one to set up what it needs
+  rather than assuming a clean slate.
 - **Lessons are written one at a time, as the owner studies them** — never
   generated ahead. Reference material (the error pages, the glossary) may cover
   ground the lessons have reached.
