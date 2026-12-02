@@ -62,7 +62,7 @@ extra:
   # GoatCounter site code, e.g. "python-course" for python-course.goatcounter.com.
   # For GA4 instead, delete this and use Material's analytics block:
   #   analytics: { provider: google, property: G-XXXXXXXXXX }
-  goatcounter: ""
+  goatcounter: "python-course"
   # true once the GoatCounter dashboard is set to public: adds a footer link.
   stats_public: false
   social:
