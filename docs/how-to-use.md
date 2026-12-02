@@ -42,8 +42,9 @@ result without running anything.
 
 You can also just press **Run** under any example. That starts a real Python
 interpreter inside your browser — no account, no install, nothing sent to a
-server. The first Run downloads about 10 MB and takes a few seconds; after
-that it is instant. **Edit** lets you change the code first, which is the
+server. The first Run downloads about 6 MB and takes a few seconds; your
+browser then keeps it, so every run after that is instant, on every page. If
+you never press Run, none of it is downloaded. **Edit** lets you change the code first, which is the
 fastest way to learn: break an example on purpose and see what Python says.
 
 Pressing Run on the examples in *Common mistakes* is worth doing. They are
