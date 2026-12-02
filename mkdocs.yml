@@ -57,7 +57,7 @@ extra_css:
 extra:
   # Paste the tokens here once the properties are verified (see
   # planning/2026-12-02-seo-and-analytics-plan.md, phase 3). Empty = tag omitted.
-  google_site_verification: ""
+  google_site_verification: "r9YgEWkqDahlxKSInDUmZZEdOPHEdjcxvTFlt55ZLp4"
   bing_site_verification: ""
   # GoatCounter site code, e.g. "python-course" for python-course.goatcounter.com.
   # For GA4 instead, delete this and use Material's analytics block:
