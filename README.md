@@ -5,8 +5,9 @@
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-1f6feb)](https://www.python.org/downloads/)
 [![Licence: MIT](https://img.shields.io/badge/code-MIT-0e7c6b)](LICENSE)
 
-Learning Python in public, from `print()` to async and packaging. One lesson
-at a time, written as I work through it.
+A free Python course you can follow without installing anything. It starts at
+`print("Hello, world!")` and ends with you publishing a package other people
+can install.
 
 **[Read the course](https://zulqarnain-cc34.github.io/python-course/)**
 
