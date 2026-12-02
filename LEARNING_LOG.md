@@ -14,6 +14,15 @@ Entry format:
 - **Next:**
 -->
 
+## 2026-12-02 · Lesson 02 · Numbers & operators
+
+- **Studied:** The seven arithmetic operators, `//` and `%` as the "how many
+  and how much is left" pair, why `int` is exact and `float` is approximate,
+  and the rounding surprises that follow from it.
+- **Clicked:** *(to be written)*
+- **Confusing:** *(to be written)*
+- **Next:** Lesson 03 · Strings.
+
 ## 2026-12-02 · Lesson 01 · Variables & types
 
 - **Studied:** Assignment as an instruction that runs right to left, names as
