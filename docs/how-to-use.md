@@ -14,7 +14,7 @@ If it's older (or missing), download it from
 ## 2. Get the code
 
 ```text
-git clone https://github.com/<user>/python-course.git
+git clone https://github.com/Zulqarnain-cc34/python-course.git
 cd python-course
 ```
 

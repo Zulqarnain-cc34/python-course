@@ -8,7 +8,7 @@ Every lesson explains the idea in plain words, shows runnable examples, lists
 the mistakes people actually make, and ends with exercises and a cheat sheet.
 Every code example in the docs is tested automatically, so it really works.
 
-📖 **Read it as a website:** _link coming once it's published_
+📖 **Read it as a website:** <https://zulqarnain-cc34.github.io/python-course/>
 
 ## Who it's for
 
@@ -21,7 +21,7 @@ Every code example in the docs is tested automatically, so it really works.
 You need Python 3.12+ and [uv](https://docs.astral.sh/uv/).
 
 ```bash
-git clone https://github.com/<user>/python-course.git
+git clone https://github.com/Zulqarnain-cc34/python-course.git
 cd python-course
 uv sync                 # install the tools
 uv run pytest           # run every example and check every solution
