@@ -290,6 +290,8 @@ first one, and what are both fixes?
 print(Total)
 ```
 
+<div class="pc-try" data-start="previous" data-caption="Your turn. Fix it here and run it.">Fix it on the website, where this box runs it.</div>
+
 <details markdown>
 <summary>Answer</summary>
 

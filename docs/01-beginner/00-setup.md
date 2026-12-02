@@ -274,6 +274,8 @@ Python say, and what's the fix?
  print("Hello, world!")
 ```
 
+<div class="pc-try" data-start="previous" data-caption="Your turn. Fix it here and run it.">Fix it on the website, where this box runs it.</div>
+
 <details markdown>
 <summary>Answer</summary>
 
@@ -343,9 +345,15 @@ print("Running Python " + sys.version.split()[0])  # -> e.g. Running Python 3.14
 
 </details>
 
-**5. Read a traceback on purpose.** Run a script containing only
-`print(hello)`, with no quotes. Read the error from the bottom up: what does
-the last line tell you, and which line number does it blame?
+**6. Read a traceback on purpose.** Run this, with no quotes around `hello`.
+Read the error from the bottom up: what does the last line tell you, and
+which line number does it blame?
+
+```{.python notest}
+print(hello)
+```
+
+<div class="pc-try" data-start="previous" data-caption="Your turn. Run it and read what comes back.">Run it on the website, where this box shows the traceback.</div>
 
 <details markdown>
 <summary>Solution</summary>
