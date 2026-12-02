@@ -12,5 +12,10 @@ def test_sample_page_examples_run(pytester):
     pytester.makefile(
         ".md", sample_page=(TESTS_DIR / "fixtures/sample_page.md").read_text()
     )
-    result = pytester.runpytest("--markdown-docs", "-p", "no:cacheprovider")
+    result = pytester.runpytest(
+        "--markdown-docs",
+        "--markdown-docs-syntax=superfences",
+        "-p",
+        "no:cacheprovider",
+    )
     result.assert_outcomes(passed=2)

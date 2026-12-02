@@ -20,7 +20,7 @@ package = false
 [tool.pytest.ini_options]
 testpaths = ["tests", "docs", "lessons", "projects"]
 pythonpath = ["tests"]
-addopts = "--markdown-docs --ignore=tests/fixtures"
+addopts = "--markdown-docs --markdown-docs-syntax=superfences --ignore=tests/fixtures"
 
 [tool.ruff]
 target-version = "py312"

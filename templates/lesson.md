@@ -8,7 +8,7 @@ How to use this template:
    index.md into a link.
 4. Put exercises.py and solutions.py in lessons/0X-stage/NN_slug/.
 Every ```python block on this page is run by the test suite. Fence code that
-must not run (pseudo-code, deliberate errors) as ```python notest or ```text.
+must not run (pseudo-code, deliberate errors) as ```{.python notest} or ```text.
 -->
 
 > **In one sentence:** <!-- the whole idea, as simply as possible -->
@@ -45,12 +45,12 @@ print("example")  # -> example
 
 <!--
 The bugs people actually hit. For each one: the wrong code, what happens,
-and the fix. Code that crashes on purpose must be fenced as `python notest`.
+and the fix. Code that crashes on purpose must be fenced as `{.python notest}`.
 -->
 
 ### Mistake 1: what goes wrong
 
-```python notest
+```{.python notest}
 # the wrong version
 ```
 

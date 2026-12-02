@@ -15,6 +15,6 @@ assert age == 42
 
 An intentional error, which must be skipped:
 
-```python notest
+```{.python notest}
 1 / 0
 ```

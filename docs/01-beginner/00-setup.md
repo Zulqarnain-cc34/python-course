@@ -125,7 +125,7 @@ while `python3` is the real one.
 
 ### Mistake 2: writing `print` without brackets
 
-```python notest
+```{.python notest}
 print "Hello, world!"
 ```
 
@@ -137,7 +137,7 @@ This is Python 2 syntax, dead since 2020. Python 3 answers with
 
 ### Mistake 3: a stray space at the start of a line
 
-```python notest
+```{.python notest}
  print("Hello, world!")
 ```
 
