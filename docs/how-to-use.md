@@ -37,26 +37,26 @@ file, or paste it into the interactive shell (`python3`), and run it:
 print("Hello, Python!")  # -> Hello, Python!
 ```
 
-The `# -> ...` comment shows what the line prints, so you can check your
-result without running anything.
+The `# -> ...` comment shows what that line prints, so you can check your
+own result without running anything.
 
-You can also just press **Run** under any example. That starts a real Python
-interpreter inside your browser — no account, no install, nothing sent to a
-server. The first Run downloads about 6 MB and takes a few seconds; your
-browser then keeps it, so every run after that is instant, on every page. If
-you never press Run, none of it is downloaded. **Edit** lets you change the code first, which is the
+Or just press **Run** under any example. That starts a real Python
+interpreter inside your browser. No account, no install, and nothing you type
+is sent anywhere. The first Run pulls down about 6 MB and takes a few
+seconds, then your browser keeps it, so everything after that is instant on
+every page. Never press Run and none of it is downloaded at all. **Edit** lets you change the code first, which is the
 fastest way to learn: break an example on purpose and see what Python says.
 
-Pressing Run on the examples in *Common mistakes* is worth doing. They are
-meant to fail, and seeing the real error appear is the point.
+Try it on the *Common mistakes* examples too. Those are meant to fail, and
+watching the real error turn up is the point of them.
 
-When an example calls `input()`, a box appears for what you would have typed
-— one line per `input()`. Leave it empty and Python raises `EOFError`, which
-is exactly what happens to a real program with nothing to read.
+When an example calls `input()`, a box turns up for whatever you'd have
+typed, one line per call. Leave it empty and Python raises `EOFError`, which
+is what a real program gets when there's nothing to read.
 
 ## 4. How each lesson is laid out
 
-Every lesson has the same eight sections, so you always know where to look:
+Every lesson has the same eight sections, so you always know where to look.
 
 | Section | What's in it |
 |---|---|
@@ -73,7 +73,7 @@ Exercise files you can edit live in `lessons/`, next to their solutions.
 
 ## 5. Check your work
 
-The repo tests itself:
+The repo checks itself:
 
 ```text
 uv run pytest
@@ -88,8 +88,8 @@ That one command does five things:
 5. checks that every code fence uses syntax both the site and the test
    runner understand.
 
-Blocks that are meant to fail — the deliberate errors in *Common mistakes* —
-are fenced as `{.python notest}` and skipped.
+Blocks that are meant to fail, like the deliberate errors in *Common
+mistakes*, are fenced as `{.python notest}` and skipped.
 
 ## 6. Read it as a website
 
