@@ -113,6 +113,18 @@ thing at lower cognitive load, and fixing broken code teaches reading.
 4. Write. From scratch.
 5. Extend. Take a worked example somewhere new.
 
+Give the ordering, writing and extending ones an editor of their own, so the
+reader can try before opening the answer. Put it between the prompt and the
+<details>:
+
+<div class="pc-try">Write your answer on the website, where this box runs it.</div>
+
+The ordering one starts from the scrambled block above it:
+
+<div class="pc-try" data-start="previous" data-caption="Your turn. Drag the lines into order here and run it.">Rearrange the lines on the website, where this box runs them.</div>
+
+The text inside the div is what GitHub shows, since no script runs there.
+
 The write-from-scratch ones also live in
 lessons/0X-stage/NN_slug/exercises.py so readers can run them in an editor.
 -->

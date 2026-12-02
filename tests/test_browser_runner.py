@@ -8,7 +8,10 @@ they are asserted rather than hoped for.
 import re
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).parent.parent
+LESSONS = sorted(ROOT.glob("docs/0[1-3]-*/[0-9][0-9]-*.md"))
 SCRIPT = ROOT / "docs/javascripts/run-python.js"
 CONFIG = ROOT / "mkdocs.yml"
 STYLES = ROOT / "docs/stylesheets/extra.css"
@@ -93,3 +96,33 @@ def test_the_console_marker_says_something_without_javascript():
     page = (ROOT / "docs/01-beginner/00-setup.md").read_text()
     assert '<div class="pc-console"></div>' not in page
     assert '<div class="pc-console">' in page
+
+
+def test_the_try_it_editor_is_wired_up():
+    source = SCRIPT.read_text()
+    assert "div.pc-try" in source, "nothing turns the marker into an editor"
+    assert ".pc-try" in STYLES.read_text()
+
+
+def test_the_try_it_editor_reuses_the_ordinary_runner():
+    """It holds a .pc-run__editor, which is what sourceOf reads first.
+
+    That is the whole trick: no second code path to keep in step with run().
+    """
+    source = SCRIPT.read_text()
+    start = source.index("function buildTry")
+    body = source[start : source.index("function enhanceAll")]
+    assert "pc-run__editor" in body
+    assert "run(host, output, runButton)" in body
+
+
+@pytest.mark.parametrize("page", LESSONS, ids=lambda p: p.name)
+def test_write_it_exercises_give_the_reader_an_editor(page):
+    """Opening the solution to get somewhere to type spoils the exercise."""
+    text = page.read_text()
+    for prompt in ("**4. Write it.**", "**5. Extend it.**"):
+        if prompt not in text:
+            continue
+        start = text.index(prompt)
+        after = text[start : text.index("<details markdown>", start)]
+        assert 'class="pc-try"' in after, f"{page.name}: {prompt} has no editor"

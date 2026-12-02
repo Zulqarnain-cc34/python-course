@@ -356,11 +356,68 @@ def __pc_run(src):
     host.append(log, row);
   }
 
+  function startingCode(host) {
+    if (host.dataset.start !== "previous") return "";
+    let sibling = host.previousElementSibling;
+    while (sibling && !sibling.classList.contains("highlight")) {
+      sibling = sibling.previousElementSibling;
+    }
+    return sibling ? sourceOf(sibling) : "";
+  }
+
+  function buildTry(host) {
+    if (host.dataset.pcTry) return;
+    host.dataset.pcTry = "on";
+    host.textContent = "";
+
+    const caption = document.createElement("p");
+    caption.className = "pc-try__caption";
+    caption.textContent = host.dataset.caption || "Your turn. Write it here and run it.";
+
+    // sourceOf() reads .pc-run__editor first, so the editor alone is enough
+    // to make the ordinary run() work on this widget.
+    const editor = document.createElement("textarea");
+    editor.className = "pc-run__editor";
+    editor.spellcheck = false;
+    editor.setAttribute("aria-label", "Write your answer here");
+    editor.value = startingCode(host);
+    editor.rows = Math.max(4, editor.value.split("\n").length + 1);
+    editor.placeholder = editor.value ? "" : 'print("your answer here")';
+
+    const bar = document.createElement("div");
+    bar.className = "pc-run";
+    const runButton = document.createElement("button");
+    runButton.type = "button";
+    runButton.className = "pc-run__button";
+    runButton.textContent = "Run";
+
+    const clearButton = document.createElement("button");
+    clearButton.type = "button";
+    clearButton.className = "pc-run__button pc-run__button--quiet";
+    clearButton.textContent = "Clear";
+
+    const output = document.createElement("pre");
+    output.className = "pc-run__output";
+    output.hidden = true;
+    output.setAttribute("aria-live", "polite");
+
+    runButton.addEventListener("click", () => run(host, output, runButton));
+    clearButton.addEventListener("click", () => {
+      editor.value = startingCode(host);
+      output.hidden = true;
+      editor.focus();
+    });
+
+    bar.append(runButton, clearButton);
+    host.append(caption, editor, bar, output);
+  }
+
   function enhanceAll() {
     document
       .querySelectorAll("div.language-python.highlight")
       .forEach(enhance);
     document.querySelectorAll("div.pc-console").forEach(buildConsole);
+    document.querySelectorAll("div.pc-try").forEach(buildTry);
   }
 
   if (document.readyState === "loading") {
