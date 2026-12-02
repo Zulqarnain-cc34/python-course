@@ -19,8 +19,12 @@ Entry format:
 - **Studied:** The seven arithmetic operators, `//` and `%` as the "how many
   and how much is left" pair, why `int` is exact and `float` is approximate,
   and the rounding surprises that follow from it.
-- **Clicked:** *(to be written)*
-- **Confusing:** *(to be written)*
+- **Clicked:** `//` and `%` as a pair rather than two operators: how many
+  fit, and what is left over. Also that `/` always gives a float back, so
+  `10 / 2` is `5.0`.
+- **Confusing:** The shell against a file, more than any of the arithmetic.
+  The shell answers every line you type, a file runs the lot and shows only
+  what you print. The lesson's third example was reworked to say so.
 - **Next:** Lesson 03 · Strings.
 
 ## 2026-12-02 · Lesson 01 · Variables & types
