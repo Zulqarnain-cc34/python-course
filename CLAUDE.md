@@ -56,6 +56,11 @@ These are standing rules for this repo, set by the user across sessions — the 
 - **Fence a non-running example as ```{.python notest}`, never ```python notest`.**
   The second is accepted by the test runner but rejected by Superfences, which
   then swallows the rest of the page into a code block.
+- **Fence an example as ```{.python}` when ruff would rewrite the very thing
+  it teaches.** ruff formats ```python` blocks inside lesson pages, so lesson
+  08's `one = (5)` became `one = 5` and deleted the point. The brace form is
+  still collected, still run and still output-checked; ruff just leaves it
+  alone. Say so in an HTML comment above it, or someone will tidy it back.
 - **Keep inline code out of an H1.** The highlighter wraps a quoted string in a
   span that the table-of-contents extension drops, which silently corrupts the
   page title, the nav label and the structured data.
