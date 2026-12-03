@@ -389,3 +389,43 @@ def test_an_exercise_whose_output_varies_offers_no_check(lesson):
     box = lesson.locator(".pc-try").nth(1)
     assert box.get_by_role("button", name="Check", exact=True).count() == 0
     assert box.get_by_role("button", name="Run", exact=True).count() == 1
+
+
+def predict_and_read(block, guess: str, timeout: int = READY) -> tuple[str, str]:
+    # The tests share one page, so the panel may already be open.
+    if block.locator(".pc-predict").is_hidden():
+        block.get_by_role("button", name="Predict", exact=True).click()
+    block.locator(".pc-predict__field").fill(guess)
+    block.get_by_role("button", name="Compare", exact=True).click()
+    verdict = block.locator(".pc-predict .pc-run__verdict")
+    playwright_api.expect(verdict).not_to_have_attribute(
+        "data-state", "status", timeout=timeout
+    )
+    return verdict.get_attribute("data-state"), verdict.inner_text()
+
+
+def test_a_right_prediction_is_recognised(lesson):
+    block = block_with(lesson, 'print("one")')
+    state, said = predict_and_read(block, "one\ntwo")
+    assert state == "match", said
+
+
+def test_a_wrong_prediction_shows_what_really_happens(lesson):
+    block = block_with(lesson, 'print("one")')
+    state, said = predict_and_read(block, "one\n4\ntwo")
+    assert state == "differs", said
+    # The value of the exercise is seeing that 2 + 2 prints nothing in a file.
+    assert block.locator(".pc-run__output").inner_text() == "one\ntwo"
+
+
+def test_a_prediction_of_nothing_is_not_accepted(lesson):
+    block = block_with(lesson, 'print("one")')
+    state, said = predict_and_read(block, "   ")
+    assert state == "differs"
+    assert "first" in said, said
+
+
+def test_a_block_the_page_never_answers_offers_no_prediction(lesson):
+    block = block_with(lesson, 'print("Hello, world!")')
+    assert block.get_by_role("button", name="Predict", exact=True).count() == 0
+    assert block.get_by_role("button", name="Run", exact=True).count() == 1
