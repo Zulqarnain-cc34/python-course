@@ -273,3 +273,24 @@ def test_a_reader_writing_input_gets_a_box_too(asking):
     playwright_api.expect(editor.locator(".pc-run__stdin")).to_be_visible()
     editor.locator(".pc-run__stdin").fill("London")
     assert "Hello from London" in run_and_read(editor)
+
+
+def test_output_without_a_final_newline_still_shows(lesson):
+    """A loop printing with end=" " reported printing nothing.
+
+    The batched stdout callback only fired on a newline and dropped whatever
+    was left when the stream was flushed, so lesson 06's range example came
+    back empty.
+    """
+    editor = lesson.locator(".pc-try").first
+    editor.locator("textarea.pc-run__editor").fill('print("no newline", end="")')
+    assert run_and_read(editor) == "no newline"
+
+
+def test_a_partial_line_does_not_leak_into_the_next_run(lesson):
+    """The dropped text was not lost, it was waiting in a shared buffer."""
+    editor = lesson.locator(".pc-try").first
+    editor.locator("textarea.pc-run__editor").fill('print("leftover", end="")')
+    run_and_read(editor)
+    editor.locator("textarea.pc-run__editor").fill('print("second")')
+    assert run_and_read(editor) == "second"
