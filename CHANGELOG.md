@@ -6,7 +6,7 @@ The detailed record lives in the git commit messages — see `git log` when you 
 
 ## [2026-12-03] — Strings, input and conditionals
 
-- Wrote lessons 03, 04 and 05: strings, input and output, and conditionals.
+- Wrote lessons 03, 04, 05 and 06: strings, input and output, conditionals, and loops.
 - Every error message quoted in the course is now checked against what Python really prints.
 - The in-page runner takes typed answers now, and echoes them the way a terminal does.
 - Dropped the learning log and the per-lesson notes sections.
