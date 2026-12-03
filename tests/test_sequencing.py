@@ -26,6 +26,20 @@ TAUGHT_IN = {
     "a list": (7, re.compile(r"=\s*\[")),
     "a dict": (9, re.compile(r"=\s*\{")),
     "def": (11, re.compile(r"^\s*def\b", re.M)),
+    # Everything below is taught after stage 1. Without them the rule only
+    # guarded the lessons that were already written, and lesson 14 could not
+    # have been written at all without reaching for `with` from lesson 25.
+    "a set literal": (10, re.compile(r"=\s*\{[^:}\n]+\}")),
+    "import": (13, re.compile(r"^\s*(?:import|from)\s+\w", re.M)),
+    "try": (15, re.compile(r"^\s*try\s*:", re.M)),
+    "a comprehension": (
+        16,
+        re.compile(r"[\[{][^\]}\n]*\bfor\s+\w+\s+in\b[^\]}\n]*[\]}]"),
+    ),
+    "lambda": (18, re.compile(r"\blambda\b")),
+    "enumerate or zip": (18, re.compile(r"\b(?:enumerate|zip)\s*\(")),
+    "class": (19, re.compile(r"^\s*class\b", re.M)),
+    "with": (25, re.compile(r"^\s*with\s+\w", re.M)),
 }
 
 # Lesson, concept, and the reason it is allowed to appear early.
@@ -37,6 +51,10 @@ ALLOWED = {
     ("02-numbers", "an f-string"): (
         "previewed on the page as a nicer way to print a result, and named "
         "as lesson 03's subject"
+    ),
+    ("00-setup", "import"): (
+        "import sys is the machinery for checking the reader's own Python "
+        "version, not something the example asks them to read"
     ),
     ("02-numbers", "a comparison"): (
         "0.1 + 0.2 == 0.3 is the mistake itself; float equality cannot be "
@@ -77,3 +95,51 @@ def test_every_exception_is_still_needed():
         assert pattern.search(code_of(page)), (
             f"{stem} no longer uses {concept}, so drop the allowance: {reason}"
         )
+
+
+# One snippet per concept that must trip the guard, and one that only looks
+# like it. A pattern nothing uses yet is a pattern nobody has tested.
+CATCHES = {
+    "an f-string": 'print(f"{name}")',
+    "a comparison": "print(a == b)",
+    "if": "if ready:\n    print(1)",
+    "a loop": "for item in items:\n    print(item)",
+    "a list": "names = [1, 2]",
+    "a dict": 'ages = {"Ada": 36}',
+    "def": "def greet():\n    pass",
+    "a set literal": "unique = {1, 2, 3}",
+    "import": "import sys",
+    "try": "try:\n    x = 1\nexcept ValueError:\n    pass",
+    "a comprehension": "squares = [n * n for n in range(4)]",
+    "lambda": "key = lambda row: row[1]",
+    "enumerate or zip": "for i, name in enumerate(names):\n    print(i)",
+    "class": "class Dog:\n    pass",
+    "with": "with open('f.txt') as handle:\n    handle.read()",
+}
+
+IGNORES = {
+    "a set literal": 'ages = {"Ada": 36}',
+    "a comprehension": 'words = ["for", "in"]',
+    "import": "important = 1",
+    "with": "within = 2",
+    "class": "classroom = 3",
+    "def": "defaults = 4",
+}
+
+
+def test_every_concept_has_a_sample_to_prove_it():
+    assert set(CATCHES) == set(TAUGHT_IN), "a concept was added without a sample"
+
+
+@pytest.mark.parametrize("concept", sorted(CATCHES), ids=str)
+def test_the_guard_catches_its_concept(concept: str):
+    assert TAUGHT_IN[concept][1].search(CATCHES[concept]), (
+        f"the {concept} pattern misses {CATCHES[concept]!r}, so nothing is guarded"
+    )
+
+
+@pytest.mark.parametrize("concept", sorted(IGNORES), ids=str)
+def test_the_guard_ignores_a_look_alike(concept: str):
+    assert not TAUGHT_IN[concept][1].search(IGNORES[concept]), (
+        f"the {concept} pattern fires on {IGNORES[concept]!r}, which is not it"
+    )
