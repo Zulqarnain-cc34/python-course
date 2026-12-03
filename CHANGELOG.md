@@ -8,7 +8,7 @@ The detailed record lives in the git commit messages — see `git log` when you 
 
 - Wrote lessons 03, 04, 05 and 06: strings, input and output, conditionals, and loops.
 - Every error message quoted in the course is now checked against what Python really prints.
-- The in-page runner takes typed answers now, and echoes them the way a terminal does.
+- The in-page runner takes typed answers, echoes them the way a terminal does, and no longer drops a half-finished line.
 - Dropped the learning log and the per-lesson notes sections.
 
 ## [2026-12-02] — Started the python course
