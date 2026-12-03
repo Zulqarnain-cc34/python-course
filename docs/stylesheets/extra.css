@@ -605,3 +605,33 @@ button:focus-visible,
   color: #ffcc80;
   border-left-color: #ffcc80;
 }
+
+.pc-predict[hidden] {
+  display: none;
+}
+
+.pc-predict {
+  padding: 0.7rem 0.9rem;
+  border-top: 1px dashed var(--pc-rule);
+}
+
+.pc-predict__field {
+  display: block;
+  width: 100%;
+  margin-bottom: 0.5rem;
+  padding: 0.5rem 0.6rem;
+  font-family: var(--md-code-font-family, monospace);
+  font-size: 0.75rem;
+  line-height: 1.55;
+  color: var(--pc-ink);
+  background: var(--md-code-bg-color);
+  border: 1px solid var(--pc-rule);
+  border-radius: 2px;
+  resize: vertical;
+}
+
+.pc-predict .pc-run__verdict {
+  margin-top: 0.5rem;
+  padding: 0.5rem 0 0 0.6rem;
+  border-top: 0;
+}
