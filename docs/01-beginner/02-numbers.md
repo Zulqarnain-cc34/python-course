@@ -274,7 +274,7 @@ print(seconds // 60)  # -> 3
 pence and print it. They're scrambled.
 
 ```{.python notest}
-print(f"£{pounds}.{pence:02d}")
+print(f"£{pounds}.{pence}")
 total_pence = 1250
 pence = total_pence % 100
 pounds = total_pence // 100
@@ -287,11 +287,12 @@ pounds = total_pence // 100
 total_pence = 1250
 pounds = total_pence // 100
 pence = total_pence % 100
-print(f"£{pounds}.{pence:02d}")  # -> £12.50
+print(f"£{pounds}.{pence}")  # -> £12.50
 ```
 
 The value comes first, then the two calculations that use it, then the
-print. `:02d` pads the pence to two digits, so 5p shows as `05`.
+print. Try `1205` as the total and it prints `£12.5`, because nothing pads
+the pence to two digits. Lesson 04 is where printing gets tidy.
 
 </details>
 
