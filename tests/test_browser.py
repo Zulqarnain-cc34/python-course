@@ -348,3 +348,44 @@ def test_an_editor_does_not_let_a_phone_rewrite_the_code(lesson):
     area = lesson.locator(".pc-try").first.locator("textarea.pc-run__editor")
     assert area.get_attribute("autocapitalize") == "off"
     assert area.get_attribute("autocorrect") == "off"
+
+
+def check_and_read(box, timeout: int = READY) -> tuple[str, str]:
+    box.get_by_role("button", name="Check", exact=True).click()
+    verdict = box.locator(".pc-run__verdict")
+    playwright_api.expect(verdict).not_to_have_attribute(
+        "data-state", "status", timeout=timeout
+    )
+    return verdict.get_attribute("data-state"), verdict.inner_text()
+
+
+def test_check_recognises_an_answer_that_matches_the_solution(lesson):
+    box = lesson.locator(".pc-try").first
+    box.locator("textarea").fill('print("Ada")\nprint("Python")\nprint(7 * 2)')
+    state, said = check_and_read(box)
+    assert state == "match", said
+
+
+def test_check_shows_what_was_wanted_when_the_answer_is_wrong(lesson):
+    box = lesson.locator(".pc-try").first
+    box.locator("textarea").fill('print("Ada")')
+    state, said = check_and_read(box)
+    assert state == "differs", said
+    # The point of the verdict: say what the solution prints, not just "no".
+    assert "Python" in said and "14" in said, said
+
+
+def test_check_does_not_pass_code_that_crashes(lesson):
+    box = lesson.locator(".pc-try").first
+    box.locator("textarea").fill("print(undefined_name)")
+    state, said = check_and_read(box)
+    assert state == "differs", said
+    assert box.locator(".pc-run__output").get_attribute("data-state") == "error"
+
+
+def test_an_exercise_whose_output_varies_offers_no_check(lesson):
+    # The second box asks the reader to print their own Python version, so
+    # there is no single right answer to compare against.
+    box = lesson.locator(".pc-try").nth(1)
+    assert box.get_by_role("button", name="Check", exact=True).count() == 0
+    assert box.get_by_role("button", name="Run", exact=True).count() == 1
