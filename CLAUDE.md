@@ -61,6 +61,11 @@ These are standing rules for this repo, set by the user across sessions — the 
   08's `one = (5)` became `one = 5` and deleted the point. The brace form is
   still collected, still run and still output-checked; ruff just leaves it
   alone. Say so in an HTML comment above it, or someone will tidy it back.
+- **When an error's wording differs between 3.12 and 3.14, quote the part they
+  share** and say on the page why it stops there. `too many values to unpack`
+  gains `, got 3` in 3.14, and CI runs both, so the full message cannot be
+  quoted truthfully for every reader. The error test compares a prefix, so a
+  shorter quote still gets checked.
 - **Keep inline code out of an H1.** The highlighter wraps a quoted string in a
   span that the table-of-contents extension drops, which silently corrupts the
   page title, the nav label and the structured data.
