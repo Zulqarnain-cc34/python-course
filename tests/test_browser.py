@@ -294,3 +294,30 @@ def test_a_partial_line_does_not_leak_into_the_next_run(lesson):
     run_and_read(editor)
     editor.locator("textarea.pc-run__editor").fill('print("second")')
     assert run_and_read(editor) == "second"
+
+
+def test_a_runaway_loop_stops_instead_of_the_tab(lesson):
+    """Pyodide runs on the page's own thread.
+
+    Without a deadline a never-ending loop took the whole tab with it, and
+    the reader lost every answer they had typed on the page. Lesson 06
+    teaches `while True`, with an Edit button on the block, so deleting the
+    break is one keystroke away.
+    """
+    editor = lesson.locator(".pc-try").first
+    editor.locator("textarea.pc-run__editor").fill("while True:\n    pass")
+    assert "Stopped" in run_and_read(editor)
+    assert lesson.evaluate("() => 1 + 1") == 2
+
+
+def test_a_runaway_loop_cannot_be_caught_by_mistake(lesson):
+    """The guard raises BaseException, which `except Exception` does not catch.
+
+    A reader practising exceptions should not be able to turn the one thing
+    keeping their tab alive into a caught error.
+    """
+    editor = lesson.locator(".pc-try").first
+    editor.locator("textarea.pc-run__editor").fill(
+        "try:\n    while True:\n        pass\nexcept Exception:\n    print('caught')"
+    )
+    assert "Stopped" in run_and_read(editor)

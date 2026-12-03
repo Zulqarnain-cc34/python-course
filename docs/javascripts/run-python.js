@@ -30,7 +30,46 @@
    * formatted the way Python formats it, without this wrapper's own frame.
    */
   const BOOTSTRAP = `
-import linecache, sys, traceback
+import linecache, sys, time, traceback
+
+class _PcStopped(BaseException):
+    """Raised by the deadline guard.
+
+    Deliberately not an Exception, so a learner's own "except Exception"
+    cannot swallow the one thing keeping their tab alive.
+    """
+
+
+_PC_STOPPED = (
+    "Stopped: this was still running after 5 seconds.\\n"
+    "If it has a loop, check that something inside it changes the condition.\\n"
+)
+
+
+def _pc_guard(budget=5.0):
+    """A wall-clock deadline for a runaway loop.
+
+    Pyodide runs on the page's own thread, so a loop that never ends takes
+    the whole tab with it and the reader loses everything they have typed.
+    setInterruptBuffer would be the usual answer, but it needs a
+    SharedArrayBuffer, which needs COOP/COEP headers, which GitHub Pages
+    cannot send. A trace function is the one lever left.
+
+    The clock is read every thousandth event rather than every line: asking
+    for the time that often is itself most of the cost.
+    """
+    deadline = time.monotonic() + budget
+    seen = 0
+
+    def trace(frame, event, arg):
+        nonlocal seen
+        seen += 1
+        if not seen % 1000 and time.monotonic() > deadline:
+            raise _PcStopped
+        return trace
+
+    return trace
+
 
 class __PcRepl:
     """The shell, with the one habit that makes it the shell.
@@ -65,13 +104,18 @@ class __PcRepl:
         if code is None:
             return "more"
         self.buffer.clear()
+        sys.settrace(_pc_guard())
         try:
             exec(code, self.namespace)
         except SystemExit:
             pass
+        except _PcStopped:
+            sys.stderr.write(_PC_STOPPED)
         except BaseException:
             etype, value, tb = sys.exc_info()
             sys.stderr.write("".join(traceback.format_exception(etype, value, tb.tb_next)))
+        finally:
+            sys.settrace(None)
         return "done"
 
 
@@ -115,13 +159,18 @@ def __pc_exec(src):
     except SyntaxError:
         sys.stderr.write("".join(traceback.format_exception_only(*sys.exc_info()[:2])))
         return
+    sys.settrace(_pc_guard())
     try:
         exec(code, {"__name__": "__main__", "input": __pc_input})
     except SystemExit:
         pass
+    except _PcStopped:
+        sys.stderr.write(_PC_STOPPED)
     except BaseException:
         etype, value, tb = sys.exc_info()
         sys.stderr.write("".join(traceback.format_exception(etype, value, tb.tb_next)))
+    finally:
+        sys.settrace(None)
 `;
 
   function loadScript(src) {
@@ -239,7 +288,7 @@ def __pc_exec(src):
         const stdinBox = block.querySelector(".pc-run__stdin");
         await execute(python, sourceOf(block), printed, stdinBox ? stdinBox.value : "");
         const text = printed.join("").trimEnd();
-        output.dataset.state = /^(Traceback|  File "<example>")/m.test(text)
+        output.dataset.state = /^(Traceback|Stopped:|  File "<example>")/m.test(text)
           ? "error"
           : "output";
         output.textContent = text || "(the code ran, and printed nothing)";
