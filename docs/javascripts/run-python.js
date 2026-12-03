@@ -48,6 +48,12 @@ class __PcRepl:
         self.namespace = {"__name__": "__console__"}
 
     def push(self, line):
+        try:
+            return self._push(line)
+        finally:
+            _pc_flush()
+
+    def _push(self, line):
         self.buffer.append(line)
         source = "\\n".join(self.buffer)
         try:
@@ -69,6 +75,17 @@ class __PcRepl:
         return "done"
 
 
+def _pc_flush():
+    """Push out a line that never got its newline.
+
+    print(end="") leaves the text in the buffer, and the batched callback
+    only fires on a newline. Unflushed it is lost from this run and turns up
+    at the start of the next one, because the interpreter is shared.
+    """
+    sys.stdout.flush()
+    sys.stderr.flush()
+
+
 def __pc_input(prompt=""):
     """Echo what was fed in.
 
@@ -83,6 +100,13 @@ def __pc_input(prompt=""):
 
 
 def __pc_run(src):
+    try:
+        __pc_exec(src)
+    finally:
+        _pc_flush()
+
+
+def __pc_exec(src):
     # Let tracebacks show the offending line and its carets, the way they
     # do for a real file.
     linecache.cache["<example>"] = (len(src), None, src.splitlines(True), "<example>")
@@ -152,9 +176,23 @@ def __pc_run(src):
     return block.querySelector("code").textContent;
   }
 
+  function captureInto(printed) {
+    // A batched callback waits for a newline and drops what is left when the
+    // stream is flushed, so print(end="") printed nothing and then turned up
+    // at the front of the next run. The write option hands over whatever
+    // Python flushes, partial line and all. Chunks, not lines: stream mode
+    // keeps a multi-byte character whole when it straddles two of them.
+    const decode = new TextDecoder();
+    return (buffer) => {
+      printed.push(decode.decode(buffer, { stream: true }));
+      return buffer.length;
+    };
+  }
+
   async function execute(python, source, printed, typed) {
-    python.setStdout({ batched: (line) => printed.push(line) });
-    python.setStderr({ batched: (line) => printed.push(line) });
+    const capture = captureInto(printed);
+    python.setStdout({ write: capture });
+    python.setStderr({ write: capture });
     // Never fall back to the browser's prompt(): it blocks the page, and a
     // modal per input() is miserable. Unfed reads raise EOFError, which is
     // the honest answer and a teachable one.
@@ -200,14 +238,16 @@ def __pc_run(src):
       try {
         const stdinBox = block.querySelector(".pc-run__stdin");
         await execute(python, sourceOf(block), printed, stdinBox ? stdinBox.value : "");
-        const text = printed.join("\n");
+        const text = printed.join("").trimEnd();
         output.dataset.state = /^(Traceback|  File "<example>")/m.test(text)
           ? "error"
           : "output";
         output.textContent = text || "(the code ran, and printed nothing)";
       } catch (error) {
         output.dataset.state = "error";
-        output.textContent = [...printed, String(error.message).trimEnd()].join("\n");
+        output.textContent = [printed.join(""), String(error.message).trimEnd()]
+          .join("\n")
+          .trim();
       } finally {
         button.disabled = false;
       }
@@ -281,8 +321,9 @@ def __pc_run(src):
   async function consoleSubmit(line, write) {
     const python = await startPython((text) => write(text, "status"));
     const printed = [];
-    python.setStdout({ batched: (out) => printed.push(out) });
-    python.setStderr({ batched: (out) => printed.push(out) });
+    const capture = captureInto(printed);
+    python.setStdout({ write: capture });
+    python.setStderr({ write: capture });
     python.setStdin({ stdin: () => undefined });
     let state;
     try {
@@ -294,7 +335,8 @@ def __pc_run(src):
       python.setStderr({});
       python.setStdin({ error: true });
     }
-    if (printed.length) write(printed.join("\n"), "out");
+    const shown = printed.join("").replace(/\n$/, "");
+    if (shown) write(shown, "out");
     return state;
   }
 
