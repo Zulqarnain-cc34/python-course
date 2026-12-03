@@ -6,6 +6,8 @@
 
 ## Warm-up
 
+<!-- draws on: 03, 04, 05 -->
+
 Three from the lessons before this one.
 
 **1.** What does `print("Ada"[1])` show?

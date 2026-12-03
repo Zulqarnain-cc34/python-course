@@ -6,6 +6,8 @@
 
 ## Warm-up
 
+<!-- draws on: 00, 01 -->
+
 Three from the last two lessons.
 
 **1.** What does `type(4.5)` print?
@@ -27,13 +29,13 @@ right: `total = 100`.
 
 </details>
 
-**3.** You assigned `total` but wrote `print(Total)`. What happens?
+**3.** What does Python say about `print "Hello"`?
 
 <details markdown>
 <summary>Answer</summary>
 
-`NameError: name 'Total' is not defined. Did you mean: 'total'?` Names are
-case-sensitive.
+`SyntaxError: Missing parentheses in call to 'print'. Did you mean print(...)?`
+`print` is a function, so the brackets are part of calling it.
 
 </details>
 
