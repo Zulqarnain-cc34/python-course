@@ -259,6 +259,8 @@ in a loop that walks through digits you didn't expect.
 
 ### Mistake 4: the wrong number of names
 
+Unpacking is strict in both directions. Three names for two values:
+
 ```{.python notest}
 point = (3, 4)
 x, y, z = point
@@ -268,9 +270,22 @@ x, y, z = point
 ValueError: not enough values to unpack (expected 3, got 2)
 ```
 
-Unpacking is strict in both directions: three names for two values fails like
-this, and two names for three values fails with a *too many values* error
-instead.
+And two names for three values:
+
+```{.python notest}
+point = (3, 4, 5)
+x, y = point
+```
+
+```text
+ValueError: too many values to unpack
+```
+
+That second message is quoted short on purpose, because Python finishes it
+differently depending on its version: 3.12 and 3.13 end with `(expected 2)`,
+and 3.14 ends with `(expected 2, got 3)`. Error wording does change between
+versions, which is worth meeting once here rather than the day an error you
+look up online doesn't quite match your screen.
 
 > **Fix:** match the number of names to the length, or take one value at a
 > time with `point[0]`.
