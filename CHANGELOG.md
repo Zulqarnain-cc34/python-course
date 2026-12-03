@@ -10,7 +10,7 @@ The detailed record lives in the git commit messages — see `git log` when you 
 - Checked the early lessons end to end and fixed what was wrong, including a claim that `input()` hands back a number.
 - Every error message quoted in the course is now checked against what Python really prints.
 - Corrected four claims the tests cannot see, including a loop that said four passes instead of five.
-- The in-page runner takes typed answers, echoes them the way a terminal does, no longer drops a half-finished line, stops a runaway loop, and checks an answer against the lesson's solution.
+- The in-page runner takes typed answers, echoes them the way a terminal does, no longer drops a half-finished line, stops a runaway loop, checks an answer against the lesson's solution, and takes a prediction before it runs.
 - Functions moved up to lesson 07, with the lessons after it renumbered and their old addresses kept working.
 - A lesson's warm-up now has to draw on more than the page just before it.
 - The rule against a lesson borrowing from a later one now covers all three stages.
