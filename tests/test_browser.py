@@ -26,6 +26,7 @@ playwright_api = pytest.importorskip("playwright.sync_api")
 
 ROOT = Path(__file__).parent.parent
 LESSON = "01-beginner/00-setup/"
+ASKING_LESSON = "01-beginner/04-input-output/"
 # Pyodide is ~6 MB and starts a Python interpreter, so these wait longer.
 READY = 90_000
 
@@ -87,6 +88,20 @@ def lesson(_context, base_url):
     """
     page = _context.new_page()
     page.goto(base_url + LESSON)
+    yield page
+    page.close()
+
+
+@pytest.fixture(scope="session")
+def asking(_context, base_url):
+    """A second page, for the one subject lesson 00 cannot cover.
+
+    Lesson 04 is about input(), and a box to type the answer into only exists
+    on a page whose code asks for one. Worth a second Pyodide start, since
+    nothing else exercises stdin.
+    """
+    page = _context.new_page()
+    page.goto(base_url + ASKING_LESSON)
     yield page
     page.close()
 
@@ -225,3 +240,36 @@ def test_a_long_line_scrolls_with_the_editor(lesson):
     moved = area.evaluate("el => el.scrollLeft")
     assert moved > 0, "the editor itself did not scroll"
     assert abs(paint.evaluate("el => el.scrollLeft") - moved) < 2
+
+
+def test_an_example_that_asks_a_question_gets_a_box(asking):
+    block = block_with(asking, 'input("How old are you? ")')
+    playwright_api.expect(block.locator(".pc-run__stdin")).to_be_visible()
+
+
+def test_a_typed_answer_reaches_the_code(asking):
+    block = block_with(asking, 'input("How old are you? ")')
+    block.locator(".pc-run__stdin").fill("30")
+    printed = run_and_read(block)
+    # The prompt and the answer share a line, the way a terminal shows them.
+    assert "How old are you? 30" in printed
+    assert "31" in printed
+
+
+def test_an_unanswered_question_says_so(asking):
+    """The honest error, rather than a modal or a hang."""
+    block = block_with(asking, 'input("How old are you? ")')
+    block.locator(".pc-run__stdin").fill("")
+    assert "EOFError" in run_and_read(block)
+
+
+def test_a_reader_writing_input_gets_a_box_too(asking):
+    """The box cannot be decided when the page loads: it depends on typing."""
+    editor = asking.locator(".pc-try").first
+    playwright_api.expect(editor.locator(".pc-run__stdin")).to_have_count(0)
+    editor.locator("textarea.pc-run__editor").fill(
+        'town = input("Town? ")\nprint(f"Hello from {town}")'
+    )
+    playwright_api.expect(editor.locator(".pc-run__stdin")).to_be_visible()
+    editor.locator(".pc-run__stdin").fill("London")
+    assert "Hello from London" in run_and_read(editor)

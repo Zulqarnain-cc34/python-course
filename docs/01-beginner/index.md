@@ -12,7 +12,7 @@ run, read-the-error loop that every later lesson assumes.
 | 01 | [Variables & types](01-variables.md) | Store a value and know what kind it is | Written |
 | 02 | [Numbers & operators](02-numbers.md) | Do arithmetic, and control rounding and division | Written |
 | 03 | [Strings](03-strings.md) | Build, slice, and format text | Written |
-| 04 | Input & output | Ask a question and print a clear answer | Planned |
+| 04 | [Input & output](04-input-output.md) | Ask a question and print a clear answer | Written |
 | 05 | Booleans & conditionals | Make a program choose between paths | Planned |
 | 06 | Loops | Repeat work without repeating yourself | Planned |
 | 07 | Lists | Keep many values in order and change them | Planned |

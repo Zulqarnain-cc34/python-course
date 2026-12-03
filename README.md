@@ -30,7 +30,7 @@ browser. Nothing to install, no account.
 
 ## Progress
 
-**4 of 33 lessons written.**
+**5 of 33 lessons written.**
 
 <details>
 <summary>The full roadmap</summary>
@@ -41,7 +41,7 @@ browser. Nothing to install, no account.
 - [x] 01 · Variables & types
 - [x] 02 · Numbers & operators
 - [x] 03 · Strings
-- [ ] 04 · Input & output
+- [x] 04 · Input & output
 - [ ] 05 · Booleans & conditionals
 - [ ] 06 · Loops
 - [ ] 07 · Lists

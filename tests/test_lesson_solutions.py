@@ -6,6 +6,8 @@ from pathlib import Path
 
 import pytest
 
+from stub_input import STUB_INPUT
+
 ROOT = Path(__file__).parent.parent
 SOLUTIONS = sorted((ROOT / "lessons").glob("*/*/solutions.py"))
 
@@ -20,6 +22,9 @@ def test_solutions_run(script):
         text=True,
         timeout=60,
         check=False,
+        # A lesson about input() has solutions that ask questions, and a test
+        # run has no keyboard to answer them with.
+        input=f"{STUB_INPUT}\n" * 20,
     )
     assert result.returncode == 0, f"{script.name} failed:\n{result.stderr}"
     assert result.stdout.strip(), f"{script.name} printed nothing"

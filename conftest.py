@@ -1,8 +1,8 @@
 import pytest
 
-pytest_plugins = ["pytester"]
+from stub_input import STUB_INPUT
 
-STUB_INPUT = "42"
+pytest_plugins = ["pytester"]
 
 
 @pytest.fixture(autouse=True)
