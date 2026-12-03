@@ -6,7 +6,7 @@ The detailed record lives in the git commit messages — see `git log` when you 
 
 ## [2026-12-03] — Strings, input and conditionals
 
-- Wrote lessons 03 to 07: strings, input and output, conditionals, loops, and lists.
+- Wrote lessons 03 to 08: strings, input and output, conditionals, loops, lists, and tuples.
 - Checked lessons 01 to 07 end to end and fixed what was wrong, including a claim that `input()` hands back a number.
 - Every error message quoted in the course is now checked against what Python really prints.
 - The in-page runner takes typed answers, echoes them the way a terminal does, and no longer drops a half-finished line.

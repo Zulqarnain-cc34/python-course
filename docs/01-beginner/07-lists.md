@@ -446,6 +446,5 @@ the loop counts from zero.
 
 ## Next
 
-➡️ Next: **08 · Tuples**, where a handful of values travel together and can't
-be changed afterwards. Not written yet. Until then, there's the
-[Stage 1 overview](index.md).
+➡️ Next: [08 · Tuples](08-tuples.md), where a handful of values travel
+together and can't be changed afterwards.
