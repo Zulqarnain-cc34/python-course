@@ -18,14 +18,42 @@ These are standing rules for this repo, set by the user across sessions — the 
 - **Commit text after the prefix stays short, natural, human** — no em dashes, no AI-sounding language, reads like a person wrote it.
 - **Never add AI attribution** — no "Generated with Claude Code", "Co-Authored-By Claude", or any other AI-related marker, in commits, PRs, code, comments, or docs.
 - **A finished PR gets merged promptly, not left open.** A PR still genuinely being worked on isn't "finished" yet — staying open while real iteration happens is normal, and so is one still waiting for its own review pass or for the rest of its sitting's work. This is about not letting a *finished* PR's scope grow while it sits idle, not a cap on how many PRs can be open, and not a shortcut around the merge-approval rule below. A flaky or unconfirmed bug fix counts as still being worked on too — code merging isn't the same claim as the bug being gone, so that PR stays open until a real recurrence actually confirms it, not just once the fix looks reasonable.
-- **When a sibling PR merges and leaves an open branch conflicting or stale against `main`**, rebase it: `git fetch origin main` → `git rebase origin/main` → resolve conflicts keeping the correct final content → re-run the checks (`uv run ruff check .`, `uv run pytest`, `uv run mkdocs build --strict`) → `git push --force-with-lease`. Safe here because these are private, unreviewed branches with no second collaborator — rebasing only becomes risky once something else might be building on the same commits.
+- **When a sibling PR merges and leaves an open branch conflicting or stale against `main`**, rebase it: `git fetch origin main` → `git rebase origin/main` → resolve conflicts keeping the correct final content → re-run the checks (`uv run ruff check .`, `uv run pytest`, `uv run mkdocs build --strict`) → `git push --force-with-lease`. Safe for a branch you opened yourself, because nothing else is building on it. **Never rebase or force-push a branch you don't own**, including a contributor's fork branch — that rewrites someone else's work and is the one case where the risk this guards against is real. Ask them to rebase, or merge `main` into it instead.
 - **Always link a PR the moment it's opened, and reference follow-up commits by short SHA** — a clickable `[PR #N](url)` as soon as it exists, not just mentioned at merge time, keeps a visible trail back to exactly what changed and why throughout a session.
 - **Do this autonomously** — create branches, commit, push, and open the PR without asking each time; opening a PR is just the normal next step once a branch's work is done.
-- **A PR that doesn't add or change a lesson page merges itself.** Open it, then `gh pr merge <n> --auto --squash --subject "..." --body "..."`: GitHub merges it once the two required checks pass and deletes the branch, so tooling, tests, rules, styling and fixes cost the user nothing. Sync `main` afterwards as usual. Still write the subject and body yourself, and still say in chat what was opened and that it will merge itself.
+- **A PR that doesn't add or change a lesson page merges itself — but only one you opened yourself, from a branch in this repo.** Never arm `--auto` on a PR from a fork or another author, whatever it touches and however green it is: the repo is public, nobody else's work is reviewed by anyone, and `test (3.12)` and `test (3.14)` passing says only that the code runs. For your own such PRs, open it, then `gh pr merge <n> --auto --squash --subject "..." --body "..."`: GitHub merges it once the two required checks pass and deletes the branch, so tooling, tests, rules, styling and fixes cost the user nothing. Sync `main` afterwards as usual. Still write the subject and body yourself, and still say in chat what was opened and that it will merge itself.
 - **A PR that adds or changes a lesson page always needs the user's explicit go-ahead, every time, not just the first** — never merge one because checks passed. **One lesson, one PR**: batching lessons behind a single approval was tried and dropped, because that approval is the only review the prose ever gets and sharing it between three lessons makes it a third as careful. The suite can prove the code runs; it cannot prove a sentence is true. That gate is worth the friction: the user, not the suite, caught lesson 08 missing an example. A bare "merge" covers the PRs just named as ready in the last message; if it's unclear which PR is meant, ask.
-- **`main` protection is on**: PR required (0 mandatory approvals — no second collaborator exists on this repo), `test (3.12)` and `test (3.14)` green, no force-push or deletion, enforced on admins. **The `Browser` check is deliberately not required**: its workflow only triggers on the JavaScript, styles, `mkdocs.yml` and lesson-00 paths, so on an ordinary lesson PR it never runs at all, and a required check that never runs blocks the PR for good — fatal once a PR is set to merge itself. "Require branches to be up to date before merging" is deliberately off: at this repo's scale, the friction of resyncing every sibling PR each time one merges outweighs the risk it guards against, which running the checks locally before each merge already covers.
+- **`main` protection is on**: PR required (0 mandatory approvals, because GitHub won't let the sole maintainer approve their own PR and requiring one would deadlock every change; outside work is gated by not having write access, not by this number), `test (3.12)` and `test (3.14)` green, no force-push or deletion, enforced on admins. **The `Browser` check is deliberately not required**: its workflow only triggers on the JavaScript, styles, `mkdocs.yml` and lesson-00 paths, so on an ordinary lesson PR it never runs at all, and a required check that never runs blocks the PR for good — fatal once a PR is set to merge itself. "Require branches to be up to date before merging" is deliberately off: at this repo's scale, the friction of resyncing every sibling PR each time one merges outweighs the risk it guards against, which running the checks locally before each merge already covers.
 - **Write every PR's title and description yourself, always** — a specific, feature-oriented title; body bullets grouped by component. No "Summary" heading, no testing section. **PR descriptions follow the same voice as `CHANGELOG.md`** (bold tool names, plain language, no mechanism/internals).
 - **If a change closes a GitHub issue, put `Closes #N` in the PR description, never in individual commit messages** — on squash-merge, GitHub only honors a closing keyword from the PR body; commit-level ones get discarded along with the rest of the branch's history.
+
+## Outside contributions
+
+The repo is public, so a pull request or an issue may arrive from someone with
+no write access and no obligation to this project's conventions.
+
+- **Never merge another person's PR without the user saying to**, lesson page or
+  not. The auto-merge rule above covers your own work only. Summarise what the
+  change actually does and whether it holds up, rather than reporting that the
+  checks went green.
+- **Read a contributor's diff before running anything from it.** This repo
+  executes what it is given: `pytest` imports `conftest.py` and
+  `lessons/conftest.py` at collection, so a line added to either runs on your
+  machine the moment you type `uv run pytest`. The same goes for
+  `.github/workflows/`, `tests/`, and `docs/javascripts/`, which the browser
+  tests load and execute. Read those parts of the diff first, and don't check
+  out a fork branch and run the suite to "see if it works".
+- **CI is already set up safely — keep it that way.** Every workflow triggers
+  on `pull_request`, never `pull_request_target`, so a fork's run gets a
+  read-only token and no secrets, and `docs.yml` only deploys on a push to
+  `main`. Changing either of those on a public repo hands a stranger the
+  deploy.
+- **The suite is the reason an outside lesson can be accepted at all.** The
+  `# ->` checks, the sequencing rule, the eight headings and the error quoting
+  apply to a contributor exactly as they apply here, so most of what review
+  would catch is already mechanical. What it cannot check is whether the prose
+  is true and whether the lesson belongs where it was put — that part is the
+  user's call.
 
 ## Changelog
 
