@@ -12,10 +12,8 @@ The detailed record lives in the git commit messages — see `git log` when you 
 - Deployed on github pages and tracking is done by goat counter.
 - Added a built-in code interpreter, to run the code blocks yourself on the website, a shell you can type into, and an editor on every exercise.
 - Started my run on the course as i make it i also relearn the concepts.
-- Wrote lessons 01 and 02, on variables and on numbers, reshaped lessons around predicting before running, and reworked how lesson 01 explains assignment.
-- Wrote up my notes on the first two lessons.
-- Made **CI** a lot faster.
-- Added a check that stops a lesson leaning on what a later lesson teaches.
+- Wrote lessons 01 and 02, on variables and on numbers.
+- Done lessons 00 and 01 setup varibles and types.
 
 ## Notes
 
