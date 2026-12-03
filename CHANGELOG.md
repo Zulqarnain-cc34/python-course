@@ -9,6 +9,7 @@ The detailed record lives in the git commit messages — see `git log` when you 
 - Wrote lessons 03 to 09: strings, input and output, conditionals, loops, lists, tuples, and dictionaries.
 - Checked lessons 01 to 07 end to end and fixed what was wrong, including a claim that `input()` hands back a number.
 - Every error message quoted in the course is now checked against what Python really prints.
+- Corrected four claims the tests cannot see, including a loop that said four passes instead of five.
 - The in-page runner takes typed answers, echoes them the way a terminal does, no longer drops a half-finished line, and stops a runaway loop.
 - The rule against a lesson borrowing from a later one now covers all three stages.
 - Dropped the learning log and the per-lesson notes sections.

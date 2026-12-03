@@ -61,7 +61,7 @@ is what a real program gets when there's nothing to read.
 
 ## 4. How each lesson is laid out
 
-Every lesson has the same nine sections, so you always know where to look.
+Every lesson has the same eight sections, so you always know where to look.
 
 | Section | What's in it |
 |---|---|
@@ -89,7 +89,7 @@ That one command does five things:
 1. runs every `python` block on every page,
 2. compares each `# -> value` comment with what the code actually prints,
 3. runs each lesson's `solutions.py`,
-4. checks that every lesson page still has all nine sections, in order,
+4. checks that every lesson page still has all eight sections, in order,
 5. checks that every code fence uses syntax both the site and the test
    runner understand.
 

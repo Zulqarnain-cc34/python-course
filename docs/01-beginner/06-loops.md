@@ -152,7 +152,7 @@ print(total)  # -> 15
 ```
 
 `total = total + number` is lesson 01's trick doing real work: the right side
-is worked out with the current value, and the answer becomes the new one. Four
+is worked out with the current value, and the answer becomes the new one. Five
 times through, and `total` has climbed 0, 1, 3, 6, 10, 15. Note that `print`
 is outside the loop, so it runs once at the end rather than five times.
 
