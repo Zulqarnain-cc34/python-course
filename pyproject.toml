@@ -10,6 +10,7 @@ dependencies = []
 dev = [
     "mkdocs-material[imaging]",
     "mkdocs-git-revision-date-localized-plugin",
+    "mkdocs-redirects",
     "pytest",
     "pytest-markdown-docs",
     "ruff",
