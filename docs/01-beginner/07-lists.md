@@ -50,7 +50,8 @@ Square brackets, commas between the values. You reach into it by position,
 counting from zero, exactly like a string. `len()` works the same too.
 
 The real difference from a string is what happens when you change it. A
-string can't be changed at all, so every string method hands you a new one.
+string can't be changed at all, so a string method leaves the original alone
+and hands back a result.
 A list **can** be changed, so its methods change the list itself and hand
 back nothing. That single difference is behind three of the five mistakes
 below, and it's worth getting straight now rather than later.
@@ -292,8 +293,8 @@ ValueError: list.remove(x): x not in list
 `remove` takes a value rather than a position, and it refuses quietly to
 guess when the value isn't there.
 
-> **Fix:** checking first needs `in`, which is lesson 09. For now, remove
-> what you know you put in.
+> **Fix:** check first. `"Grace" in names` is `True` or `False`, which is
+> exactly what lesson 05's `if` wants.
 
 ## Exercises
 

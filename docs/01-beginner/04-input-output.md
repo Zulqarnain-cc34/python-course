@@ -76,7 +76,7 @@ The same answer, treated two ways.
 ```python
 age = input("How old are you? ")
 
-print(type(age))  # -> <class 'int'>
+print(type(age))  # -> <class 'str'>
 print(int(age) + 1)  # -> e.g. 31
 ```
 
@@ -176,8 +176,8 @@ ValueError: invalid literal for int() with base 10: 'twelve'
 error you get when they type `twelve`, or `12 years`, or press Enter on an
 empty line.
 
-> **Fix:** checking the answer before converting needs lesson 05, so for now,
-> know the error and what causes it.
+> **Fix:** recovering from this properly needs exceptions, which is lesson
+> 15. For now, know the error and what causes it.
 
 ### Mistake 3: nothing to read
 

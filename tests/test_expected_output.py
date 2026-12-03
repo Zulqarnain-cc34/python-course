@@ -129,9 +129,21 @@ def test_expected_output_comments_are_true(example: Example):
 
     printed = run(example.code)
     if len(printed) != len(expectations):
-        pytest.skip(
-            f"{len(expectations)} comment(s) but {len(printed)} line(s) of output"
-        )
+        # An example that asks a question prints the prompt and the stubbed
+        # answer as well, so the counts cannot line up. Skipping outright hid
+        # a comment claiming input() returns an int, on the page whose whole
+        # point is that it returns a str. Every claim still has to appear,
+        # in order, somewhere in the output.
+        remaining = list(printed)
+        for expected in expectations:
+            if expected.lower().startswith(WILDCARD_PREFIXES):
+                continue
+            assert expected in remaining, (
+                f"{example}: the page promises a line {expected!r}, "
+                f"which is not in the output: {printed}"
+            )
+            remaining = remaining[remaining.index(expected) + 1 :]
+        return
 
     pairs = zip(expectations, printed, strict=True)
     for position, (expected, actual) in enumerate(pairs, start=1):
