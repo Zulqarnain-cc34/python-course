@@ -1,4 +1,4 @@
-"""Lesson 09 - Dictionaries: solutions.
+"""Lesson 10 - Dictionaries: solutions.
 
 Run it:
 

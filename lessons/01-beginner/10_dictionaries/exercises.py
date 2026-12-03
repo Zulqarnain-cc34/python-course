@@ -1,4 +1,4 @@
-"""Lesson 09 - Dictionaries: exercises.
+"""Lesson 10 - Dictionaries: exercises.
 
 Run it:
 

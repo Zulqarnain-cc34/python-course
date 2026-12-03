@@ -1,4 +1,4 @@
-"""Lesson 07 - Lists: exercises.
+"""Lesson 08 - Lists: exercises.
 
 Run it:
 

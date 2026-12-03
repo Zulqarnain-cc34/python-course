@@ -38,7 +38,7 @@ No. It changes the list where it stands and hands back `None`.
 
 ## What & why
 
-Lesson 08 finished with a list of pairs, which works and reads well:
+Lesson 09 finished with a list of pairs, which works and reads well:
 
 ```python
 people = [("Ada", 90), ("Alan", 72)]
@@ -303,7 +303,7 @@ print(scores[0])
 KeyError: 0
 ```
 
-Lesson 07 made `[0]` mean *the first one*. Here the brackets hold a key, so `0`
+Lesson 08 made `[0]` mean *the first one*. Here the brackets hold a key, so `0`
 is read as a key you never added — and the error says `KeyError`, not
 `IndexError`, which is the clue.
 

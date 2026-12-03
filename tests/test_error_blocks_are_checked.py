@@ -5,7 +5,7 @@ that immediately follows it, and skips the pair when anything comes between.
 That is the right rule, but it fails silently: the claim simply stops being
 checked and the page looks no different.
 
-Lesson 09 did exactly that. Its list-as-a-key error had a sentence above the
+Lesson 10 did exactly that. Its list-as-a-key error had a sentence above the
 output explaining the two version wordings, so the only claim on the page that
 needed the new per-version check was the one claim not being checked.
 
