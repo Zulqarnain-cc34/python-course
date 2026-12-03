@@ -1,4 +1,4 @@
-# 09 · Dictionaries
+# 10 · Dictionaries
 
 > **In one sentence:** A dictionary looks a value up by a name you chose,
 > instead of by a position you have to remember.
@@ -64,7 +64,7 @@ print(scores["Ada"])  # -> 90
 No loop. Square brackets again, as with a list, but what goes inside is a key
 you chose rather than a position Python handed out.
 
-Three things follow from that, and the third is where lesson 08 pays off:
+Three things follow from that, and the third is where lesson 09 pays off:
 
 - **Keys are unique.** Assign to the same key twice and the second one wins.
 - **A dictionary keeps the order things were added**, so looping over it is
@@ -158,7 +158,7 @@ Keys, not values, and in the order they were added.
 </details>
 
 Most of the time you want both halves, and `.items()` hands you each pair as a
-tuple — so lesson 08's unpacking does the work:
+tuple — so lesson 09's unpacking does the work:
 
 ```python
 scores = {"Ada": 90, "Alan": 72}
@@ -271,7 +271,7 @@ where the two share nothing but the name.
 can change. A key has to stay the same as long as it's in the dictionary,
 otherwise the value filed under it could never be found again.
 
-> **Fix:** a tuple, which is exactly the fixed group lesson 08 built:
+> **Fix:** a tuple, which is exactly the fixed group lesson 09 built:
 > `seats[("Ada", "Alan")] = "front row"`. That is the practical reason tuples
 > exist alongside lists.
 
@@ -312,7 +312,7 @@ is read as a key you never added — and the error says `KeyError`, not
 
 ## Exercises
 
-The two that ask for code also live in `lessons/01-beginner/09_dictionaries/`.
+The two that ask for code also live in `lessons/01-beginner/10_dictionaries/`.
 
 **1. Predict.** What does this print?
 
@@ -434,7 +434,7 @@ Total: 164
 </details>
 
 `sum()` works on `.values()` because they're numbers, the same way it worked
-on a list in lesson 07.
+on a list in lesson 08.
 
 </details>
 
@@ -479,6 +479,6 @@ good sign it's really looking at every character.
 
 ## Next
 
-➡️ Next: **10 · Sets**, where a collection keeps only what's unique and can be
+➡️ Next: **11 · Sets**, where a collection keeps only what's unique and can be
 compared against another. Not written yet. Until then, there's the
 [Stage 1 overview](index.md).

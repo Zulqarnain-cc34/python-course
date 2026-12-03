@@ -2,7 +2,7 @@
 
 Run it:
 
-    uv run python lessons/01-beginner/09_dictionaries/exercises.py
+    uv run python lessons/01-beginner/10_dictionaries/exercises.py
 
 Exercises 1 to 3 on the page are read-and-answer ones, so they are not here.
 These are the two that ask you to write code.

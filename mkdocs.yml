@@ -126,9 +126,9 @@ nav:
       - "04 · Input & output": 01-beginner/04-input-output.md
       - "05 · Booleans & conditionals": 01-beginner/05-conditionals.md
       - "06 · Loops": 01-beginner/06-loops.md
-      - "07 · Lists": 01-beginner/07-lists.md
-      - "08 · Tuples": 01-beginner/08-tuples.md
-      - "09 · Dictionaries": 01-beginner/09-dictionaries.md
+      - "08 · Lists": 01-beginner/08-lists.md
+      - "09 · Tuples": 01-beginner/09-tuples.md
+      - "10 · Dictionaries": 01-beginner/10-dictionaries.md
   - "Stage 2 · Intermediate":
       - 02-intermediate/index.md
   - "Stage 3 · Advanced":

@@ -430,5 +430,7 @@ question asked for a total that includes the number itself.
 
 ## Next
 
-➡️ Next: [07 · Lists](07-lists.md), where many values get to live under one
-name, and a loop finally has something worth walking through.
+➡️ Next: **07 · Functions**, where a piece of work gets a name you can call
+again. Not written yet, so carry on to [08 · Lists](08-lists.md), where many
+values get to live under one name and a loop finally has something worth
+walking through.

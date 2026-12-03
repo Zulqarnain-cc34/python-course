@@ -26,6 +26,6 @@ b = temp
 print(a, b)  # -> second first
 
 # Python's shortcut for the same swap, which makes sense once tuples turn up
-# in lesson 08.
+# in lesson 09.
 a, b = b, a
 print(a, b)  # -> first second
