@@ -354,6 +354,8 @@ first, then the calculation, then the print.
 and your height in metres. Print a sentence using all three. Then print the
 type of each one.
 
+<div class="pc-try">Write your answer on the website, where this box runs it.</div>
+
 <details markdown>
 <summary>Solution</summary>
 
@@ -373,6 +375,8 @@ print(type(height))  # -> <class 'float'>
 
 **5. Extend it.** Swap the values of two variables, so that `a` ends up with
 what `b` had and the other way round. Print them before and after.
+
+<div class="pc-try">Write your answer on the website, where this box runs it.</div>
 
 <details markdown>
 <summary>Solution</summary>
