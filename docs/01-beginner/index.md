@@ -11,7 +11,7 @@ run, read-the-error loop that every later lesson assumes.
 | 00 | [Setup & running Python](00-setup.md) | Run code in the shell and from a `.py` file | Written |
 | 01 | [Variables & types](01-variables.md) | Store a value and know what kind it is | Written |
 | 02 | [Numbers & operators](02-numbers.md) | Do arithmetic, and control rounding and division | Written |
-| 03 | Strings | Build, slice, and format text | Planned |
+| 03 | [Strings](03-strings.md) | Build, slice, and format text | Written |
 | 04 | Input & output | Ask a question and print a clear answer | Planned |
 | 05 | Booleans & conditionals | Make a program choose between paths | Planned |
 | 06 | Loops | Repeat work without repeating yourself | Planned |
