@@ -10,6 +10,12 @@ Lesson 03 nearly shipped one. A nested double quote says "Perhaps you forgot a
 comma?" on 3.12 and "Is this intended to be part of the string?" on 3.14, so
 half the readers would have been told the wrong thing. CI runs both versions,
 which is what makes this test able to say so.
+
+Sometimes neither wording can be dropped: a list used as a dict key is
+"unhashable type: 'list'" on 3.12 and "cannot use 'list' as a dict key
+(unhashable type: 'list')" on 3.14, sharing nothing but the exception name. A
+block may then quote one line per version, and the version running here has to
+match its own.
 """
 
 import re
@@ -42,7 +48,7 @@ class Claim:
     path: Path
     line: int
     code: str
-    expected: str
+    expected: tuple[str, ...]
 
     def __str__(self) -> str:
         return f"{self.path.relative_to(DOCS)}:{self.line}"
@@ -61,15 +67,12 @@ def collect_claims() -> list[Claim]:
             # Only a block that directly follows the code is its output.
             if text[first.end() : second.start()].strip():
                 continue
-            claimed = next(
-                (
-                    line.rstrip()
-                    for line in second.group("body").splitlines()
-                    if EXCEPTION.match(line)
-                ),
-                None,
+            claimed = tuple(
+                line.rstrip()
+                for line in second.group("body").splitlines()
+                if EXCEPTION.match(line)
             )
-            if claimed is None:
+            if not claimed:
                 continue  # the block explains rather than quotes
             claims.append(
                 Claim(
@@ -100,7 +103,7 @@ def test_a_quoted_error_is_the_real_one(claim: Claim):
     # toolchain gives it, so it reaches the error the page is really about.
     # EOFError is the one claim about having no answer at all, so that one
     # gets none.
-    if claim.expected.startswith("EOFError"):
+    if any(wording.startswith("EOFError") for wording in claim.expected):
         feed = {"stdin": subprocess.DEVNULL}
     else:
         feed = {"input": f"{STUB_INPUT}\n" * 10}
@@ -121,20 +124,24 @@ def test_a_quoted_error_is_the_real_one(claim: Claim):
         f"{claim}: the page says this fails with {claim.expected!r}, "
         f"but it ran fine and printed {finished.stdout.strip()!r}"
     )
-    name = EXCEPTION.match(claim.expected).group("name")
+    names = {EXCEPTION.match(wording).group("name") for wording in claim.expected}
     actual = next(
         (
             line.rstrip()
             for line in finished.stderr.splitlines()
-            if line.startswith(name + ":")
+            if any(line.startswith(name + ":") for name in names)
         ),
         None,
     )
     assert actual is not None, (
-        f"{claim}: the page promises a {name}, but Python said:\n{finished.stderr}"
+        f"{claim}: the page promises {' or '.join(sorted(names))}, "
+        f"but Python said:\n{finished.stderr}"
     )
     # A long message is wrapped on the page, so the quoted first line is the
-    # start of the real one rather than all of it.
-    assert actual.startswith(claim.expected), (
-        f"{claim}: the page promises\n  {claim.expected}\nbut Python says\n  {actual}"
+    # start of the real one rather than all of it. A block may also quote one
+    # wording per Python version, and the running one has to match just its own.
+    assert any(actual.startswith(wording) for wording in claim.expected), (
+        f"{claim}: the page promises\n  "
+        + "\n  ".join(claim.expected)
+        + f"\nbut Python says\n  {actual}"
     )
