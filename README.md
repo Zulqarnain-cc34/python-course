@@ -25,12 +25,12 @@ browser. Nothing to install, no account.
   for when something breaks.
 - **CI checks the output, not just the code.** Each `# ->` comment is compared
   with what the example really prints, so a page can't quietly go stale.
-- **You see the confusing parts.** Every lesson has a *My notes* section, and
-  the [learning log](LEARNING_LOG.md) says what clicked and what didn't.
+- **You see the confusing parts.** Every lesson has a *My notes* section
+  saying what clicked and what didn't.
 
 ## Progress
 
-**5 of 33 lessons written.**
+**6 of 33 lessons written.**
 
 <details>
 <summary>The full roadmap</summary>
@@ -42,7 +42,7 @@ browser. Nothing to install, no account.
 - [x] 02 · Numbers & operators
 - [x] 03 · Strings
 - [x] 04 · Input & output
-- [ ] 05 · Booleans & conditionals
+- [x] 05 · Booleans & conditionals
 - [ ] 06 · Loops
 - [ ] 07 · Lists
 - [ ] 08 · Tuples

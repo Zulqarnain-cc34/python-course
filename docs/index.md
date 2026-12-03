@@ -84,10 +84,9 @@ actually hit, quoted exactly as Python prints them, down to the
 of learning to program, so it may as well be taught.
 
 **It's written while it's being learned.** Lessons go up one at a time, each
-with a *My notes* section and an entry in the
-[learning log](https://github.com/Zulqarnain-cc34/python-course/blob/main/LEARNING_LOG.md).
-You get to see which parts were confusing instead of a tidy account that
-pretends none of it was.
+with a *My notes* section saying what clicked and what didn't. You get to see
+which parts were confusing instead of a tidy account that pretends none of it
+was.
 
 ## Finding your way around
 
