@@ -128,6 +128,7 @@ nav:
       - "06 · Loops": 01-beginner/06-loops.md
       - "07 · Lists": 01-beginner/07-lists.md
       - "08 · Tuples": 01-beginner/08-tuples.md
+      - "09 · Dictionaries": 01-beginner/09-dictionaries.md
   - "Stage 2 · Intermediate":
       - 02-intermediate/index.md
   - "Stage 3 · Advanced":
