@@ -6,6 +6,7 @@ These are standing rules for this repo, set by the user across sessions — the 
 
 - **GitHub Flow (one branch, PR-only), not Git Flow** — `main` is the only long-lived branch, no `develop`/`release` branches.
 - **Every change reaches `main` through a branch, a PR, and merge — no exceptions for small changes.** Nothing is pushed straight to `main`, however small; what varies is how changes are grouped into PRs (see the batching rule below). The repo only allows squash-merge (merge-commit and rebase-merge are disabled at the repo level) — one clean commit per PR on `main`, every time, enforced by GitHub itself.
+- **Flow**: `git checkout -b <type>/<name>` off `main` → commit → push → open a PR → wait for the user's go-ahead → `gh pr merge --squash --delete-branch --subject "..." --body "..."` → sync `main`. Always write the subject and body yourself — never accept GitHub's auto-concatenated default; a branch with a real multi-step story deserves a message that keeps it, not one that flattens it.
 - **Batch small related fixes; give bigger, unrelated or risky work its own PR.** This is the batching rule the bullet above points at; it was lost when this file was copied from the dotfiles template, which still has it. Fixes from one topic (one lesson and every fix it turns out to need, or one audit's findings) share a branch and PR named for its main purpose (`fix/audit-lessons-01-07`), one atomic commit per fix, each listed in the squash body, merged when the topic is done; until then it counts as in progress. A squashed batch is one commit on `main`, so a flaky or unconfirmed fix, or anything you'd want to revert alone, gets its own PR.
 - **Two or three consecutive lessons written in one sitting may share one PR.** The rule above sends bigger work to its own PR because you may want to revert one piece alone. That reason doesn't bite for a new lesson: it is one new page plus its own files, nothing already on the site depends on it, and dropping it again is deleting it. Nine PRs for one day of writing is nine merge approvals to type, so prefer the batch unless a lesson needs to be live on its own.
 - **A genuinely in-scope follow-up commit can go straight onto an already-open PR** (a true continuation of what it already describes, such as the example a lesson turned out to need) — update its title and description to match, and note it with a short `gh pr comment`, in the same short, natural voice as a commit message. Unrelated new work always gets its own PR instead.
@@ -50,6 +51,16 @@ These are standing rules for this repo, set by the user across sessions — the 
 - Read the relevant file(s) before proposing or making a change — don't work from memory or assumption.
 - Plan a complex or architectural change before touching anything — think it through, don't start editing mid-thought.
 - Stop and ask when a requirement is genuinely unclear, rather than guessing and building the wrong thing.
+
+## Verification discipline
+
+- Don't assert behavior from a label, comment, or assumption alone — trace the real mechanism or test it, every time.
+- **Test through the real invocation path, not an isolated one.** A test that greps `docs/javascripts/` proves nothing: every bug those files have had was invisible until a browser loaded the page. The runner's output bug was found by probing real Pyodide configurations, after two fixes reasoned from the docs failed.
+- **For a fast-moving dependency, pin the exact version and live-test it.** Pyodide is pinned to 0.28.3 on jsDelivr. Its `batched` callback silently discards a flushed partial line while `write` delivers it, which no amount of reading said.
+- **When checking that a fix is real, stash only the fix.** `git stash` took the new tests with it, so `-k` matched nothing and a green run looked like proof. `git stash push -- <the one file>` showed both tests failing on the old code, which was the actual evidence.
+- **Never suppress stderr on a check you are about to believe.** `>/dev/null` on ruff turned a real `B007` into a bare exit code twice in one session. Run it visibly, read it, then act.
+- **A bug that only appears on the second run needs two runs.** Output leaking from one block into the next could not show up in a single-run test.
+- **Python's own messages differ by version**, so claims about them are checked on 3.12 and 3.14, not just whichever is installed.
 
 ## This repo
 
