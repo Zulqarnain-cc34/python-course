@@ -6,6 +6,8 @@
 
 ## Warm-up
 
+<!-- draws on: 02, 03 -->
+
 Three from the lessons before this one.
 
 **1.** What does `print("3" + "4")` show?

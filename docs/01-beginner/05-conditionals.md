@@ -5,6 +5,8 @@
 
 ## Warm-up
 
+<!-- draws on: 03, 04 -->
+
 Three from the lessons before this one.
 
 **1.** What does `input()` hand back when someone types `30`?

@@ -5,6 +5,8 @@
 
 ## Warm-up
 
+<!-- draws on: 03, 06 -->
+
 Three from the lessons before this one.
 
 **1.** What numbers does `range(1, 4)` give you?

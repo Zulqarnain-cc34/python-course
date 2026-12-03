@@ -6,6 +6,8 @@
 
 ## Warm-up
 
+<!-- draws on: 00 -->
+
 Three from [lesson 00](00-setup.md). Answer them before you look.
 
 **1.** In the shell you type `2 + 3` and see `5`. You put the same line in a

@@ -6,6 +6,8 @@
 
 ## Warm-up
 
+<!-- draws on: 01, 02 -->
+
 Three from the last two lessons.
 
 **1.** What does `10 / 2` print?

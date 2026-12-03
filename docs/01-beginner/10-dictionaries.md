@@ -5,6 +5,8 @@
 
 ## Warm-up
 
+<!-- draws on: 08, 09 -->
+
 Three from the lessons before this one.
 
 **1.** What makes a tuple a tuple?
