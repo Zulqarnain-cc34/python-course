@@ -21,6 +21,8 @@ from pathlib import Path
 
 import pytest
 
+from stub_input import STUB_INPUT
+
 ROOT = Path(__file__).parent.parent
 DOCS = ROOT / "docs"
 FENCE = re.compile(r"^```(?P<info>[^\n]*)\n(?P<body>.*?)^```", re.MULTILINE | re.DOTALL)
@@ -94,6 +96,15 @@ def test_a_quoted_error_is_the_real_one(claim: Claim):
     if relative in UNREPRODUCIBLE:
         pytest.skip(UNREPRODUCIBLE[relative])
 
+    # An example that asks a question gets the same answer the rest of the
+    # toolchain gives it, so it reaches the error the page is really about.
+    # EOFError is the one claim about having no answer at all, so that one
+    # gets none.
+    if claim.expected.startswith("EOFError"):
+        feed = {"stdin": subprocess.DEVNULL}
+    else:
+        feed = {"input": f"{STUB_INPUT}\n" * 10}
+
     with tempfile.TemporaryDirectory() as workspace:
         script = Path(workspace) / "example.py"
         script.write_text(claim.code)
@@ -103,6 +114,7 @@ def test_a_quoted_error_is_the_real_one(claim: Claim):
             text=True,
             cwd=workspace,
             timeout=60,
+            **feed,
         )
 
     assert finished.returncode != 0, (
