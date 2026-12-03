@@ -38,7 +38,7 @@ how you learn to read an error rather than fear it.
 
     Write a program that asks a question and reacts to the answer.
 
-    1 of 12 lessons written.
+    10 of 12 lessons written.
 
     [Open Stage 1](01-beginner/index.md)
 
