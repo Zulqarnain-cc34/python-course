@@ -354,7 +354,9 @@ count, `float` for money, and `:.2f` so 4.5 prints as `4.50`.
 Yours to write. What clicked, what didn't, what you'd tell yourself.
 -->
 
-- *(to be written)*
+- I kept expecting `input()` to notice that I had typed a number. It does not
+  know anything about what I typed. It hands back the line as text, so the
+  converting is my job, not its.
 
 ## Recap
 
@@ -370,6 +372,5 @@ Yours to write. What clicked, what didn't, what you'd tell yourself.
 
 ## Next
 
-➡️ Next: **05 · Booleans & conditionals**, where a program starts making
-choices instead of doing the same thing every time. Not written yet. Until
-then, there's the [Stage 1 overview](index.md).
+➡️ Next: [05 · Booleans & conditionals](05-conditionals.md), where a program
+starts making choices instead of doing the same thing every time.
