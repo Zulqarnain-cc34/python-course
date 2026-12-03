@@ -68,7 +68,7 @@ EXERCISE = re.compile(r"^\*\*(\d+)\. ", re.M)
 def test_exercises_are_numbered_in_sequence(page: Path):
     """A rewrite once left two exercises numbered 5, which nobody noticed."""
     text = page.read_text()
-    section = text[text.index("## Exercises") : text.index("## My notes")]
+    section = text[text.index("## Exercises") : text.index("## Recap")]
     numbers = [int(n) for n in EXERCISE.findall(section)]
     assert numbers == list(range(1, len(numbers) + 1)), (
         f"{page.relative_to(ROOT)}: exercises are numbered {numbers}"

@@ -371,14 +371,6 @@ because the ladder stops at the first test that passes.
 
 </details>
 
-## My notes
-
-<!--
-Yours to write. What clicked, what didn't, what you'd tell yourself.
--->
-
-- *(to be written)*
-
 ## Recap
 
 - A comparison is an expression that produces `True` or `False`, and you can

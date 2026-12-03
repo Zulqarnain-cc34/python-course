@@ -7,7 +7,6 @@ LESSON_HEADINGS = (
     "## Worked examples",
     "## Common mistakes",
     "## Exercises",
-    "## My notes",
     "## Recap",
     "## Next",
 )
@@ -18,7 +17,6 @@ PROJECT_HEADINGS = (
     "## Plan",
     "## Code walkthrough",
     "## Try extending it",
-    "## My notes",
 )
 
 

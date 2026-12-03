@@ -71,7 +71,6 @@ Every lesson has the same nine sections, so you always know where to look.
 | **Worked examples** | Runnable examples, each commented with its output |
 | **Common mistakes** | The bugs people actually hit, and how to spot them |
 | **Exercises** | Practice, from easy to harder, with hidden solutions |
-| **My notes** | The author's own takeaways from learning this |
 | **Recap** | A short cheat sheet for revision |
 | **Next** | Where to go next |
 

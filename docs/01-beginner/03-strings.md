@@ -430,16 +430,6 @@ each side.
 
 </details>
 
-## My notes
-
-<!--
-Yours to write. What clicked, what didn't, what you'd tell yourself.
--->
-
-- `name.upper()` leaving `name` alone made sense once I read a method as a
-  question rather than an order. It asks what the uppercase version would be.
-  If I want to keep the answer, I have to point a name at it.
-
 ## Recap
 
 - A string is text in quotes. Either quote works, and `len()` counts the

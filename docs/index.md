@@ -83,10 +83,8 @@ actually hit, quoted exactly as Python prints them, down to the
 `Did you mean:` guesses that send you the wrong way. Reading an error is half
 of learning to program, so it may as well be taught.
 
-**It's written while it's being learned.** Lessons go up one at a time, each
-with a *My notes* section saying what clicked and what didn't. You get to see
-which parts were confusing instead of a tidy account that pretends none of it
-was.
+**It's written while it's being learned.** Lessons go up one at a time, as
+the author reaches them, rather than generated in a batch up front.
 
 ## Finding your way around
 

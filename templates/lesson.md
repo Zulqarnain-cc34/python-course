@@ -140,13 +140,6 @@ lessons/0X-stage/NN_slug/exercises.py so readers can run them in an editor.
 
 </details>
 
-## My notes
-
-<!--
-Written by me, in my own words: what clicked, what confused me,
-what I'd tell myself if I had to learn this again.
--->
-
 ## Recap
 
 <!-- 3–5 bullet points: the cheat sheet to revise from. -->

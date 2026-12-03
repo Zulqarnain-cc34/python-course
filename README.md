@@ -25,8 +25,6 @@ browser. Nothing to install, no account.
   for when something breaks.
 - **CI checks the output, not just the code.** Each `# ->` comment is compared
   with what the example really prints, so a page can't quietly go stale.
-- **You see the confusing parts.** Every lesson has a *My notes* section
-  saying what clicked and what didn't.
 
 ## Progress
 

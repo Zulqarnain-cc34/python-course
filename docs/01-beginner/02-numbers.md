@@ -330,22 +330,6 @@ work and `//` reading off the answer.
 
 </details>
 
-## My notes
-
-<!--
-Yours to write. What clicked, what didn't, what you'd tell yourself.
--->
-
-- The thing I got stuck on was not the operators, it was the difference
-  between typing into the shell and running a file. The shell answers every
-  line you type. A file runs the whole thing and only shows what you print.
-- `//` and `%` make sense as a pair rather than two separate operators. One
-  is how many fit, the other is what is left over.
-- `0.1 + 0.2` not being `0.3` is the one to remember. Nothing is broken,
-  that is just what you get when a decimal has to be stored in binary.
-- `/` always hands back a float, even when it divides evenly. `10 / 2` is
-  `5.0` and not `5`.
-
 ## Recap
 
 - `/` divides and always gives a float. `//` gives the whole part, `%` gives

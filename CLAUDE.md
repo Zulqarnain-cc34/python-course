@@ -51,7 +51,7 @@ These are standing rules for this repo, set by the user across sessions — the 
 
 - **Read `planning/` before changing how the course works.** The design and
   its reversals live there; `planning/2026-12-01-repo-design.md` is the spec.
-- **Lesson pages follow the nine headings in `templates/lesson.md`, in order**
+- **Lesson pages follow the eight headings in `templates/lesson.md`, in order**
   — a test enforces it. Project pages follow `templates/project.md`.
 - **Fence a non-running example as ```{.python notest}`, never ```python notest`.**
   The second is accepted by the test runner but rejected by Superfences, which

@@ -393,16 +393,6 @@ this, `a, b = b, a`, which makes sense once tuples turn up in lesson 08.
 
 </details>
 
-## My notes
-
-<!--
-Yours to write. What clicked, what didn't, what you'd tell yourself.
--->
-
-- The way I would put it to myself: the left side of `=` has to be something
-  you can point at a value. A name can be pointed somewhere, a value is
-  already itself.
-
 ## Recap
 
 - `name = value` sticks a name on a value. It runs right to left, and it's an
