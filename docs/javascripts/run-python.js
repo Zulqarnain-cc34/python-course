@@ -69,6 +69,19 @@ class __PcRepl:
         return "done"
 
 
+def __pc_input(prompt=""):
+    """Echo what was fed in.
+
+    A terminal shows your typing because the terminal echoes it, not because
+    Python prints it. Reading from a textarea skips that, so the prompt would
+    run into whatever the next print wrote. Writing the line back makes the
+    output read like the session the reader would have had.
+    """
+    line = input(prompt)
+    sys.stdout.write(line + "\\n")
+    return line
+
+
 def __pc_run(src):
     # Let tracebacks show the offending line and its carets, the way they
     # do for a real file.
@@ -79,7 +92,7 @@ def __pc_run(src):
         sys.stderr.write("".join(traceback.format_exception_only(*sys.exc_info()[:2])))
         return
     try:
-        exec(code, {"__name__": "__main__"})
+        exec(code, {"__name__": "__main__", "input": __pc_input})
     except SystemExit:
         pass
     except BaseException:
@@ -116,6 +129,18 @@ def __pc_run(src):
   }
 
   const READS_INPUT = /\binput\s*\(/;
+
+  function stdinField() {
+    const label = document.createElement("label");
+    label.className = "pc-run__stdin-label";
+    label.textContent = "What you would type, one line per input():";
+    const box = document.createElement("textarea");
+    box.className = "pc-run__stdin";
+    box.rows = 2;
+    box.spellcheck = false;
+    label.append(box);
+    return label;
+  }
 
   function sourceOf(block) {
     const editor = block.querySelector(".pc-run__editor");
@@ -236,18 +261,7 @@ def __pc_run(src):
     editButton.dataset.mode = "edit";
     editButton.title = "Change the code, then run it";
 
-    let stdinBox = null;
-    if (READS_INPUT.test(sourceOf(block))) {
-      const label = document.createElement("label");
-      label.className = "pc-run__stdin-label";
-      label.textContent = "What you would type, one line per input():";
-      stdinBox = document.createElement("textarea");
-      stdinBox.className = "pc-run__stdin";
-      stdinBox.rows = 2;
-      stdinBox.spellcheck = false;
-      label.append(stdinBox);
-      block.append(label);
-    }
+    if (READS_INPUT.test(sourceOf(block))) block.append(stdinField());
 
     const output = document.createElement("pre");
     output.className = "pc-run__output";
@@ -430,6 +444,18 @@ def __pc_run(src):
     editor.addEventListener("input", fit);
     fit();
 
+    const output = document.createElement("pre");
+    output.className = "pc-run__output";
+    output.hidden = true;
+    output.setAttribute("aria-live", "polite");
+
+    // The box cannot be decided when the page loads, the way a fixed
+    // example's can: it depends on what the reader types.
+    editor.addEventListener("input", () => {
+      if (host.querySelector(".pc-run__stdin")) return;
+      if (READS_INPUT.test(editor.value)) host.insertBefore(stdinField(), output);
+    });
+
     const bar = document.createElement("div");
     bar.className = "pc-run";
     const runButton = document.createElement("button");
@@ -441,11 +467,6 @@ def __pc_run(src):
     clearButton.type = "button";
     clearButton.className = "pc-run__button pc-run__button--quiet";
     clearButton.textContent = "Clear";
-
-    const output = document.createElement("pre");
-    output.className = "pc-run__output";
-    output.hidden = true;
-    output.setAttribute("aria-live", "polite");
 
     runButton.addEventListener("click", () => run(host, output, runButton));
     clearButton.addEventListener("click", () => {
