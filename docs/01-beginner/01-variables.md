@@ -393,7 +393,7 @@ print(a, b)  # -> second first
 ```
 
 A third name holds one value while the other moves. Python has a shortcut for
-this, `a, b = b, a`, which makes sense once tuples turn up in lesson 08.
+this, `a, b = b, a`, which makes sense once tuples turn up in lesson 09.
 
 </details>
 

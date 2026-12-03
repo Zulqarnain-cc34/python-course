@@ -23,13 +23,13 @@ TAUGHT_IN = {
     "a comparison": (5, re.compile(r"[=!<>]=")),
     "if": (5, re.compile(r"^\s*(?:if|elif|else)\b", re.M)),
     "a loop": (6, re.compile(r"^\s*(?:for|while)\b", re.M)),
-    "a list": (7, re.compile(r"=\s*\[")),
-    "a dict": (9, re.compile(r"=\s*\{")),
-    "def": (11, re.compile(r"^\s*def\b", re.M)),
+    "a list": (8, re.compile(r"=\s*\[")),
+    "a dict": (10, re.compile(r"=\s*\{")),
+    "def": (7, re.compile(r"^\s*def\b", re.M)),
     # Everything below is taught after stage 1. Without them the rule only
     # guarded the lessons that were already written, and lesson 14 could not
     # have been written at all without reaching for `with` from lesson 25.
-    "a set literal": (10, re.compile(r"=\s*\{[^:}\n]+\}")),
+    "a set literal": (11, re.compile(r"=\s*\{[^:}\n]+\}")),
     "import": (13, re.compile(r"^\s*(?:import|from)\s+\w", re.M)),
     "try": (15, re.compile(r"^\s*try\s*:", re.M)),
     "a comprehension": (

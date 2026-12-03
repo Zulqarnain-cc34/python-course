@@ -1,8 +1,8 @@
-"""Lesson 07 - Lists: solutions.
+"""Lesson 08 - Lists: solutions.
 
 Run it:
 
-    uv run python lessons/01-beginner/07_lists/solutions.py
+    uv run python lessons/01-beginner/08_lists/solutions.py
 
 It asks three questions, so type a word for each one.
 """

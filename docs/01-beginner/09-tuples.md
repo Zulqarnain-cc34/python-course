@@ -1,4 +1,4 @@
-# 08 · Tuples
+# 09 · Tuples
 
 > **In one sentence:** A tuple is a handful of values that belong together
 > and can't be changed afterwards, which is exactly what you want for things
@@ -308,7 +308,7 @@ did. One of those values happens to be a list, and the list changed.
 
 ## Exercises
 
-The two that ask for code also live in `lessons/01-beginner/08_tuples/`.
+The two that ask for code also live in `lessons/01-beginner/09_tuples/`.
 
 **1. Predict.** What does this print?
 
@@ -445,7 +445,7 @@ Total: 250
 
 </details>
 
-The accumulator from lesson 06, with lesson 07's list holding this lesson's
+The accumulator from lesson 06, with lesson 08's list holding this lesson's
 tuples.
 
 </details>
@@ -466,5 +466,5 @@ tuples.
 
 ## Next
 
-➡️ Next: [09 · Dictionaries](09-dictionaries.md), where a value is looked up by
+➡️ Next: [10 · Dictionaries](10-dictionaries.md), where a value is looked up by
 name instead of by position.

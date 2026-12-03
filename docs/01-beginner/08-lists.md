@@ -1,4 +1,4 @@
-# 07 · Lists
+# 08 · Lists
 
 > **In one sentence:** A list holds many values in order under one name, and
 > unlike a string it can be changed without making a new one.
@@ -298,7 +298,7 @@ guess when the value isn't there.
 
 ## Exercises
 
-The two that ask for code also live in `lessons/01-beginner/07_lists/`.
+The two that ask for code also live in `lessons/01-beginner/08_lists/`.
 
 **1. Predict.** What does this print?
 
@@ -446,5 +446,5 @@ the loop counts from zero.
 
 ## Next
 
-➡️ Next: [08 · Tuples](08-tuples.md), where a handful of values travel
+➡️ Next: [09 · Tuples](09-tuples.md), where a handful of values travel
 together and can't be changed afterwards.

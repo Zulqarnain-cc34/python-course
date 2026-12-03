@@ -1,8 +1,8 @@
-"""Lesson 08 - Tuples: solutions.
+"""Lesson 09 - Tuples: solutions.
 
 Run it:
 
-    uv run python lessons/01-beginner/08_tuples/solutions.py
+    uv run python lessons/01-beginner/09_tuples/solutions.py
 """
 
 # 4. Write it.

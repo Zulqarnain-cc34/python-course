@@ -1,8 +1,8 @@
-"""Lesson 09 - Dictionaries: solutions.
+"""Lesson 10 - Dictionaries: solutions.
 
 Run it:
 
-    uv run python lessons/01-beginner/09_dictionaries/solutions.py
+    uv run python lessons/01-beginner/10_dictionaries/solutions.py
 """
 
 # 4. Write it.

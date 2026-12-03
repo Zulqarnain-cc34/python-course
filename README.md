@@ -42,11 +42,11 @@ browser. Nothing to install, no account.
 - [x] 04 · Input & output
 - [x] 05 · Booleans & conditionals
 - [x] 06 · Loops
-- [x] 07 · Lists
-- [x] 08 · Tuples
-- [x] 09 · Dictionaries
-- [ ] 10 · Sets
-- [ ] 11 · Functions
+- [ ] 07 · Functions
+- [x] 08 · Lists
+- [x] 09 · Tuples
+- [x] 10 · Dictionaries
+- [ ] 11 · Sets
 - [ ] 🛠️ Project: CLI to-do list / number-guessing game
 
 ### Stage 2 · Intermediate
