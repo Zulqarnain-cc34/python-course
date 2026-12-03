@@ -28,7 +28,7 @@ browser. Nothing to install, no account.
 
 ## Progress
 
-**9 of 33 lessons written.**
+**10 of 33 lessons written.**
 
 <details>
 <summary>The full roadmap</summary>
@@ -44,7 +44,7 @@ browser. Nothing to install, no account.
 - [x] 06 · Loops
 - [x] 07 · Lists
 - [x] 08 · Tuples
-- [ ] 09 · Dictionaries
+- [x] 09 · Dictionaries
 - [ ] 10 · Sets
 - [ ] 11 · Functions
 - [ ] 🛠️ Project: CLI to-do list / number-guessing game

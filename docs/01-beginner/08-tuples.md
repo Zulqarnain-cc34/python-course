@@ -466,6 +466,5 @@ tuples.
 
 ## Next
 
-➡️ Next: **09 · Dictionaries**, where a value is looked up by name instead of
-by position. Not written yet. Until then, there's the
-[Stage 1 overview](index.md).
+➡️ Next: [09 · Dictionaries](09-dictionaries.md), where a value is looked up by
+name instead of by position.
