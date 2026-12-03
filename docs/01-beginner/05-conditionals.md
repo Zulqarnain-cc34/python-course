@@ -385,6 +385,5 @@ because the ladder stops at the first test that passes.
 
 ## Next
 
-➡️ Next: **06 · Loops**, where a program repeats work without you writing it
-out twice. Not written yet. Until then, there's the
-[Stage 1 overview](index.md).
+➡️ Next: [06 · Loops](06-loops.md), where a program repeats work without you
+writing it out twice.
