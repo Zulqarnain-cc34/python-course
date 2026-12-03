@@ -418,5 +418,5 @@ Yours to write. What clicked, what didn't, what you'd tell yourself.
 
 ## Next
 
-➡️ Next: **02 · Numbers & operators**, doing arithmetic without the surprises.
-Not written yet. Until then, there's the [Stage 1 overview](index.md).
+➡️ Next: [02 · Numbers & operators](02-numbers.md), doing arithmetic
+without the surprises.

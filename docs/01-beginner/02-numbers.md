@@ -359,5 +359,5 @@ Yours to write. What clicked, what didn't, what you'd tell yourself.
 
 ## Next
 
-➡️ Next: **03 · Strings**, where text stops being something you only print.
-Not written yet. Until then, there's the [Stage 1 overview](index.md).
+➡️ Next: [03 · Strings](03-strings.md), where text stops being something
+you only print.
