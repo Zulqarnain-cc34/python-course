@@ -398,5 +398,5 @@ A draft from the session this lesson was written in. Replace it with your own.
 
 ## Next
 
-➡️ Next: **01 · Variables & types**, naming values so you can use them again.
-Not written yet. Until then, there's the [Stage 1 overview](index.md).
+➡️ Next: [01 · Variables & types](01-variables.md), naming values so you
+can use them again.
