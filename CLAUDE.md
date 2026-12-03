@@ -52,16 +52,6 @@ These are standing rules for this repo, set by the user across sessions — the 
 - Plan a complex or architectural change before touching anything — think it through, don't start editing mid-thought.
 - Stop and ask when a requirement is genuinely unclear, rather than guessing and building the wrong thing.
 
-## Verification discipline
-
-- Don't assert behavior from a label, comment, or assumption alone — trace the real mechanism or test it, every time.
-- **Test through the real invocation path, not an isolated one.** A test that greps `docs/javascripts/` proves nothing: every bug those files have had was invisible until a browser loaded the page. The runner's output bug was found by probing real Pyodide configurations, after two fixes reasoned from the docs failed.
-- **For a fast-moving dependency, pin the exact version and live-test it.** Pyodide is pinned to 0.28.3 on jsDelivr. Its `batched` callback silently discards a flushed partial line while `write` delivers it, which no amount of reading said.
-- **When checking that a fix is real, stash only the fix.** `git stash` took the new tests with it, so `-k` matched nothing and a green run looked like proof. `git stash push -- <the one file>` showed both tests failing on the old code, which was the actual evidence.
-- **Never suppress stderr on a check you are about to believe.** `>/dev/null` on ruff turned a real `B007` into a bare exit code twice in one session. Run it visibly, read it, then act.
-- **A bug that only appears on the second run needs two runs.** Output leaking from one block into the next could not show up in a single-run test.
-- **Python's own messages differ by version**, so claims about them are checked on 3.12 and 3.14, not just whichever is installed.
-
 ## This repo
 
 - **Read `planning/` before changing how the course works.** The design and
