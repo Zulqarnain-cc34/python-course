@@ -452,6 +452,5 @@ Yours to write. What clicked, what didn't, what you'd tell yourself.
 
 ## Next
 
-➡️ Next: **04 · Input & output**, where the text comes from the person
-running the program. Not written yet. Until then, there's the
-[Stage 1 overview](index.md).
+➡️ Next: [04 · Input & output](04-input-output.md), where the text comes
+from the person running the program.
