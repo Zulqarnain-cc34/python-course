@@ -337,3 +337,14 @@ def test_run_hands_keyboard_focus_back(lesson):
         "data-state", "status", timeout=READY
     )
     assert "pc-run__button" in lesson.evaluate("() => document.activeElement.className")
+
+
+def test_an_editor_does_not_let_a_phone_rewrite_the_code(lesson):
+    """On iOS a textarea capitalises sentences and curls quotes by default.
+
+    A reader's first print("hi") came back as Print("hi") with smart quotes,
+    and the course appeared to blame them for an error it had caused.
+    """
+    area = lesson.locator(".pc-try").first.locator("textarea.pc-run__editor")
+    assert area.get_attribute("autocapitalize") == "off"
+    assert area.get_attribute("autocorrect") == "off"

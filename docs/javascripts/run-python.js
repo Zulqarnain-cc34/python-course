@@ -203,6 +203,17 @@ def __pc_exec(src):
 
   const READS_INPUT = /\binput\s*\(/;
 
+  /*
+   * On iOS these default to on inside a textarea, so a reader's first
+   * print("hi") comes back as Print("hi") with curled quotes, and the
+   * course appears to blame them for an error it caused.
+   */
+  function guardTyping(field) {
+    field.autocapitalize = "off";
+    field.setAttribute("autocorrect", "off");
+    field.setAttribute("autocomplete", "off");
+  }
+
   function stdinField() {
     const label = document.createElement("label");
     label.className = "pc-run__stdin-label";
@@ -211,6 +222,7 @@ def __pc_exec(src):
     box.className = "pc-run__stdin";
     box.rows = 2;
     box.spellcheck = false;
+    guardTyping(box);
     label.append(box);
     return label;
   }
@@ -318,6 +330,7 @@ def __pc_exec(src):
     const editor = document.createElement("textarea");
     editor.className = "pc-run__editor";
     editor.spellcheck = false;
+    guardTyping(editor);
     editor.setAttribute("aria-label", "Editable copy of this example");
     editor.value = sourceOf(block);
     editor.rows = editor.value.split("\n").length;
@@ -533,6 +546,7 @@ def __pc_exec(src):
     const editor = document.createElement("textarea");
     editor.className = "pc-run__editor";
     editor.spellcheck = false;
+    guardTyping(editor);
     editor.setAttribute("aria-label", "Write your answer here");
     editor.placeholder = 'print("your answer here")';
 
