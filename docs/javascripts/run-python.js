@@ -232,7 +232,9 @@ def __pc_exec(src):
     if (editor) return editor.value;
     const lines = block.querySelectorAll('code span[id^="__span"]');
     if (lines.length) {
-      return Array.from(lines, (line) => line.textContent.replace(/\n$/, "")).join("\n");
+      return Array.from(lines, (line) =>
+        line.textContent.replace(/\n$/, "")
+      ).join("\n");
     }
     return block.querySelector("code").textContent;
   }
@@ -306,9 +308,16 @@ def __pc_exec(src):
       const printed = [];
       try {
         const stdinBox = block.querySelector(".pc-run__stdin");
-        await execute(python, sourceOf(block), printed, stdinBox ? stdinBox.value : "");
+        await execute(
+          python,
+          sourceOf(block),
+          printed,
+          stdinBox ? stdinBox.value : ""
+        );
         const text = printed.join("").trimEnd();
-        output.dataset.state = /^(Traceback|Stopped:|  File "<example>")/m.test(text)
+        output.dataset.state = /^(Traceback|Stopped:|  File "<example>")/m.test(
+          text
+        )
           ? "error"
           : "output";
         output.textContent = text || "(the code ran, and printed nothing)";
@@ -385,7 +394,25 @@ def __pc_exec(src):
     });
 
     bar.append(runButton, editButton);
-    block.append(bar, output);
+
+    // Only where the page already writes down what the block prints.
+    const panel = hasWrittenAnswer(block) ? buildPredict(block, output) : null;
+    if (panel) {
+      const predictButton = document.createElement("button");
+      predictButton.type = "button";
+      predictButton.className = "pc-run__button pc-run__button--quiet";
+      predictButton.textContent = "Predict";
+      predictButton.title = "Say what it prints before you run it";
+      predictButton.addEventListener("click", () => {
+        panel.hidden = !panel.hidden;
+        if (!panel.hidden) panel.querySelector("textarea").focus();
+      });
+      bar.append(predictButton);
+    }
+
+    block.append(bar);
+    if (panel) block.append(panel);
+    block.append(output);
   }
 
   async function consoleSubmit(line, write) {
@@ -556,62 +583,132 @@ def __pc_exec(src):
     return !READS_INPUT.test(solution) && !VARIES.test(solution);
   }
 
-  function check(host, output, verdict, button, solution) {
+  // check() and the prediction box both need the same dance: join the queue,
+  // start Python, hand trouble to the right place, and give the button back.
+  function queued(button, say, work) {
     const hadFocus = document.activeElement === button;
     const release = () => {
       button.disabled = false;
       if (hadFocus) button.focus();
     };
     button.disabled = true;
-    verdict.hidden = false;
-    verdict.dataset.state = "status";
-    verdict.textContent = "Checking\u2026";
-
     queue = queue.then(async () => {
       let python;
       try {
-        python = await startPython((text) => {
-          verdict.dataset.state = "status";
-          verdict.textContent = text;
-        });
+        // Loading progress is a status, not a verdict. Saying it the other
+        // way round made "Starting Python" read as a wrong answer.
+        python = await startPython((text) => say(text, "status"));
       } catch (error) {
-        verdict.dataset.state = "differs";
-        verdict.textContent = `Could not start Python: ${error.message}`;
+        say(`Could not start Python: ${error.message}`, "differs");
         release();
         return;
       }
-
-      // Each run gets its own globals, so the reader's names cannot leak into
-      // the solution and quietly make a wrong answer pass.
-      const theirs = [];
-      const wanted = [];
       try {
-        await execute(python, sourceOf(host), theirs, "");
-        await execute(python, solution, wanted, "");
+        await work(python);
       } catch (error) {
-        verdict.dataset.state = "differs";
-        verdict.textContent = `Could not check that: ${error.message}`;
+        say(`Could not run that: ${error.message}`, "differs");
+      } finally {
         release();
-        return;
       }
+    });
+    return queue;
+  }
 
-      const got = theirs.join("").trimEnd();
-      const want = wanted.join("").trimEnd();
+  async function printedBy(python, source) {
+    const printed = [];
+    await execute(python, source, printed, "");
+    return printed.join("").trimEnd();
+  }
+
+  // A reader who commits to an answer before running the code remembers what
+  // happened; one who presses Run and nods does not.
+  function hasWrittenAnswer(block) {
+    const details = block.nextElementSibling;
+    if (!details || details.tagName !== "DETAILS") return false;
+    return Boolean(details.querySelector("div.language-text.highlight"));
+  }
+
+  // A prediction typed by hand should not fail on a trailing space.
+  function tidy(text) {
+    return text.replace(/[ \t]+$/gm, "").replace(/\n+$/, "");
+  }
+
+  function check(host, output, verdict, button, solution) {
+    const say = (text, state) => {
+      verdict.hidden = false;
+      verdict.dataset.state = state;
+      verdict.textContent = text;
+    };
+    say("Checking\u2026", "status");
+
+    return queued(button, say, async (python) => {
+      // Each run gets its own globals, so a name left behind by the reader
+      // cannot leak into the solution and make a wrong answer pass.
+      const got = await printedBy(python, sourceOf(host));
+      const want = await printedBy(python, solution);
       output.hidden = false;
-      output.dataset.state = /^(Traceback|Stopped:|  File "<example>")/m.test(got)
+      output.dataset.state = /^(Traceback|Stopped:|  File "<example>")/m.test(
+        got
+      )
         ? "error"
         : "output";
       output.textContent = got || "(the code ran, and printed nothing)";
-      if (got === want) {
-        verdict.dataset.state = "match";
-        verdict.textContent = "That prints what the solution prints.";
-      } else {
-        verdict.dataset.state = "differs";
-        verdict.textContent = `Not there yet. The solution prints:\n${want}`;
-      }
-      release();
+      if (got === want) say("That prints what the solution prints.", "match");
+      else say(`Not there yet. The solution prints:\n${want}`, "differs");
     });
-    return queue;
+  }
+
+  function buildPredict(block, output) {
+    const panel = document.createElement("div");
+    panel.className = "pc-predict";
+    panel.hidden = true;
+
+    const field = document.createElement("textarea");
+    field.className = "pc-predict__field";
+    field.rows = 3;
+    field.spellcheck = false;
+    guardTyping(field);
+    field.setAttribute("aria-label", "What do you think this prints?");
+    field.placeholder = "What do you think it prints?";
+
+    const verdict = document.createElement("p");
+    verdict.className = "pc-run__verdict";
+    verdict.hidden = true;
+    verdict.setAttribute("aria-live", "polite");
+
+    const compare = document.createElement("button");
+    compare.type = "button";
+    compare.className = "pc-run__button";
+    compare.textContent = "Compare";
+
+    const say = (text, state) => {
+      verdict.hidden = false;
+      verdict.dataset.state = state;
+      verdict.textContent = text;
+    };
+
+    compare.addEventListener("click", () => {
+      if (!field.value.trim()) {
+        say("Write what you think it prints first.", "differs");
+        field.focus();
+        return;
+      }
+      say("Running it\u2026", "status");
+      queued(compare, say, async (python) => {
+        const real = await printedBy(python, sourceOf(block));
+        output.hidden = false;
+        output.dataset.state = "output";
+        output.textContent = real || "(the code ran, and printed nothing)";
+        if (tidy(field.value) === tidy(real)) {
+          say("That is exactly what it prints.", "match");
+        } else {
+          say("Not quite. What it really prints is above.", "differs");
+        }
+      });
+    });
+
+    panel.append(field, compare, verdict);
+    return panel;
   }
 
   function buildTry(host) {
@@ -644,7 +741,8 @@ def __pc_exec(src):
     // example's can: it depends on what the reader types.
     editor.addEventListener("input", () => {
       if (host.querySelector(".pc-run__stdin")) return;
-      if (READS_INPUT.test(editor.value)) host.insertBefore(stdinField(), output);
+      if (READS_INPUT.test(editor.value))
+        host.insertBefore(stdinField(), output);
     });
 
     const bar = document.createElement("div");
@@ -671,7 +769,7 @@ def __pc_exec(src):
     checkButton.textContent = "Check";
     checkButton.title = "Compare what this prints with the solution";
     checkButton.addEventListener("click", () =>
-      check(host, output, verdict, checkButton, solution),
+      check(host, output, verdict, checkButton, solution)
     );
 
     runButton.addEventListener("click", () => {
@@ -695,9 +793,7 @@ def __pc_exec(src):
   }
 
   function enhanceAll() {
-    document
-      .querySelectorAll("div.language-python.highlight")
-      .forEach(enhance);
+    document.querySelectorAll("div.language-python.highlight").forEach(enhance);
     document.querySelectorAll("div.pc-console").forEach(buildConsole);
     document.querySelectorAll("div.pc-try").forEach(buildTry);
   }
