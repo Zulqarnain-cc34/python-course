@@ -4,13 +4,15 @@ Notable changes to this repo, one entry per day — a simpler, human variant of 
 The detailed record lives in the git commit messages — see `git log` when you need that.
 
 
-## [2026-12-03] — Strings, input and output
+## [2026-12-03] — Strings, input and conditionals
 
 - Wrote lesson 03 on strings: building text, cutting pieces out of it, and why a string never changes.
 - Fixed the next-lesson links, which told readers the next lesson was not written when it was.
 - Wrote lesson 04, on asking a question and printing a clear answer.
 - Every error message quoted in the course is now checked against what Python really prints.
 - The in-page runner takes typed answers now, and echoes them the way a terminal does.
+- Wrote lesson 05, on making a program choose between paths.
+- Dropped the learning log, since each lesson's notes cover the same ground.
 
 ## [2026-12-02] — Started the python course
 
