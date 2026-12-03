@@ -8,6 +8,7 @@ The detailed record lives in the git commit messages — see `git log` when you 
 
 - Wrote lesson 03 on strings: building text, cutting pieces out of it, and why a string never changes.
 - Fixed the next-lesson links, which told readers the next lesson was not written when it was.
+- Every error message quoted in the course is now checked against what Python really prints.
 
 ## [2026-12-02] — Started the python course
 
