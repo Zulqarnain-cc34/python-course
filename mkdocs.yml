@@ -125,6 +125,7 @@ nav:
       - "03 · Strings": 01-beginner/03-strings.md
       - "04 · Input & output": 01-beginner/04-input-output.md
       - "05 · Booleans & conditionals": 01-beginner/05-conditionals.md
+      - "06 · Loops": 01-beginner/06-loops.md
   - "Stage 2 · Intermediate":
       - 02-intermediate/index.md
   - "Stage 3 · Advanced":
