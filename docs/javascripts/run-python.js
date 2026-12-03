@@ -30,7 +30,46 @@
    * formatted the way Python formats it, without this wrapper's own frame.
    */
   const BOOTSTRAP = `
-import linecache, sys, traceback
+import linecache, sys, time, traceback
+
+class _PcStopped(BaseException):
+    """Raised by the deadline guard.
+
+    Deliberately not an Exception, so a learner's own "except Exception"
+    cannot swallow the one thing keeping their tab alive.
+    """
+
+
+_PC_STOPPED = (
+    "Stopped: this was still running after 5 seconds.\\n"
+    "If it has a loop, check that something inside it changes the condition.\\n"
+)
+
+
+def _pc_guard(budget=5.0):
+    """A wall-clock deadline for a runaway loop.
+
+    Pyodide runs on the page's own thread, so a loop that never ends takes
+    the whole tab with it and the reader loses everything they have typed.
+    setInterruptBuffer would be the usual answer, but it needs a
+    SharedArrayBuffer, which needs COOP/COEP headers, which GitHub Pages
+    cannot send. A trace function is the one lever left.
+
+    The clock is read every thousandth event rather than every line: asking
+    for the time that often is itself most of the cost.
+    """
+    deadline = time.monotonic() + budget
+    seen = 0
+
+    def trace(frame, event, arg):
+        nonlocal seen
+        seen += 1
+        if not seen % 1000 and time.monotonic() > deadline:
+            raise _PcStopped
+        return trace
+
+    return trace
+
 
 class __PcRepl:
     """The shell, with the one habit that makes it the shell.
@@ -65,13 +104,18 @@ class __PcRepl:
         if code is None:
             return "more"
         self.buffer.clear()
+        sys.settrace(_pc_guard())
         try:
             exec(code, self.namespace)
         except SystemExit:
             pass
+        except _PcStopped:
+            sys.stderr.write(_PC_STOPPED)
         except BaseException:
             etype, value, tb = sys.exc_info()
             sys.stderr.write("".join(traceback.format_exception(etype, value, tb.tb_next)))
+        finally:
+            sys.settrace(None)
         return "done"
 
 
@@ -115,13 +159,18 @@ def __pc_exec(src):
     except SyntaxError:
         sys.stderr.write("".join(traceback.format_exception_only(*sys.exc_info()[:2])))
         return
+    sys.settrace(_pc_guard())
     try:
         exec(code, {"__name__": "__main__", "input": __pc_input})
     except SystemExit:
         pass
+    except _PcStopped:
+        sys.stderr.write(_PC_STOPPED)
     except BaseException:
         etype, value, tb = sys.exc_info()
         sys.stderr.write("".join(traceback.format_exception(etype, value, tb.tb_next)))
+    finally:
+        sys.settrace(None)
 `;
 
   function loadScript(src) {
@@ -154,6 +203,17 @@ def __pc_exec(src):
 
   const READS_INPUT = /\binput\s*\(/;
 
+  /*
+   * On iOS these default to on inside a textarea, so a reader's first
+   * print("hi") comes back as Print("hi") with curled quotes, and the
+   * course appears to blame them for an error it caused.
+   */
+  function guardTyping(field) {
+    field.autocapitalize = "off";
+    field.setAttribute("autocorrect", "off");
+    field.setAttribute("autocomplete", "off");
+  }
+
   function stdinField() {
     const label = document.createElement("label");
     label.className = "pc-run__stdin-label";
@@ -162,6 +222,7 @@ def __pc_exec(src):
     box.className = "pc-run__stdin";
     box.rows = 2;
     box.spellcheck = false;
+    guardTyping(box);
     label.append(box);
     return label;
   }
@@ -213,6 +274,14 @@ def __pc_exec(src):
   }
 
   function run(block, output, button) {
+    // Disabling a focused button hands focus to <body>, so a reader working
+    // by keyboard is thrown to the top of the page on every run, with a Run
+    // button per example to tab back through.
+    const hadFocus = document.activeElement === button;
+    const release = () => {
+      button.disabled = false;
+      if (hadFocus) button.focus();
+    };
     button.disabled = true;
     output.hidden = false;
     output.dataset.state = "status";
@@ -229,7 +298,7 @@ def __pc_exec(src):
       } catch (error) {
         output.dataset.state = "error";
         output.textContent = `Could not start Python: ${error.message}`;
-        button.disabled = false;
+        release();
         return;
       }
 
@@ -239,7 +308,7 @@ def __pc_exec(src):
         const stdinBox = block.querySelector(".pc-run__stdin");
         await execute(python, sourceOf(block), printed, stdinBox ? stdinBox.value : "");
         const text = printed.join("").trimEnd();
-        output.dataset.state = /^(Traceback|  File "<example>")/m.test(text)
+        output.dataset.state = /^(Traceback|Stopped:|  File "<example>")/m.test(text)
           ? "error"
           : "output";
         output.textContent = text || "(the code ran, and printed nothing)";
@@ -249,7 +318,7 @@ def __pc_exec(src):
           .join("\n")
           .trim();
       } finally {
-        button.disabled = false;
+        release();
       }
     });
     return queue;
@@ -261,6 +330,7 @@ def __pc_exec(src):
     const editor = document.createElement("textarea");
     editor.className = "pc-run__editor";
     editor.spellcheck = false;
+    guardTyping(editor);
     editor.setAttribute("aria-label", "Editable copy of this example");
     editor.value = sourceOf(block);
     editor.rows = editor.value.split("\n").length;
@@ -476,6 +546,7 @@ def __pc_exec(src):
     const editor = document.createElement("textarea");
     editor.className = "pc-run__editor";
     editor.spellcheck = false;
+    guardTyping(editor);
     editor.setAttribute("aria-label", "Write your answer here");
     editor.placeholder = 'print("your answer here")';
 

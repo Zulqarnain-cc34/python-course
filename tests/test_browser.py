@@ -294,3 +294,57 @@ def test_a_partial_line_does_not_leak_into_the_next_run(lesson):
     run_and_read(editor)
     editor.locator("textarea.pc-run__editor").fill('print("second")')
     assert run_and_read(editor) == "second"
+
+
+def test_a_runaway_loop_stops_instead_of_the_tab(lesson):
+    """Pyodide runs on the page's own thread.
+
+    Without a deadline a never-ending loop took the whole tab with it, and
+    the reader lost every answer they had typed on the page. Lesson 06
+    teaches `while True`, with an Edit button on the block, so deleting the
+    break is one keystroke away.
+    """
+    editor = lesson.locator(".pc-try").first
+    editor.locator("textarea.pc-run__editor").fill("while True:\n    pass")
+    assert "Stopped" in run_and_read(editor)
+    assert lesson.evaluate("() => 1 + 1") == 2
+
+
+def test_a_runaway_loop_cannot_be_caught_by_mistake(lesson):
+    """The guard raises BaseException, which `except Exception` does not catch.
+
+    A reader practising exceptions should not be able to turn the one thing
+    keeping their tab alive into a caught error.
+    """
+    editor = lesson.locator(".pc-try").first
+    editor.locator("textarea.pc-run__editor").fill(
+        "try:\n    while True:\n        pass\nexcept Exception:\n    print('caught')"
+    )
+    assert "Stopped" in run_and_read(editor)
+
+
+def test_run_hands_keyboard_focus_back(lesson):
+    """Disabling a focused button hands focus to <body>.
+
+    A reader working by keyboard was thrown to the top of the document on
+    every run, with a Run button per example to tab back through.
+    """
+    block = block_with(lesson, "This file ran top to bottom.")
+    button = block.get_by_role("button", name="Run", exact=True)
+    button.focus()
+    button.press("Enter")
+    playwright_api.expect(block.locator(".pc-run__output")).not_to_have_attribute(
+        "data-state", "status", timeout=READY
+    )
+    assert "pc-run__button" in lesson.evaluate("() => document.activeElement.className")
+
+
+def test_an_editor_does_not_let_a_phone_rewrite_the_code(lesson):
+    """On iOS a textarea capitalises sentences and curls quotes by default.
+
+    A reader's first print("hi") came back as Print("hi") with smart quotes,
+    and the course appeared to blame them for an error it had caused.
+    """
+    area = lesson.locator(".pc-try").first.locator("textarea.pc-run__editor")
+    assert area.get_attribute("autocapitalize") == "off"
+    assert area.get_attribute("autocorrect") == "off"
