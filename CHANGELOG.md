@@ -4,6 +4,11 @@ Notable changes to this repo, one entry per day — a simpler, human variant of 
 The detailed record lives in the git commit messages — see `git log` when you need that.
 
 
+## [2026-12-03] — Strings
+
+- Wrote lesson 03 on strings: building text, cutting pieces out of it, and why a string never changes.
+- Fixed the next-lesson links, which told readers the next lesson was not written when it was.
+
 ## [2026-12-02] — Started the python course
 
 *This changelog starts here — the earliest entry on record.*
