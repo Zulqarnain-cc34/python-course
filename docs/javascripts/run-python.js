@@ -262,6 +262,14 @@ def __pc_exec(src):
   }
 
   function run(block, output, button) {
+    // Disabling a focused button hands focus to <body>, so a reader working
+    // by keyboard is thrown to the top of the page on every run, with a Run
+    // button per example to tab back through.
+    const hadFocus = document.activeElement === button;
+    const release = () => {
+      button.disabled = false;
+      if (hadFocus) button.focus();
+    };
     button.disabled = true;
     output.hidden = false;
     output.dataset.state = "status";
@@ -278,7 +286,7 @@ def __pc_exec(src):
       } catch (error) {
         output.dataset.state = "error";
         output.textContent = `Could not start Python: ${error.message}`;
-        button.disabled = false;
+        release();
         return;
       }
 
@@ -298,7 +306,7 @@ def __pc_exec(src):
           .join("\n")
           .trim();
       } finally {
-        button.disabled = false;
+        release();
       }
     });
     return queue;

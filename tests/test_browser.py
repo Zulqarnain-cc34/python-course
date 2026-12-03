@@ -321,3 +321,19 @@ def test_a_runaway_loop_cannot_be_caught_by_mistake(lesson):
         "try:\n    while True:\n        pass\nexcept Exception:\n    print('caught')"
     )
     assert "Stopped" in run_and_read(editor)
+
+
+def test_run_hands_keyboard_focus_back(lesson):
+    """Disabling a focused button hands focus to <body>.
+
+    A reader working by keyboard was thrown to the top of the document on
+    every run, with a Run button per example to tab back through.
+    """
+    block = block_with(lesson, "This file ran top to bottom.")
+    button = block.get_by_role("button", name="Run", exact=True)
+    button.focus()
+    button.press("Enter")
+    playwright_api.expect(block.locator(".pc-run__output")).not_to_have_attribute(
+        "data-state", "status", timeout=READY
+    )
+    assert "pc-run__button" in lesson.evaluate("() => document.activeElement.className")
