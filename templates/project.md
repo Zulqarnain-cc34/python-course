@@ -34,6 +34,3 @@ $ python main.py
 
 <!-- 3–5 ideas for making it bigger or better, easy → harder. -->
 
-## My notes
-
-<!-- What was hard, what I'd do differently, what I learned. -->

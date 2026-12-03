@@ -348,16 +348,6 @@ count, `float` for money, and `:.2f` so 4.5 prints as `4.50`.
 
 </details>
 
-## My notes
-
-<!--
-Yours to write. What clicked, what didn't, what you'd tell yourself.
--->
-
-- I kept expecting `input()` to notice that I had typed a number. It does not
-  know anything about what I typed. It hands back the line as text, so the
-  converting is my job, not its.
-
 ## Recap
 
 - `input()` waits for a line and hands it back as a string, always, even when

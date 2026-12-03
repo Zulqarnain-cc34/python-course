@@ -370,21 +370,6 @@ treat the guess as a hint rather than an answer.
 
 </details>
 
-## My notes
-
-<!--
-A draft from the session this lesson was written in. Replace it with your own.
--->
-
-- Splitting "the language" from "the interpreter" helped more than I expected.
-  Most of the errors you hit early on are the interpreter complaining about
-  something it can't read, not Python being strange.
-- This machine has Python 3.14, but the course pins 3.12 in `.python-version`,
-  so `uv run python` is the one that counts here, not whatever `python3`
-  happens to be.
-- The shell echoing values while a script stays silent caught me out years ago.
-  It's the first thing I'd warn a beginner about.
-
 ## Recap
 
 - Python is both the language and the program that runs it, one line at a
