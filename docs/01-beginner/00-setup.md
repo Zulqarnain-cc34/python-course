@@ -291,7 +291,7 @@ be in? Press **Edit** on the block to rearrange them, then **Run** to check.
 print(minutes)
 name = "Ada"
 minutes = 60 * 24 * 7
-print("Hello, " + name)
+print("Hello,", name)
 ```
 
 <details markdown>
@@ -299,7 +299,7 @@ print("Hello, " + name)
 
 ```python
 name = "Ada"
-print("Hello, " + name)  # -> Hello, Ada
+print("Hello,", name)  # -> Hello, Ada
 minutes = 60 * 24 * 7
 print(minutes)  # -> 10080
 ```
