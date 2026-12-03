@@ -566,3 +566,42 @@ button:focus-visible,
 .pc-code .pc-code__paint .token.decorator {
   color: var(--md-code-hl-special-color);
 }
+
+.pc-run__verdict[hidden] {
+  display: none;
+}
+
+.pc-run__verdict {
+  margin: 0;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  border-top: 1px dashed var(--pc-rule);
+  color: var(--pc-ink);
+}
+
+.pc-run__verdict[data-state="status"] {
+  color: var(--pc-ink-soft);
+  font-style: italic;
+}
+
+.pc-run__verdict[data-state="match"] {
+  color: #1b5e20;
+  border-left: 3px solid #1b5e20;
+}
+
+.pc-run__verdict[data-state="differs"] {
+  color: #8a5a00;
+  border-left: 3px solid #8a5a00;
+}
+
+[data-md-color-scheme="slate"] .pc-run__verdict[data-state="match"] {
+  color: #a5d6a7;
+  border-left-color: #a5d6a7;
+}
+
+[data-md-color-scheme="slate"] .pc-run__verdict[data-state="differs"] {
+  color: #ffcc80;
+  border-left-color: #ffcc80;
+}

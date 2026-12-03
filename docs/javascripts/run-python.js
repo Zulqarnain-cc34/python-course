@@ -536,6 +536,84 @@ def __pc_exec(src):
     });
   }
 
+  // The answer the reader is working towards already sits in the <details>
+  // under the box, and the test suite compares its printed output with real
+  // Python on both versions. Checking against it needs no new markup and
+  // cannot drift from what the lesson teaches.
+  function solutionFor(host) {
+    const details = host.nextElementSibling;
+    if (!details || details.tagName !== "DETAILS") return null;
+    const block = details.querySelector("div.language-python.highlight");
+    return block ? sourceOf(block) : null;
+  }
+
+  // "# -> e.g." is how a lesson marks output that depends on who is reading,
+  // and a question that asks for a name or a town has no single right answer.
+  const VARIES = /#\s*->\s*e\.g\./;
+
+  function canCheck(solution) {
+    if (!solution) return false;
+    return !READS_INPUT.test(solution) && !VARIES.test(solution);
+  }
+
+  function check(host, output, verdict, button, solution) {
+    const hadFocus = document.activeElement === button;
+    const release = () => {
+      button.disabled = false;
+      if (hadFocus) button.focus();
+    };
+    button.disabled = true;
+    verdict.hidden = false;
+    verdict.dataset.state = "status";
+    verdict.textContent = "Checking\u2026";
+
+    queue = queue.then(async () => {
+      let python;
+      try {
+        python = await startPython((text) => {
+          verdict.dataset.state = "status";
+          verdict.textContent = text;
+        });
+      } catch (error) {
+        verdict.dataset.state = "differs";
+        verdict.textContent = `Could not start Python: ${error.message}`;
+        release();
+        return;
+      }
+
+      // Each run gets its own globals, so the reader's names cannot leak into
+      // the solution and quietly make a wrong answer pass.
+      const theirs = [];
+      const wanted = [];
+      try {
+        await execute(python, sourceOf(host), theirs, "");
+        await execute(python, solution, wanted, "");
+      } catch (error) {
+        verdict.dataset.state = "differs";
+        verdict.textContent = `Could not check that: ${error.message}`;
+        release();
+        return;
+      }
+
+      const got = theirs.join("").trimEnd();
+      const want = wanted.join("").trimEnd();
+      output.hidden = false;
+      output.dataset.state = /^(Traceback|Stopped:|  File "<example>")/m.test(got)
+        ? "error"
+        : "output";
+      output.textContent = got || "(the code ran, and printed nothing)";
+      if (got === want) {
+        verdict.dataset.state = "match";
+        verdict.textContent = "That prints what the solution prints.";
+      } else {
+        verdict.dataset.state = "differs";
+        verdict.textContent = `Not there yet. The solution prints:\n${want}`;
+      }
+      release();
+    });
+    return queue;
+  }
+
   function buildTry(host) {
     if (host.dataset.pcTry) return;
     host.dataset.pcTry = "on";
@@ -581,16 +659,37 @@ def __pc_exec(src):
     clearButton.className = "pc-run__button pc-run__button--quiet";
     clearButton.textContent = "Clear";
 
-    runButton.addEventListener("click", () => run(host, output, runButton));
+    const verdict = document.createElement("p");
+    verdict.className = "pc-run__verdict";
+    verdict.hidden = true;
+    verdict.setAttribute("aria-live", "polite");
+
+    const solution = solutionFor(host);
+    const checkButton = document.createElement("button");
+    checkButton.type = "button";
+    checkButton.className = "pc-run__button pc-run__button--quiet";
+    checkButton.textContent = "Check";
+    checkButton.title = "Compare what this prints with the solution";
+    checkButton.addEventListener("click", () =>
+      check(host, output, verdict, checkButton, solution),
+    );
+
+    runButton.addEventListener("click", () => {
+      verdict.hidden = true;
+      run(host, output, runButton);
+    });
     clearButton.addEventListener("click", () => {
       editor.value = "";
       fit();
       output.hidden = true;
+      verdict.hidden = true;
       editor.focus();
     });
 
-    bar.append(runButton, clearButton);
-    host.append(editor, bar, output);
+    bar.append(runButton);
+    if (canCheck(solution)) bar.append(checkButton);
+    bar.append(clearButton);
+    host.append(editor, bar, verdict, output);
     // After it is in the document: paint() replaces the editor with a frame.
     paint(editor);
   }
