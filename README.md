@@ -28,7 +28,7 @@ browser. Nothing to install, no account.
 
 ## Progress
 
-**10 of 33 lessons written.**
+**11 of 33 lessons written.**
 
 <details>
 <summary>The full roadmap</summary>
@@ -42,7 +42,7 @@ browser. Nothing to install, no account.
 - [x] 04 · Input & output
 - [x] 05 · Booleans & conditionals
 - [x] 06 · Loops
-- [ ] 07 · Functions
+- [x] 07 · Functions
 - [x] 08 · Lists
 - [x] 09 · Tuples
 - [x] 10 · Dictionaries
