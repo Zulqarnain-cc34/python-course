@@ -4,6 +4,10 @@ Notable changes to this repo, one entry per day — a simpler, human variant of 
 The detailed record lives in the git commit messages — see `git log` when you need that.
 
 
+## [2026-12-04] — Functions
+
+- Wrote lesson 07, on functions, and the difference between handing a value back and printing it.
+
 ## [2026-12-03] — Strings, input and conditionals
 
 - Wrote the lessons on strings, input and output, conditionals, loops, lists, tuples, and dictionaries.
