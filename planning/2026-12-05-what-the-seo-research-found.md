@@ -99,3 +99,40 @@ site's.
 
 Indexation is unverified: nothing blocks it, but only Search Console can say
 whether it happened, and submitting the sitemap there needs the owner.
+
+## Keeping track, and which tool answers which question
+
+Three different questions, three different tools. Most of the confusion
+about measuring search comes from asking one tool all three.
+
+**Is our own output any good?** `uv run python tools/seo_report.py`, after a
+build. Every page's title and description length, how many internal links
+point out of it and into it, whether it carries structured data and whether
+it is in the sitemap, with the weakest pages first. No network and no
+credentials, so it can run in CI and on a plane. `--json` writes the same
+thing for diffing, which is how you see a number move.
+
+It is a report rather than a test on purpose. The suite answers "is this
+allowed", which is right for a rule that must never break. "Which page is
+weakest" is a ranking, and a ranking wired into the build just gets its
+threshold raised until it stops failing.
+
+**Did anyone arrive, and from where?** GoatCounter, which the site already
+loads. It records the path and the referrer, so `google.com` appearing
+against a lesson means search is sending people. Its API needs a token from
+the site's settings; its dashboard is currently private, and
+`stats_public: true` in `mkdocs.yml` would publish it and add the footer
+link, which for a free course is a reasonable thing to do.
+
+**What were people searching, and did they click?** Neither of the above.
+GoatCounter sees only visits that happened; it has no impressions, no
+queries, no position. Those exist only in Google Search Console, which is
+also where the sitemap has to be submitted by hand, because `robots.txt`
+cannot be served from a project path. Search Console is the leading
+indicator: impressions move before visits do, so it tells you a page is
+being shown and not clicked, which is a title and description problem that
+`tools/seo_report.py` can then be pointed at.
+
+The order to read them in: Search Console says what is being shown,
+GoatCounter says what turned into a visit, and the report says what we can
+change about it.

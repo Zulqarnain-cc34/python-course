@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 
-from hooks.seo import MAX_DESCRIPTION, describe, structured_data
+from hooks.seo import MAX_DESCRIPTION, MODIFIED_META, describe, structured_data
 
 ROOT = Path(__file__).parent.parent
 DOCS = ROOT / "docs"
@@ -169,6 +169,23 @@ def test_descriptions_are_unique_across_pages():
             f"{seen[description].relative_to(ROOT)}"
         )
         seen[description] = page
+
+
+def test_the_sitemap_dates_pages_by_their_last_commit():
+    """MkDocs stamps every page with the build date, which says nothing.
+
+    A rebuild told crawlers all 24 pages changed at once, and an always-today
+    lastmod is what makes Google ignore the field. The override reads the
+    date the git plugin already works out. Checking the template rather than
+    a built sitemap keeps this suite from having to run a build.
+    """
+    template = ROOT / "overrides" / "sitemap.xml"
+    assert template.exists(), (
+        "the sitemap override is gone; dates are build dates again"
+    )
+    assert MODIFIED_META in template.read_text(), (
+        f"the sitemap override no longer reads {MODIFIED_META}"
+    )
 
 
 def test_robots_txt_points_at_the_sitemap():

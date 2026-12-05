@@ -1,0 +1,22 @@
+{#-
+  Mkdocs' own sitemap stamps every page with the build date, so a full
+  rebuild told crawlers all 24 pages changed at once and none of them
+  carried a real date. That is the pattern that makes Google ignore lastmod
+  altogether, and it defeated the git plugin the site already runs.
+
+  The git plugin puts each page's last commit date in page meta. Take the
+  date part of it, and fall back to the build date for a page that is not
+  committed yet.
+-#}
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for file in pages -%}
+    {% if not file.page.is_link and (file.page.abs_url or file.page.canonical_url) %}
+    {%- set committed = file.page.meta.get("git_revision_date_localized_raw_iso_datetime") %}
+    <url>
+         <loc>{% if file.page.canonical_url %}{{ file.page.canonical_url|e }}{% else %}{{ file.page.abs_url|e }}{% endif %}</loc>
+         {% if committed %}<lastmod>{{ committed[:10] }}</lastmod>{% elif file.page.update_date %}<lastmod>{{ file.page.update_date }}</lastmod>{% endif %}
+    </url>
+    {%- endif -%}
+{% endfor %}
+</urlset>
