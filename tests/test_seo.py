@@ -154,6 +154,14 @@ def test_descriptions_are_unique_across_pages():
 
 
 def test_robots_txt_points_at_the_sitemap():
+    """Correct for the day this file is reachable, which it is not yet.
+
+    A crawler reads /robots.txt at the host root only. The site is served
+    from a project path, so the published copy sits at a URL nothing
+    requests and its Sitemap line is read by nobody. The test stays because
+    the file has to be right before a custom domain makes it live, not
+    because it is doing anything today.
+    """
     robots = (DOCS / "robots.txt").read_text()
     sitemap = "https://zulqarnain-cc34.github.io/python-course/sitemap.xml"
     assert f"Sitemap: {sitemap}" in robots
