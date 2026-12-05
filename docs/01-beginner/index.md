@@ -3,7 +3,7 @@
 **Goal:** write small programs that take input, make decisions, repeat work
 and organise data, using nothing but core Python. No libraries, no frameworks.
 
-Start at lesson 00 even if Python is already installed. It sets up the write,
+Start at [lesson 00](00-setup.md) even if Python is already installed. It sets up the write,
 run, read-the-error loop that every later lesson assumes.
 
 | # | Lesson | What you can do after it | Status |

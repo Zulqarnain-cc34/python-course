@@ -61,7 +61,7 @@ A loop is the fix, and there are two shapes of it:
 *before* the number you give it, so `range(5)` is 0, 1, 2, 3, 4. Five
 numbers, and 5 isn't one of them. That exclusive end catches everyone once.
 
-The punctuation is the same as lesson 05: a colon ends the `for` line, and the
+The punctuation is the same as [lesson 05](05-conditionals.md): a colon ends the `for` line, and the
 body is indented underneath. The loop variable is an ordinary name, pointed at
 a new value each time round, exactly like any other assignment.
 
@@ -87,7 +87,7 @@ for number in range(3):
 
 ### Example 1: three ways to count
 
-Decide what each loop prints before you run it. The `end=" "` from lesson 04
+Decide what each loop prints before you run it. The `end=" "` from [lesson 04](04-input-output.md)
 keeps each loop on one line.
 
 ```python
@@ -153,7 +153,7 @@ for number in range(1, 6):
 print(total)  # -> 15
 ```
 
-`total = total + number` is lesson 01's trick doing real work: the right side
+`total = total + number` is [lesson 01](01-variables.md)'s trick doing real work: the right side
 is worked out with the current value, and the answer becomes the new one. Five
 times through, and `total` has climbed 0, 1, 3, 6, 10, 15. Note that `print`
 is outside the loop, so it runs once at the end rather than five times.
@@ -372,7 +372,7 @@ print(f"{word} has {count} characters")  # -> e.g. 42 has 2 characters
 ```
 
 Ask, set the total to zero, add one per character, print at the end. `len()`
-from lesson 03 would do this in one line, which is rather the point of knowing
+from [lesson 03](03-strings.md) would do this in one line, which is rather the point of knowing
 both.
 
 </details>

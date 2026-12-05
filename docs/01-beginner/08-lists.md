@@ -132,7 +132,7 @@ something.
 
 ### Example 3: what loops were waiting for
 
-Lesson 06's loops had only ranges and strings to walk through. This is the
+[Lesson 06](06-loops.md)'s loops had only ranges and strings to walk through. This is the
 thing they were really for.
 
 ```python
@@ -207,7 +207,7 @@ print(a)  # -> [1, 2, 3]
 ```
 
 `b = a` didn't make a second list, it pointed a second name at the one list,
-exactly as lesson 01 described. If you want a separate one, ask for a copy.
+exactly as [lesson 01](01-variables.md) described. If you want a separate one, ask for a copy.
 
 ```python
 a = [1, 2]
@@ -296,7 +296,7 @@ ValueError: list.remove(x): x not in list
 guess when the value isn't there.
 
 > **Fix:** check first. `"Grace" in names` is `True` or `False`, which is
-> exactly what lesson 05's `if` wants.
+> exactly what [lesson 05](05-conditionals.md)'s `if` wants.
 
 ## Exercises
 

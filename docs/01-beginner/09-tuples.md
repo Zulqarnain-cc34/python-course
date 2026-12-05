@@ -64,7 +64,7 @@ you'd choose one on purpose:
   usually holds many of the same kind of thing; a tuple usually holds one of
   each.
 - It unpacks neatly into separate names, which is the part you'll use most
-  and the reason lesson 01 left `a, b = b, a` for this lesson.
+  and the reason [lesson 01](01-variables.md) left `a, b = b, a` for this lesson.
 
 ## Syntax
 
@@ -447,7 +447,7 @@ Total: 250
 
 </details>
 
-The accumulator from lesson 06, with lesson 08's list holding this lesson's
+The accumulator from [lesson 06](06-loops.md), with [lesson 08](08-lists.md)'s list holding this lesson's
 tuples.
 
 </details>

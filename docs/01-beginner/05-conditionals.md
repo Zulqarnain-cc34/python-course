@@ -132,7 +132,7 @@ first.
 
 ### Example 4: a program that decides
 
-Lesson 04's `input()`, with a choice on the end.
+[Lesson 04](04-input-output.md)'s `input()`, with a choice on the end.
 
 ```python
 age = int(input("How old are you? "))
@@ -160,7 +160,7 @@ if x = 5:
 SyntaxError: invalid syntax. Maybe you meant '==' or ':=' instead of '='?
 ```
 
-This is the one lesson 01 promised to come back to. `if x = 5:` asks Python to
+This is the one [lesson 01](01-variables.md) promised to come back to. `if x = 5:` asks Python to
 assign in the middle of a question, which isn't a thing, and the error message
 tells you exactly what you meant.
 
@@ -320,12 +320,12 @@ else:
 ```
 
 `if` first, then its indented body, then `else` back at the outer level with
-its own body. `len()` is from lesson 03.
+its own body. `len()` is from [lesson 03](03-strings.md).
 
 </details>
 
-**4. Write it.** Ask for a number and print whether it's even or odd. Lesson
-02's `%` gives you the remainder, and an even number leaves `0` when divided
+**4. Write it.** Ask for a number and print whether it's even or odd. [Lesson
+02](02-numbers.md)'s `%` gives you the remainder, and an even number leaves `0` when divided
 by 2.
 
 <div class="pc-try">Write your answer on the website, where this box runs it.</div>

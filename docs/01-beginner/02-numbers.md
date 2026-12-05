@@ -108,7 +108,7 @@ print(seconds % 60)  # -> 20
 print(f"{seconds // 60}m {seconds % 60}s")  # -> 3m 20s
 ```
 
-The `f"..."` is an f-string, which drops values into text. Lesson 03 covers
+The `f"..."` is an f-string, which drops values into text. [Lesson 03](03-strings.md) covers
 them properly; this is just a preview so the output reads nicely.
 
 ### Example 3: whole numbers are exact, decimals are not
@@ -294,7 +294,7 @@ print(f"£{pounds}.{pence}")  # -> £12.50
 
 The value comes first, then the two calculations that use it, then the
 print. Try `1205` as the total and it prints `£12.5`, because nothing pads
-the pence to two digits. Lesson 04 is where printing gets tidy.
+the pence to two digits. [Lesson 04](04-input-output.md) is where printing gets tidy.
 
 </details>
 
