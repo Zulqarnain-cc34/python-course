@@ -1,8 +1,8 @@
 # 04 · Input & output
 
-> **In one sentence:** Asking a question gets you back whatever the person
-> typed, always as text, and printing a clear answer is worth as much care as
-> working the answer out.
+> **In one sentence:** `input()` hands back whatever the person typed, always
+> as text, and `print()` deserves as much care as working the answer out
+> does.
 
 ## Warm-up
 
