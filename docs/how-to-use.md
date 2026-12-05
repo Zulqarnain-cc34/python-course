@@ -49,8 +49,9 @@ Or just press **Run** under any example. That starts a real Python
 interpreter inside your browser. No account, no install, and nothing you type
 is sent anywhere. The first Run pulls down about 6 MB and takes a few
 seconds, then your browser keeps it, so everything after that is instant on
-every page. Never press Run and none of it is downloaded at all. **Edit** lets you change the code first, which is the
-fastest way to learn: break an example on purpose and see what Python says.
+every page. If you never press Run, none of it is downloaded at all. **Edit**
+lets you change the code first, which is the fastest way to learn: break an
+example on purpose and see what Python says.
 
 Try it on the *Common mistakes* examples too. Those are meant to fail, and
 watching the real error turn up is the point of them.
