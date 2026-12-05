@@ -101,7 +101,8 @@ markdown_extensions:
 plugins:
   - search
   # Generates the og:image card for every page. Needs mkdocs-material[imaging]
-  # and, on Ubuntu, libcairo2-dev and friends (see .github/workflows).
+  # and its own image libraries, which the wheels now bring with them. No
+  # workflow installs anything with apt; that step was removed.
   - social:
       cards_layout_options:
         background_color: "#16202e"
