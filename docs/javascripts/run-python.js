@@ -353,7 +353,10 @@ def __pc_exec(src):
 
   function resetBlock(block, editButton) {
     const editor = block.querySelector(".pc-run__editor");
-    if (editor) editor.remove();
+    // paint() wraps the editor in a frame that also holds the painted copy of
+    // the code. Taking the textarea out on its own left that copy behind,
+    // drawn over the buttons.
+    if (editor) (editor.closest(".pc-code") || editor).remove();
     const pre = block.querySelector("pre");
     if (pre) pre.hidden = false;
     editButton.textContent = "Edit";

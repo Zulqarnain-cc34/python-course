@@ -429,3 +429,36 @@ def test_a_block_the_page_never_answers_offers_no_prediction(lesson):
     block = block_with(lesson, 'print("Hello, world!")')
     assert block.get_by_role("button", name="Predict", exact=True).count() == 0
     assert block.get_by_role("button", name="Run", exact=True).count() == 1
+
+
+def test_reset_leaves_nothing_of_the_editor_behind(lesson):
+    """Reset used to strip the textarea and leave its highlight layer.
+
+    paint() wraps the editor in a frame that also holds the painted copy of
+    the code, so removing the textarea alone left that copy on the page,
+    drawn over the Run and Edit buttons.
+    """
+    block = block_with(lesson, 'print("Hello, world!")')
+    block.get_by_role("button", name="Edit", exact=True).click()
+    playwright_api.expect(block.locator(".pc-code")).to_have_count(1)
+
+    block.get_by_role("button", name="Reset", exact=True).click()
+    assert block.locator(".pc-run__editor").count() == 0, "the textarea stayed"
+    assert block.locator(".pc-code").count() == 0, "the highlight layer stayed"
+    playwright_api.expect(block.locator("pre").first).to_be_visible()
+
+
+def test_editing_twice_does_not_stack_a_second_editor(lesson):
+    block = block_with(lesson, 'print("Hello, world!")')
+    for _ in range(2):
+        block.get_by_role("button", name="Edit", exact=True).click()
+        block.get_by_role("button", name="Reset", exact=True).click()
+    assert block.locator(".pc-code").count() == 0
+    assert block.locator(".pc-run__editor").count() == 0
+
+
+def test_an_example_still_runs_after_a_reset(lesson):
+    block = block_with(lesson, 'print("Hello, world!")')
+    block.get_by_role("button", name="Edit", exact=True).click()
+    block.get_by_role("button", name="Reset", exact=True).click()
+    assert run_and_read(block) == "Hello, world!"
