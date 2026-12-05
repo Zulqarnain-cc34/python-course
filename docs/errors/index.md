@@ -13,6 +13,7 @@ explains why it happens at all.
 | `IndentationError: expected an indented block` | something ended with `:` and nothing was indented under it | [IndentationError](indentationerror.md#expected-an-indented-block) |
 | `IndentationError: unindent does not match any outer indentation level` | usually tabs and spaces mixed in one file | [IndentationError](indentationerror.md#unindent-does-not-match-any-outer-indentation-level) |
 | `NameError: name 'x' is not defined` | that name has never been given a value | [NameError](nameerror.md) |
+| `ValueError: invalid literal for int() with base 10` | `int()` was handed text that is not a whole number | [ValueError: int](valueerror-int.md) |
 | `SyntaxError: Missing parentheses in call to 'print'` | you're following a Python 2 tutorial | [SyntaxError: print](syntaxerror-print.md) |
 | `AttributeError: module 'x' has no attribute 'y'` | a typo, or one of your files is shadowing the module | [AttributeError: module](attributeerror-module.md) |
 | `command not found: python` | your shell talking, not Python. Try `python3` or `py` | [command not found](command-not-found-python.md) |
