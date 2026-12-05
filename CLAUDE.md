@@ -159,6 +159,13 @@ Why these and not generic SEO advice: `planning/2026-12-05-what-the-seo-research
   Pyodide too. The honest claims are that every output is checked against real
   Python on both versions, that the mistakes are runnable, and that there are
   no ads, accounts or limits.
+- **`uv run python tools/seo_report.py` after a build shows every page's
+  title and description lengths, its links in and out, and what it is
+  missing, weakest first.** It is a report, not a test, because "which page
+  is weakest" is a ranking rather than a verdict. `--json` is for diffing two
+  runs. What it cannot see is impressions, queries or position: those are
+  Search Console only, and GoatCounter answers a third question again, which
+  is who arrived and from where.
 - **A new error message has to be identical on 3.12 and 3.14 before it is
   quoted whole.** Known splits: `too many values to unpack` gains `, got 3`;
   `unhashable type: 'list'` becomes `cannot use 'list' as a dict key (...)`;
