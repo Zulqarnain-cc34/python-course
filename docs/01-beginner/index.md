@@ -15,7 +15,7 @@ run, read-the-error loop that every later lesson assumes.
 | 04 | [Input & output](04-input-output.md) | Ask a question and print a clear answer | Written |
 | 05 | [Booleans & conditionals](05-conditionals.md) | Make a program choose between paths | Written |
 | 06 | [Loops](06-loops.md) | Repeat work without repeating yourself | Written |
-| 07 | Functions | Name a piece of work and reuse it | Planned |
+| 07 | [Functions](07-functions.md) | Name a piece of work and reuse it | Written |
 | 08 | [Lists](08-lists.md) | Keep many values in order and change them | Written |
 | 09 | [Tuples](09-tuples.md) | Group values that travel together | Written |
 | 10 | [Dictionaries](10-dictionaries.md) | Look a value up by name instead of position | Written |
