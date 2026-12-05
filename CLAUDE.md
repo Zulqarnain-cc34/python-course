@@ -131,3 +131,36 @@ no write access and no obligation to this project's conventions.
 - **Lessons are written one at a time, as the owner studies them** — never
   generated ahead. Reference material (the error pages, the glossary) may cover
   ground the lessons have reached.
+
+## Writing a lesson so it can be found
+
+Why these and not generic SEO advice: `planning/2026-12-05-what-the-seo-research-found.md`.
+
+- **The "In one sentence" line becomes the Google snippet, word for word.**
+  `describe()` prefers an explicit `<!-- description -->`, then that
+  blockquote, then the first paragraph, so on a lesson it is almost always
+  the blockquote that a searcher reads under the title. Write it as the
+  promise the page keeps, between 70 and 160 characters, and **name the thing
+  someone would type**: `def` and `return`, not "a piece of work"; `for` and
+  `while`, not "repeat"; `input()`, not "asking a question". The prose on the
+  page can be as plain as it likes. That one line cannot afford to be.
+- **A lesson's own wording is the anchor text.** Where a lesson names another
+  lesson, link it on the first mention of each one and leave the rest plain.
+  No sentence is reworded to carry a link, nothing is added, and "see our
+  guide" never appears. A test checks that a link naming a lesson points at
+  that lesson.
+- **An error a lesson quotes is a page worth having.** The one search
+  opportunity this site can actually win is the verbatim message, because the
+  big tutorial sites cover exception *classes* and not the text Python really
+  prints. If the message already has a page in `docs/errors/`, link the
+  lesson to it. If it does not, that is the next page to write, from
+  `templates/error.md`.
+- **Never claim the in-page runner is unique.** learnpython.org has client-side
+  Pyodide too. The honest claims are that every output is checked against real
+  Python on both versions, that the mistakes are runnable, and that there are
+  no ads, accounts or limits.
+- **A new error message has to be identical on 3.12 and 3.14 before it is
+  quoted whole.** Known splits: `too many values to unpack` gains `, got 3`;
+  `unhashable type: 'list'` becomes `cannot use 'list' as a dict key (...)`;
+  and `argument of type 'int' is not iterable` becomes `... is not a container
+  or iterable`. Run it on both before quoting it.
