@@ -10,6 +10,7 @@ The detailed record lives in the git commit messages — see `git log` when you 
 - The lessons now link the ones they mention, and the glossary points each term at the lesson that teaches it.
 - Added an error page for `invalid literal for int()`, a template every error page now follows, and a test that holds them to it.
 - Four lessons now name what they teach in the line that becomes their search result.
+- Added a report showing how every page looks to a search engine, and the sitemap now dates each page by its last change rather than the build.
 
 ## [2026-12-04] — Functions
 
