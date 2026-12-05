@@ -11,6 +11,15 @@ Every ```python block on this page is run by the test suite. Fence code that
 must not run (pseudo-code, deliberate errors) as ```{.python notest} or ```text.
 -->
 
+<!--
+This next line is not only the opening. It becomes the page's description,
+which is the sentence under the title in a search result, so write it as the
+promise the page keeps: 70 to 160 characters, and name the thing someone
+would actually type. "def and return" rather than "a piece of work", "for
+and while" rather than "repeat". See "Writing a lesson so it can be found"
+in CLAUDE.md.
+-->
+
 > **In one sentence:** <!-- the whole idea, as simply as possible -->
 
 ## Warm-up
@@ -90,6 +99,11 @@ print("example")  # -> example
 <!--
 The bugs people actually hit. For each one: the wrong code, what happens,
 and the fix. Code that crashes on purpose must be fenced as `{.python notest}`.
+
+Quote the message Python really prints, and check it on 3.12 and 3.14 first:
+CI runs both, and some wordings differ. If that message already has a page in
+docs/errors/, link to it here. If it does not, it is the next error page worth
+writing, because the verbatim message is the search this site can win.
 -->
 
 ### Mistake 1: what goes wrong
