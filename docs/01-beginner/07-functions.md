@@ -43,7 +43,7 @@ error.
 
 ## What & why
 
-Lesson 06 ended with a loop that totals the numbers up to a limit. Suppose you
+[Lesson 06](06-loops.md) ended with a loop that totals the numbers up to a limit. Suppose you
 need that total twice, for two different limits. With what you have so far, you
 copy the loop out and change one number. Need it three times and you have three
 copies, each of which can be edited wrongly on its own.

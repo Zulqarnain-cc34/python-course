@@ -54,7 +54,7 @@ and that is exactly what Python does.
 
 That matters more than it sounds. Most of what a program handles is text:
 names, anything a person types, the contents of a file, every error message
-you have read so far. Lesson 02 gave you the first warning, with `age = "30"`
+you have read so far. [Lesson 02](02-numbers.md) gave you the first warning, with `age = "30"`
 being text that only looks like a number.
 
 ## Syntax
@@ -196,7 +196,7 @@ name = name.upper()
 print(name)  # -> ADA
 ```
 
-That is lesson 01's rebinding doing the work. The old string is untouched,
+That is [lesson 01](01-variables.md)'s rebinding doing the work. The old string is untouched,
 and `name` now points at the new one.
 
 Here are the methods worth knowing on day one:

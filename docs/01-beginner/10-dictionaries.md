@@ -40,7 +40,7 @@ No. It changes the list where it stands and hands back `None`.
 
 ## What & why
 
-Lesson 09 finished with a list of pairs, which works and reads well:
+[Lesson 09](09-tuples.md) finished with a list of pairs, which works and reads well:
 
 ```python
 people = [("Ada", 90), ("Alan", 72)]
@@ -218,7 +218,7 @@ print(tally)  # -> {'yes': 3, 'no': 1}
 ```
 
 Read the middle line as *the count for this vote is whatever it was, or zero if
-this is the first one, plus one*. It is the accumulator from lesson 06 with a
+this is the first one, plus one*. It is the accumulator from [lesson 06](06-loops.md) with a
 separate running total per key, and it is worth knowing by heart.
 
 ## Common mistakes
@@ -305,7 +305,7 @@ print(scores[0])
 KeyError: 0
 ```
 
-Lesson 08 made `[0]` mean *the first one*. Here the brackets hold a key, so `0`
+[Lesson 08](08-lists.md) made `[0]` mean *the first one*. Here the brackets hold a key, so `0`
 is read as a key you never added — and the error says `KeyError`, not
 `IndexError`, which is the clue.
 
@@ -359,7 +359,7 @@ KeyError: 'Pears'
 <details markdown>
 <summary>Answer</summary>
 
-Keys are case-sensitive, exactly like names in lesson 01. The key is `"pears"`.
+Keys are case-sensitive, exactly like names in [lesson 01](01-variables.md). The key is `"pears"`.
 
 ```python
 stock = {"apples": 4, "pears": 2}

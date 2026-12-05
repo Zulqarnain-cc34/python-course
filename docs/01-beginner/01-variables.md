@@ -53,9 +53,9 @@ print(name)  # -> Ada
 
 Think of the name as a label you stick on the value, not a box you put the
 value into. The value sits somewhere in memory and the name points at it.
-That sounds like hair-splitting now. It stops being hair-splitting at lesson
-07, when two names can point at the same list and changing one appears to
-change the other.
+That sounds like hair-splitting now. It stops being hair-splitting at
+[lesson 08](08-lists.md), when two names can point at the same list and
+changing one appears to change the other.
 
 The second thing to get straight is what the two sides of `=` are for.
 `name = "Ada"` is not a statement of fact, like `x = 2` in algebra. It's an
@@ -184,7 +184,7 @@ print(type(True))  # -> <class 'bool'>
 
 Four types cover most of what you'll write for a while: whole numbers
 (`int`), numbers with a decimal point (`float`), text (`str`) and true or
-false (`bool`). Lessons 02 and 03 go into numbers and text properly.
+false (`bool`). [Lessons 02](02-numbers.md) and 03 go into numbers and text properly.
 
 A name isn't tied to a type. Put a number on it, then put text on it, and
 Python shrugs:
@@ -395,7 +395,7 @@ print(a, b)  # -> second first
 ```
 
 A third name holds one value while the other moves. Python has a shortcut for
-this, `a, b = b, a`, which makes sense once tuples turn up in lesson 09.
+this, `a, b = b, a`, which makes sense once tuples turn up in [lesson 09](09-tuples.md).
 
 </details>
 
@@ -410,7 +410,7 @@ this, `a, b = b, a`, which makes sense once tuples turn up in lesson 09.
 - Names are case-sensitive, use `lower_case_with_underscores`, and shouldn't
   borrow a built-in's name.
 - One `=` assigns. Comparing two values is a different thing, written `==`,
-  and lesson 05 covers it.
+  and [lesson 05](05-conditionals.md) covers it.
 
 ## Next
 
