@@ -92,7 +92,7 @@ no write access and no obligation to this project's conventions.
   then swallows the rest of the page into a code block.
 - **Fence an example as ```{.python}` when ruff would rewrite the very thing
   it teaches.** ruff formats ```python` blocks inside lesson pages, so lesson
-  08's `one = (5)` became `one = 5` and deleted the point. The brace form is
+  09's `one = (5)` became `one = 5` and deleted the point. The brace form is
   still collected, still run and still output-checked; ruff just leaves it
   alone. Say so in an HTML comment above it, or someone will tidy it back.
 - **When an error's wording differs between 3.12 and 3.14, quote the part they
@@ -118,8 +118,8 @@ no write access and no obligation to this project's conventions.
   greps the JavaScript proves nothing: every bug those files have had was
   invisible until the page was loaded.
 - **Three speeds of check, and the slow one runs rarely.** `uv run pytest` is
-  the default and stays under a second, because the browser tests are marked
-  and excluded. `uv run pytest -m browser` takes about fifteen seconds and is
+  the default and takes a few seconds, because the browser tests are marked
+  and excluded. `uv run pytest -m browser` takes about half a minute and is
   worth running before pushing anything under `docs/javascripts/`,
   `docs/stylesheets/`, `overrides/`, `hooks/` or `mkdocs.yml`. CI runs it in
   its own workflow, triggered only by those paths plus lesson 00 (the page the
