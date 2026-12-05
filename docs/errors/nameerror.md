@@ -115,4 +115,4 @@ there, which starts mattering once your functions call other functions.
 - [`IndentationError`](indentationerror.md)
 - All of them: [Python error messages, explained](index.md)
 
-**Covered in** [00 · Setup & running Python](../01-beginner/00-setup.md#exercises).
+**Covered in** [01 · Variables & types](../01-beginner/01-variables.md#mistake-2-using-a-name-before-it-has-a-value).
