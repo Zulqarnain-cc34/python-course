@@ -9,6 +9,10 @@
 {% endblock %}
 
 {% block extrahead %}
+  {# Material preconnects to fonts.gstatic.com but not to the host the
+     render-blocking stylesheet itself comes from, so that request pays a
+     cold DNS and TLS handshake before any font is even discovered. #}
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
   {% if config.extra.google_site_verification %}
     <meta name="google-site-verification" content="{{ config.extra.google_site_verification }}">
   {% endif %}

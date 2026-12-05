@@ -57,7 +57,10 @@ def _strip_markdown(text: str) -> str:
 
 def _first_paragraph(markdown: str) -> str:
     """The first real sentence of prose, skipping headings, code, tables and HTML."""
-    skip_prefixes = ("#", ">", "|", "-", "*", "<", "!", "    ")
+    # "* " and "- " skip a bullet. A bare "*" also swallowed any paragraph
+    # opening in bold, which is how three stage pages lost their first line
+    # and described themselves starting mid-sentence.
+    skip_prefixes = ("#", ">", "|", "- ", "* ", "<", "!", "    ")
     paragraph: list[str] = []
     in_fence = False
     for raw in markdown.splitlines():
@@ -156,6 +159,9 @@ def structured_data(page, config) -> dict:
     author = {"@type": "Person", "name": config.site_author or "Unknown"}
     description = page.meta.get("description", config.site_description)
     url = _absolute(config, page.url)
+    # "teaches" is meant to be the competency. "05 · Booleans & conditionals"
+    # put the lesson number in the one field an entity extractor reads.
+    heading = page.meta.get("title", page.title)
 
     if not page.url:
         main = {
@@ -170,7 +176,7 @@ def structured_data(page, config) -> dict:
     elif LESSON_URL.match(page.url):
         main = {
             "@type": "LearningResource",
-            "name": page.title,
+            "name": heading,
             "description": description,
             "url": url,
             "author": author,
@@ -178,7 +184,7 @@ def structured_data(page, config) -> dict:
             "isAccessibleForFree": True,
             "learningResourceType": "lesson",
             "educationalLevel": "Beginner",
-            "teaches": page.title,
+            "teaches": heading,
             "license": LICENCE,
             "isPartOf": {
                 "@type": "WebSite",
@@ -189,7 +195,7 @@ def structured_data(page, config) -> dict:
     else:
         main = {
             "@type": "WebPage",
-            "name": page.title,
+            "name": heading,
             "description": description,
             "url": url,
             "author": author,
@@ -247,6 +253,10 @@ def on_page_markdown(markdown, page, config, files):
     heading = H1.search(markdown)
     if heading:
         page.meta["h1"] = _strip_markdown(heading.group("text"))
+        # The social card and og:title read page.meta["title"]. Left alone they
+        # spend the headline on the lesson number, which the <title> tag has
+        # already dropped as useless in a result.
+        page.meta["title"] = LESSON_NUMBER.sub("", page.meta["h1"]).strip()
     if not page.meta.get("description"):
         page.meta["description"] = describe(markdown)
     # The snippet has been read; don't ship the comment to the rendered page.

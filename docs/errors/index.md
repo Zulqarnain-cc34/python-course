@@ -42,7 +42,7 @@ NameError: name 'nmae' is not defined       ← what. read this first.
 ## Missing an error?
 
 This page covers the errors the course has reached so far, and it grows as the
-lessons do. The [roadmap](https://github.com/Zulqarnain-cc34/python-course#roadmap)
+lessons do. The [roadmap](https://github.com/Zulqarnain-cc34/python-course#progress)
 says what's coming. If you hit something that isn't here,
 [open an issue](https://github.com/Zulqarnain-cc34/python-course/issues/new)
 and it'll get an entry.
