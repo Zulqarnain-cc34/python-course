@@ -250,6 +250,10 @@ def on_page_markdown(markdown, page, config, files):
     heading = H1.search(markdown)
     if heading:
         page.meta["h1"] = _strip_markdown(heading.group("text"))
+        # The social card and og:title read page.meta["title"]. Left alone they
+        # spend the headline on the lesson number, which the <title> tag has
+        # already dropped as useless in a result.
+        page.meta["title"] = LESSON_NUMBER.sub("", page.meta["h1"]).strip()
     if not page.meta.get("description"):
         page.meta["description"] = describe(markdown)
     # The snippet has been read; don't ship the comment to the rendered page.
