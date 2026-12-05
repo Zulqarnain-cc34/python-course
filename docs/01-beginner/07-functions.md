@@ -1,7 +1,7 @@
 # 07 · Functions
 
-> **In one sentence:** A function gives a piece of work a name, so you can run
-> it again by writing that name instead of copying the work out a second time.
+> **In one sentence:** `def` gives a piece of work a name you can call again,
+> and `return` hands its answer back, which is not the same as printing it.
 
 ## Warm-up
 

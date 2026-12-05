@@ -1,7 +1,7 @@
 # 02 · Numbers & operators
 
-> **In one sentence:** Python does arithmetic with two kinds of number, whole
-> and decimal, and most of the surprises come from the difference between
+> **In one sentence:** Python has two kinds of number, `int` and `float`, and
+> most of the surprises come from division and from the difference between
 > them.
 
 ## Warm-up

@@ -1,7 +1,7 @@
 # 06 · Loops
 
-> **In one sentence:** A loop runs the same lines more than once, with
-> something different each time round, so work you'd otherwise copy out
+> **In one sentence:** `for` walks through something you already have and
+> `while` repeats until a condition stops holding, so work you'd copy out
 > twenty times gets written once.
 
 ## Warm-up
