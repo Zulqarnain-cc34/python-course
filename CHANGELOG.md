@@ -9,6 +9,7 @@ The detailed record lives in the git commit messages — see `git log` when you 
 - Fixed what search results and shared links say about the site, including four section pages that described themselves starting mid-sentence.
 - The lessons now link the ones they mention, and the glossary points each term at the lesson that teaches it.
 - Added an error page for `invalid literal for int()`, a template every error page now follows, and a test that holds them to it.
+- Four lessons now name what they teach in the line that becomes their search result.
 
 ## [2026-12-04] — Functions
 
