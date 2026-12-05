@@ -57,7 +57,10 @@ def _strip_markdown(text: str) -> str:
 
 def _first_paragraph(markdown: str) -> str:
     """The first real sentence of prose, skipping headings, code, tables and HTML."""
-    skip_prefixes = ("#", ">", "|", "-", "*", "<", "!", "    ")
+    # "* " and "- " skip a bullet. A bare "*" also swallowed any paragraph
+    # opening in bold, which is how three stage pages lost their first line
+    # and described themselves starting mid-sentence.
+    skip_prefixes = ("#", ">", "|", "- ", "* ", "<", "!", "    ")
     paragraph: list[str] = []
     in_fence = False
     for raw in markdown.splitlines():

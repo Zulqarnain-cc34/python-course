@@ -60,6 +60,24 @@ def test_skips_tables_code_and_html():
     assert describe(md) == "Real prose at last."
 
 
+def test_a_paragraph_opening_in_bold_is_not_mistaken_for_a_bullet():
+    """Three stage pages and the projects page described themselves wrongly.
+
+    Their first paragraph opens "**Goal:** ...", and a bare "*" in the skip
+    list matched it, so the description began at the second line: "and
+    organise data, using nothing but core Python." Google showed a sentence
+    fragment on every section hub.
+    """
+    md = "# Stage 1\n\n**Goal:** write small programs\nand organise data.\n"
+    assert describe(md) == "Goal: write small programs and organise data."
+
+
+def test_a_real_bullet_is_still_skipped():
+    """The other direction: "* " and "- " still mean a list, not prose."""
+    md = "# Title\n\n* first bullet\n- second bullet\n\nReal prose at last.\n"
+    assert describe(md) == "Real prose at last."
+
+
 def test_long_text_is_cut_on_a_word_boundary():
     md = "# Title\n\n" + ("word " * 100).strip() + "\n"
     result = describe(md)
