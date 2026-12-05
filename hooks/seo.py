@@ -159,6 +159,9 @@ def structured_data(page, config) -> dict:
     author = {"@type": "Person", "name": config.site_author or "Unknown"}
     description = page.meta.get("description", config.site_description)
     url = _absolute(config, page.url)
+    # "teaches" is meant to be the competency. "05 · Booleans & conditionals"
+    # put the lesson number in the one field an entity extractor reads.
+    heading = page.meta.get("title", page.title)
 
     if not page.url:
         main = {
@@ -173,7 +176,7 @@ def structured_data(page, config) -> dict:
     elif LESSON_URL.match(page.url):
         main = {
             "@type": "LearningResource",
-            "name": page.title,
+            "name": heading,
             "description": description,
             "url": url,
             "author": author,
@@ -181,7 +184,7 @@ def structured_data(page, config) -> dict:
             "isAccessibleForFree": True,
             "learningResourceType": "lesson",
             "educationalLevel": "Beginner",
-            "teaches": page.title,
+            "teaches": heading,
             "license": LICENCE,
             "isPartOf": {
                 "@type": "WebSite",
@@ -192,7 +195,7 @@ def structured_data(page, config) -> dict:
     else:
         main = {
             "@type": "WebPage",
-            "name": page.title,
+            "name": heading,
             "description": description,
             "url": url,
             "author": author,
