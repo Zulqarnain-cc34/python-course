@@ -142,6 +142,24 @@ def test_every_page_gets_a_usable_description(page: Path):
     assert not description.startswith("#")
 
 
+LESSONS = sorted(DOCS.glob("0[1-3]-*/[0-9][0-9]-*.md"))
+
+
+@pytest.mark.parametrize("page", LESSONS, ids=lambda p: p.stem)
+def test_a_lesson_description_says_enough_to_earn_a_click(page: Path):
+    """On a lesson, the "In one sentence" line is the search-result snippet.
+
+    The site-wide floor of 50 characters is right for a glossary or an
+    index. A lesson gets one line to tell someone who has not clicked yet
+    what it teaches, and under 70 that line is a label rather than a
+    promise. See "Writing a lesson so it can be found" in CLAUDE.md.
+    """
+    description = describe(page.read_text())
+    assert 70 <= len(description) <= MAX_DESCRIPTION, (
+        f"{page.name}: the description is {len(description)} characters"
+    )
+
+
 def test_descriptions_are_unique_across_pages():
     seen: dict[str, Path] = {}
     for page in PAGES:
