@@ -28,3 +28,7 @@ def test_solutions_run(script):
     )
     assert result.returncode == 0, f"{script.name} failed:\n{result.stderr}"
     assert result.stdout.strip(), f"{script.name} printed nothing"
+    # input() writes its prompt to stdout and never ends it with a newline,
+    # so a solution that only asks questions satisfies the check above while
+    # demonstrating nothing. A finished line is what proves it printed.
+    assert "\n" in result.stdout, f"{script.name} printed prompts and nothing else"
