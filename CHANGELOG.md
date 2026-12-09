@@ -4,9 +4,10 @@ Notable changes to this repo, one entry per day — a simpler, human variant of 
 The detailed record lives in the git commit messages — see `git log` when you need that.
 
 
-## [2026-12-09] — Sets, architecture
+## [2026-12-09] — Stage 1 complete, architecture
 
-- Wrote lesson 11, on sets, which finishes the beginner stage.
+- **Stage 1 is finished.** Twelve lessons, setup through sets, every one of them with its output and its error messages checked against real Python.
+- Wrote lesson 11, on sets, the last of them.
 - Wrote down how the repository fits together and why, with a test that checks every path it names.
 
 ## [2026-12-05] — Search visibility, error reference
