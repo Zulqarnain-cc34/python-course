@@ -59,8 +59,8 @@ extra_javascript:
   - javascripts/run-python.js
 
 extra:
-  # Paste the tokens here once the properties are verified (see
-  # planning/2026-12-02-seo-and-analytics-plan.md, phase 3). Empty = tag omitted.
+  # Paste a token here once the property is verified in that search console.
+  # Empty means the tag is left out of the page entirely.
   google_site_verification: "r9YgEWkqDahlxKSInDUmZZEdOPHEdjcxvTFlt55ZLp4"
   bing_site_verification: ""
   # GoatCounter site code, e.g. "python-course" for python-course.goatcounter.com.
