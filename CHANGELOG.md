@@ -4,6 +4,9 @@ Notable changes to this repo, one entry per day — a simpler, human variant of 
 The detailed record lives in the git commit messages — see `git log` when you need that.
 
 
+## [2026-12-09] — Architecture
+
+- Wrote down how the repository fits together and why, with a test that checks every path it names.
 
 ## [2026-12-05] — Search visibility, error reference
 
