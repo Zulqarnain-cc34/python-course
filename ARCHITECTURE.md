@@ -54,9 +54,12 @@ string and compiled inside Python instead, with `linecache` primed so the
 traceback still shows the offending line and its carets.
 
 **Pyodide has no subprocesses, threads or network.** Four planned lessons
-cannot run in the page at all. The decision for those is recorded in
-`planning/`, and it is deliberately not built until the first lesson needs
-it.
+cannot run in the page at all: virtual environments, testing with pytest,
+concurrency and packaging. When the first of them is written, its blocks get
+a class rather than a new fence word, because a class is the only thing that
+survives into the HTML, and the Run button becomes a note. Those blocks stay
+output-checked against real Python; only the button goes. Nothing is built
+until that lesson needs it.
 
 **The browser's default stdin blocks the page.** `prompt()` is never used; a
 typed-lines panel feeds stdin instead, and an unfed read raises `EOFError`,
@@ -131,9 +134,8 @@ failure it exists to prevent, and those docstrings are the best available
 description of why the repository is the way it is.
 
 **`templates/`** holds the starting point for a lesson, a project and an
-error page. **`planning/`** holds dated design records, including reversals;
-they are history, not current truth. **`tools/`** holds the report.
-**`overrides/`** holds the theme and sitemap templates.
+error page. **`tools/`** holds the report. **`overrides/`** holds the theme
+and sitemap templates.
 
 ## Cross-cutting concerns
 

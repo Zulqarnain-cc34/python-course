@@ -88,10 +88,6 @@ no write access and no obligation to this project's conventions.
   what each invariant is for and which test enforces it, and where to touch
   for a given change. This file stays the rules; that one stays the reasons,
   so neither repeats the other.
-- **`planning/` is history, not current truth.** The design and its reversals
-  live there, dated. `planning/2026-12-01-repo-design.md` was the original
-  spec and several of its sections have since been reversed, so read it as a
-  record of what was decided then.
 - **Lesson pages follow the eight headings in `templates/lesson.md`, in order**
   — a test enforces it. Project pages follow `templates/project.md`.
 - **Fence a non-running example as ```{.python notest}`, never ```python notest`.**
@@ -140,8 +136,6 @@ no write access and no obligation to this project's conventions.
   ground the lessons have reached.
 
 ## Writing a lesson so it can be found
-
-Why these and not generic SEO advice: `planning/2026-12-05-what-the-seo-research-found.md`.
 
 - **The "In one sentence" line becomes the Google snippet, word for word.**
   `describe()` prefers an explicit `<!-- description -->`, then that
