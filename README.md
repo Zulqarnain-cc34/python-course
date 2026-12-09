@@ -28,7 +28,7 @@ browser. Nothing to install, no account.
 
 ## Progress
 
-**11 of 33 lessons written.**
+**12 of 33 lessons written.**
 
 <details>
 <summary>The full roadmap</summary>
@@ -46,7 +46,7 @@ browser. Nothing to install, no account.
 - [x] 08 · Lists
 - [x] 09 · Tuples
 - [x] 10 · Dictionaries
-- [ ] 11 · Sets
+- [x] 11 · Sets
 - [ ] 🛠️ Project: CLI to-do list / number-guessing game
 
 ### Stage 2 · Intermediate

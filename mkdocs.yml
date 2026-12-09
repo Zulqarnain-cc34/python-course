@@ -138,6 +138,7 @@ nav:
       - "08 · Lists": 01-beginner/08-lists.md
       - "09 · Tuples": 01-beginner/09-tuples.md
       - "10 · Dictionaries": 01-beginner/10-dictionaries.md
+      - "11 · Sets": 01-beginner/11-sets.md
   - "Stage 2 · Intermediate":
       - 02-intermediate/index.md
   - "Stage 3 · Advanced":

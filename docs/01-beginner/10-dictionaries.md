@@ -481,6 +481,5 @@ good sign it's really looking at every character.
 
 ## Next
 
-➡️ Next: **11 · Sets**, where a collection keeps only what's unique and can be
-compared against another. Not written yet. Until then, there's the
-[Stage 1 overview](index.md).
+➡️ Next: [11 · Sets](11-sets.md), where a collection keeps only what's unique
+and can be compared against another, which closes Stage 1.

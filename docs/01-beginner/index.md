@@ -19,7 +19,7 @@ run, read-the-error loop that every later lesson assumes.
 | 08 | [Lists](08-lists.md) | Keep many values in order and change them | Written |
 | 09 | [Tuples](09-tuples.md) | Group values that travel together | Written |
 | 10 | [Dictionaries](10-dictionaries.md) | Look a value up by name instead of position | Written |
-| 11 | Sets | Keep only what is unique, and compare groups | Planned |
+| 11 | [Sets](11-sets.md) | Keep only what is unique, and compare groups | Written |
 
 ## Stage project
 
