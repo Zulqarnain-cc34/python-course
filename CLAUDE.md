@@ -83,8 +83,15 @@ no write access and no obligation to this project's conventions.
 
 ## This repo
 
-- **Read `planning/` before changing how the course works.** The design and
-  its reversals live there; `planning/2026-12-01-repo-design.md` is the spec.
+- **Read `ARCHITECTURE.md` before changing how the course works.** It is the
+  why behind these rules: the constraints Pyodide and GitHub Pages impose,
+  what each invariant is for and which test enforces it, and where to touch
+  for a given change. This file stays the rules; that one stays the reasons,
+  so neither repeats the other.
+- **`planning/` is history, not current truth.** The design and its reversals
+  live there, dated. `planning/2026-12-01-repo-design.md` was the original
+  spec and several of its sections have since been reversed, so read it as a
+  record of what was decided then.
 - **Lesson pages follow the eight headings in `templates/lesson.md`, in order**
   — a test enforces it. Project pages follow `templates/project.md`.
 - **Fence a non-running example as ```{.python notest}`, never ```python notest`.**
