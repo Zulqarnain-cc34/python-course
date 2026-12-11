@@ -154,6 +154,12 @@ test's docstring says why it exists.
 - A quoted error message must be what Python really prints, on both
   versions, and must sit directly under the code that produces it. Prose in
   between silently stops it being checked.
+- An example made of more than one file names each file, and the command
+  that runs them, in HTML comments the reader never sees. Those exact
+  files are written to a temporary directory and run there, and the output
+  shown on the page has to match. Without it the pages that need two files
+  would be the only ones making unchecked claims, because both of their
+  blocks have to carry the fence that nothing runs.
 - A link whose words name a lesson must point at that lesson. The check is
   whitespace-tolerant on purpose: three stale references survived
   line-by-line sweeps by wrapping across a line break.

@@ -107,7 +107,9 @@ no write access and no obligation to this project's conventions.
   span that the table-of-contents extension drops, which silently corrupts the
   page title, the nav label and the structured data.
 - **Every `# ->` comment is compared with real output by the test suite**, so a
-  claim about what code prints has to be true, not approximately true.
+  claim about what code prints has to be true, not approximately true. The
+  example runs with `__name__` set to `__main__`, which is what the Run
+  button and `python file.py` both give it, so a page may print it.
 - **A lesson may not lean on anything a later lesson teaches**, and a test
   enforces it. Lesson 01 explained `=` against `==` with an `if` statement,
   four lessons before conditionals, so the example meant to clear up the
@@ -116,6 +118,15 @@ no write access and no obligation to this project's conventions.
   which they have used on every page, rather than a list. A deliberate
   exception goes in `ALLOWED` in `tests/test_sequencing.py` with its reason,
   and a second test fails if the allowance outlives the example.
+- **An example made of two files marks its files, or nothing checks it.**
+  A page is one file and the runner imports nothing, so both blocks have to
+  be fenced `{.python notest}`, which is the one fence nothing runs. Put
+  `<!-- file: greetings.py -->` above each block and `<!-- run: party.py -->`
+  above the ```text block showing what it prints.
+  `tests/test_multi_file_examples.py` writes those files to a temporary
+  folder, runs that one command there and compares the output exactly. One
+  set of files can carry several `run` markers. Say on the page that the Run
+  button cannot do that example, because it cannot.
 - **Anything about the Run buttons, the shell or the exercise editors is
   checked in a real browser** by `uv run pytest -m browser`. A test that only
   greps the JavaScript proves nothing: every bug those files have had was
@@ -169,6 +180,9 @@ no write access and no obligation to this project's conventions.
   is who arrived and from where.
 - **A new error message has to be identical on 3.12 and 3.14 before it is
   quoted whole.** Known splits: `too many values to unpack` gains `, got 3`;
-  `unhashable type: 'list'` becomes `cannot use 'list' as a dict key (...)`;
-  and `argument of type 'int' is not iterable` becomes `... is not a container
-  or iterable`. Run it on both before quoting it.
+  `unhashable type: 'list'` becomes `cannot use 'list' as a dict key (...)`
+  for a dict key and `cannot use 'list' as a set element (...)` for a set
+  member; `argument of type 'int' is not iterable` becomes `... is not a
+  container or iterable`; and `cannot import name 'x' from 'math'` carries
+  `(unknown location)` after it on 3.12 and the module's full path on 3.14.
+  Run it on both before quoting it.
