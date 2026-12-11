@@ -49,10 +49,9 @@ work and use it again. The limit is the file. Write `celsius_to_f` in
 `weather.py` and it belongs to `weather.py`; the next program you write needs
 its own copy, and now there are two copies to keep in step.
 
-A **module** is the way out. A module is a `.py` file whose names another file
-can borrow. There is nothing special inside one: no marker at the top, no
-registering it anywhere. A file becomes a module the moment something imports
-it.
+A **module** is the way out: a `.py` file whose names another file can borrow.
+There is nothing special inside one, no marker at the top and no registering
+it anywhere. A file becomes a module the moment something imports it.
 
 Python arrives with two hundred of them, which together are called the
 **standard library**. `math`, `statistics`, `json` and `pathlib` are already
