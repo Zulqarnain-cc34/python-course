@@ -114,13 +114,6 @@ plugins:
       # A page that is not committed yet has no git log; fall back quietly
       # instead of failing --strict while it is being written.
       strict: false
-  # Lessons 07 to 09 became 08 to 10 when functions moved to 07. The old
-  # URLs are published and linked, so they keep working.
-  - redirects:
-      redirect_maps:
-        01-beginner/07-lists.md: 01-beginner/08-lists.md
-        01-beginner/08-tuples.md: 01-beginner/09-tuples.md
-        01-beginner/09-dictionaries.md: 01-beginner/10-dictionaries.md
 
 nav:
   - Home: index.md
