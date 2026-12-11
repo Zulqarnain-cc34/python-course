@@ -182,6 +182,17 @@ scripts, which are stubs for a reader to fill in. No Course structured data,
 which would be a claim this site cannot support. No implementation yet of
 the fence for lessons the browser cannot run, because nothing uses it.
 
+No redirects, and no `mkdocs-redirects`. Three lesson URLs changed when
+functions moved to 07, and the plugin kept the old ones working with a
+meta-refresh stub each. Those addresses were live for about five hours on a
+site a day old, nothing in the repository ever linked them, and they were
+never in the sitemap, so there was nothing left for them to preserve. The
+plugin also pulled in a dependency that printed a migration advert on every
+build. A stale link now lands on the site's own 404 page, which carries the
+navigation and the search box. The report still ignores a redirect stub, so
+putting the plugin back for the next renumber costs one dependency and a
+map.
+
 `docs/robots.txt` is published but unreachable: a crawler reads it only at a
 host's root, and this site is served from a project path. It becomes real
 the day the site has its own domain.
