@@ -75,6 +75,8 @@ it years ago.
 
 ## Related
 
+- [`ModuleNotFoundError: No module named 'x'`](modulenotfounderror.md), where
+  the import itself failed rather than the name inside it.
 - [`NameError: name 'x' is not defined`](nameerror.md), where the name doesn't
   exist anywhere at all, rather than just not in that module.
 - All of them: [Python error messages, explained](index.md)

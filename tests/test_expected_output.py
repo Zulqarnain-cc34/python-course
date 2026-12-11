@@ -94,7 +94,10 @@ def run(code: str) -> list[str]:
         return STUBBED_INPUT
 
     buffer = io.StringIO()
-    namespace: dict[str, object] = {"__name__": "__doc_example__", "input": fake_input}
+    # __main__, because that is what the reader sees. The Run button executes
+    # with that name and so does `python file.py`, so any other value here
+    # would let a page promise output nobody ever gets.
+    namespace: dict[str, object] = {"__name__": "__main__", "input": fake_input}
     with redirect_stdout(buffer):
         exec(compile(code, "<doc example>", "exec"), namespace)  # noqa: S102
     return buffer.getvalue().splitlines()
@@ -102,6 +105,11 @@ def run(code: str) -> list[str]:
 
 def test_examples_were_found():
     assert EXAMPLES, "no python examples found in docs/ — is the fence regex right?"
+
+
+def test_an_example_runs_under_the_name_the_reader_gets():
+    """Lesson 13 prints `__name__`, so this harness has to agree with the page."""
+    assert run("print(__name__)") == ["__main__"]
 
 
 @pytest.mark.parametrize(

@@ -4,8 +4,11 @@ Notable changes to this repo, one entry per day — a simpler, human variant of 
 The detailed record lives in the git commit messages — see `git log` when you need that.
 
 
-## [2026-12-11] — Dropped the renumber redirects
+## [2026-12-11] — Modules and packages
 
+- Wrote lesson 13, on modules and packages, which opens Stage 2.
+- Added an error page for `No module named`, the message that greets anyone who mistypes an import or forgets to install something.
+- An example made of two files is now checked like every other example: the files printed on the page are the files that get run.
 - Dropped the three redirects left over from the renumber, along with **mkdocs-redirects** and the migration advert it printed on every build. Nothing linked the old addresses and they were never in the sitemap.
 
 ## [2026-12-09] — Stage 1 complete, architecture
