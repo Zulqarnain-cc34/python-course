@@ -17,6 +17,7 @@ explains why it happens at all.
 | `SyntaxError: Missing parentheses in call to 'print'` | you're following a Python 2 tutorial | [SyntaxError: print](syntaxerror-print.md) |
 | `AttributeError: module 'x' has no attribute 'y'` | a typo, or one of your files is shadowing the module | [AttributeError: module](attributeerror-module.md) |
 | `ModuleNotFoundError: No module named 'x'` | a typo, a package you never installed, or a file Python cannot see | [ModuleNotFoundError](modulenotfounderror.md) |
+| `UnboundLocalError: cannot access local variable` | a name you assign to inside a function is local to all of it | [UnboundLocalError](unboundlocalerror.md) |
 | `command not found: python` | your shell talking, not Python. Try `python3` or `py` | [command not found](command-not-found-python.md) |
 
 ## How to read any Python error

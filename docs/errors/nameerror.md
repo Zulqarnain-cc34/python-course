@@ -92,8 +92,8 @@ Another unhelpful guess. `round` is a built-in with nothing to do with your
 code. `count` did exist, but only while `setup()` was running, and it went
 away when the function finished.
 
-**Fix:** `return` the value and catch it, so `count = setup()`. Scope gets a
-lesson of its own later in the course.
+**Fix:** `return` the value and catch it, so `count = setup()`. This is what
+[lesson 12](../02-intermediate/12-scope.md) is about.
 
 ## How to read the traceback
 
@@ -110,6 +110,9 @@ there, which starts mattering once your functions call other functions.
 
 ## Related
 
+- [`UnboundLocalError: cannot access local variable`](unboundlocalerror.md),
+  where the name is local to the function and has no value yet, rather than
+  missing altogether.
 - [`AttributeError: module 'x' has no attribute 'y'`](attributeerror-module.md),
   where the name exists but not inside that module.
 - [`IndentationError`](indentationerror.md)

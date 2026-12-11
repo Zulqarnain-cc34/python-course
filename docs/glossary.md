@@ -16,6 +16,7 @@ explain them out loud.
 | exception | Python's way of saying something went wrong, as an object it raises: `ValueError`, `KeyError`. |
 | expression | Any piece of code that produces a value: `2 + 3`, `name.upper()`. |
 | [f-string](01-beginner/03-strings.md) | A string with values dropped into it, marked with an `f`: `f"Hello, {name}"`. |
+| [global](02-intermediate/12-scope.md) | A name at the top level of a file, outside every function. The `global` keyword is what lets a function assign to one. |
 | [function](01-beginner/07-functions.md) | A named piece of work you can run again, defined with `def`. |
 | [immutable](01-beginner/03-strings.md) | Can't be changed once it's made. Strings, numbers and tuples are immutable, so changing one really means making a new one. |
 | [import](02-intermediate/13-modules.md) | Loading code from somewhere else so you can use it: `import sys`. |
@@ -33,6 +34,7 @@ explain them out loud.
 | [parameter](01-beginner/07-functions.md) | The name a function gives to an incoming value, in its `def` line. The argument is what arrives; the parameter is what it is called inside. |
 | [REPL](01-beginner/00-setup.md) | The interactive shell: read, evaluate, print, loop. The `>>>` prompt. |
 | [`return`](01-beginner/07-functions.md) | What a function sends back to whoever called it. |
+| [scope](02-intermediate/12-scope.md) | Which names a line of code can see. A name made inside a function is local to it and gone when it returns. |
 | [script](01-beginner/00-setup.md) | A `.py` file you run from start to finish. |
 | `self` | Inside a class, the object the method was called on. |
 | [standard library](02-intermediate/13-modules.md) | The two hundred modules that arrive with Python itself, `math` and `json` among them. Nothing to install. |

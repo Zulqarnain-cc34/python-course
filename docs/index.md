@@ -50,7 +50,7 @@ how you learn to read an error rather than fear it.
 
     Split a program across files and keep its data on disk.
 
-    1 of 11 lessons written.
+    2 of 11 lessons written.
 
     [Open Stage 2](02-intermediate/index.md)
 
