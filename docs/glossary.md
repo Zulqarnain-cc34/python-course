@@ -18,23 +18,24 @@ explain them out loud.
 | [f-string](01-beginner/03-strings.md) | A string with values dropped into it, marked with an `f`: `f"Hello, {name}"`. |
 | [function](01-beginner/07-functions.md) | A named piece of work you can run again, defined with `def`. |
 | [immutable](01-beginner/03-strings.md) | Can't be changed once it's made. Strings, numbers and tuples are immutable, so changing one really means making a new one. |
-| import | Loading code from somewhere else so you can use it: `import sys`. |
+| [import](02-intermediate/13-modules.md) | Loading code from somewhere else so you can use it: `import sys`. |
 | [indentation](01-beginner/05-conditionals.md) | The spaces at the start of a line. In Python they aren't style. They're what says which lines belong inside an `if`, a loop or a function. |
 | [interpreter](01-beginner/00-setup.md) | The program that reads your Python and does it, line by line. "Python" usually means this. |
 | [iterable](01-beginner/06-loops.md) | Anything you can loop over: a list, a string, a file, a range. |
 | [key](01-beginner/10-dictionaries.md) | The name you store a value under in a dictionary. |
 | [list](01-beginner/08-lists.md) | An ordered, changeable collection, written `[1, 2, 3]`. |
 | [method](01-beginner/03-strings.md) | A function that belongs to an object and is called on it: `"abc".upper()`. |
-| module | One `.py` file of code, seen from the outside. `sys` is a module. |
+| [module](02-intermediate/13-modules.md) | One `.py` file of code, seen from the outside. `sys` is a module. |
 | mutable | Can be changed in place after it's made. Lists, dictionaries and sets are mutable. |
 | [`None`](01-beginner/07-functions.md) | The value Python uses for "nothing here". A function with no `return` gives back `None`. |
 | object | Any value in Python, with its own type, data, and methods. Everything is one. |
-| package | A folder of modules, or something installable from PyPI. |
+| [package](02-intermediate/13-modules.md) | A folder of modules, or something installable from PyPI. |
 | [parameter](01-beginner/07-functions.md) | The name a function gives to an incoming value, in its `def` line. The argument is what arrives; the parameter is what it is called inside. |
 | [REPL](01-beginner/00-setup.md) | The interactive shell: read, evaluate, print, loop. The `>>>` prompt. |
 | [`return`](01-beginner/07-functions.md) | What a function sends back to whoever called it. |
 | [script](01-beginner/00-setup.md) | A `.py` file you run from start to finish. |
 | `self` | Inside a class, the object the method was called on. |
+| [standard library](02-intermediate/13-modules.md) | The two hundred modules that arrive with Python itself, `math` and `json` among them. Nothing to install. |
 | statement | A line that does something rather than producing a value: an assignment, an `if`, a `for`. |
 | [string](01-beginner/03-strings.md) | Text, in quotes: `"hello"`. |
 | syntax error | Code Python can't even read, so nothing runs at all. Different from an error that happens once the program is already going. |

@@ -134,6 +134,7 @@ nav:
       - "11 · Sets": 01-beginner/11-sets.md
   - "Stage 2 · Intermediate":
       - 02-intermediate/index.md
+      - "13 · Modules & packages": 02-intermediate/13-modules.md
   - "Stage 3 · Advanced":
       - 03-advanced/index.md
   - Projects:
@@ -145,6 +146,7 @@ nav:
       - errors/valueerror-int.md
       - errors/syntaxerror-print.md
       - errors/attributeerror-module.md
+      - errors/modulenotfounderror.md
       - errors/command-not-found-python.md
   - Glossary: glossary.md
 

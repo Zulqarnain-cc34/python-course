@@ -395,5 +395,7 @@ out in an order you cannot predict.
 ## Next
 
 ➡️ Next: **12 · Scope**, where it starts to matter which parts of a program
-can see which names. Not written yet, and it opens Stage 2. Until then,
-there's the [Stage 1 overview](index.md).
+can see which names. Not written yet, and it opens Stage 2. The one lesson
+of Stage 2 that is written is
+[13 · Modules & packages](../02-intermediate/13-modules.md), which reads
+fine without 12. There's also the [Stage 1 overview](index.md).

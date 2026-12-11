@@ -7,7 +7,7 @@ classes.
 | # | Lesson | What you can do after it | Status |
 |---|---|---|---|
 | 12 | Scope | Know which names a line of code can see | Planned |
-| 13 | Modules & packages | Split code across files and import it back | Planned |
+| 13 | [Modules & packages](13-modules.md) | Split code across files and import it back | Written |
 | 14 | Files & paths | Read and write files without breaking on Windows | Planned |
 | 15 | Exceptions | Fail deliberately, and recover where it makes sense | Planned |
 | 16 | Comprehensions | Build a list or dict in one readable line | Planned |

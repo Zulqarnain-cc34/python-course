@@ -16,6 +16,7 @@ explains why it happens at all.
 | `ValueError: invalid literal for int() with base 10` | `int()` was handed text that is not a whole number | [ValueError: int](valueerror-int.md) |
 | `SyntaxError: Missing parentheses in call to 'print'` | you're following a Python 2 tutorial | [SyntaxError: print](syntaxerror-print.md) |
 | `AttributeError: module 'x' has no attribute 'y'` | a typo, or one of your files is shadowing the module | [AttributeError: module](attributeerror-module.md) |
+| `ModuleNotFoundError: No module named 'x'` | a typo, a package you never installed, or a file Python cannot see | [ModuleNotFoundError](modulenotfounderror.md) |
 | `command not found: python` | your shell talking, not Python. Try `python3` or `py` | [command not found](command-not-found-python.md) |
 
 ## How to read any Python error

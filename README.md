@@ -28,7 +28,7 @@ browser. Nothing to install, no account.
 
 ## Progress
 
-**12 of 33 lessons written.**
+**13 of 33 lessons written.**
 
 <details>
 <summary>The full roadmap</summary>
@@ -52,7 +52,7 @@ browser. Nothing to install, no account.
 ### Stage 2 · Intermediate
 
 - [ ] 12 · Scope
-- [ ] 13 · Modules & packages
+- [x] 13 · Modules & packages
 - [ ] 14 · Files & paths
 - [ ] 15 · Exceptions
 - [ ] 16 · Comprehensions
